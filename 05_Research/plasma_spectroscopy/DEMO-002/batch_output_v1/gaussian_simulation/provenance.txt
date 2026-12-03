@@ -1,0 +1,15 @@
+Input: C:\Users\15418\OneDrive\文档\ChatGPT\AI科研工作站\AI-Research-Workbench\05_Research\plasma_spectroscopy\DEMO-002\theoretical_gaussian.csv
+Input SHA-256: 914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7
+Source kind: simulation
+Wavelength unit: nm
+Wavelength medium: unspecified
+Intensity: Intensity (a.u.)
+Matplotlib version: 3.11.1
+Style kernel: built-in
+Style kernel SHA-256: not applicable
+Script SHA-256: 3d8c7a010bc1cde3122982692ca34d807e465b4933b7359cf97ff0cc5400b750
+Profile: not supplied
+Profile SHA-256: not supplied
+Data palette: C:\Users\15418\OneDrive\文档\ChatGPT\AI科研工作站\AI-Research-Workbench\01_Design_System\data_plot_palette.json
+Data palette SHA-256: 61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd
+Processing: none; plotted input rows in their original order.

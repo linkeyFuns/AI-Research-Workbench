@@ -1,0 +1,50 @@
+{
+  "template": "scatter-uncertainty-v0.1",
+  "created": "2026-12-03",
+  "source_kind": "simulation",
+  "source_reference": "workbench template illustration",
+  "source_note": "All values are synthetic placeholders",
+  "input_file": "example_observations.csv",
+  "input_sha256": "4093b8a3175c19a2e0178b275cc14cd33ce5faab90a7a1ac040bed586a7047d8",
+  "script_sha256": "6afc89d831e834eccc04897b70574a42da96f77ca718030235b74db674ab6775",
+  "palette_file": "series_palette_6.json",
+  "palette_sha256": "3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da",
+  "columns": [
+    "series",
+    "x",
+    "y",
+    "yerr_low",
+    "yerr_high"
+  ],
+  "x_label": "Control value (arbitrary)",
+  "y_label": "Response (arbitrary)",
+  "series": [
+    {
+      "name": "Series A",
+      "rows": 4,
+      "has_y_uncertainty": true
+    },
+    {
+      "name": "Series B",
+      "rows": 4,
+      "has_y_uncertainty": true
+    }
+  ],
+  "rows": 8,
+  "uncertainty": {
+    "columns": [
+      "yerr_low",
+      "yerr_high"
+    ],
+    "meaning": "synthetic asymmetric interval; no probability interpretation",
+    "reference": "values invented for this software demonstration",
+    "interpretation": "Input magnitudes plotted as supplied; no SD/SEM/CI interpretation is inferred."
+  },
+  "transformation": "none; x, y, and supplied yerr magnitudes plotted without sorting, fitting, aggregation, or filtering",
+  "size_mm": {
+    "width": 120.0,
+    "height": 82.0
+  },
+  "text_size_pt": 8.0,
+  "matplotlib_version": "3.11.1"
+}

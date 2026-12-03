@@ -1,0 +1,178 @@
+profile:
+  id: nature_materials_reference
+  journal: Nature Materials
+  profile_version: '0.2'
+  status: official_pages_direct_http_verified_with_linked_guide
+  applicability: reference_only_not_selected_submission_target
+  verified_date: '2026-12-03'
+  source_version: live_pages_no_version_labels
+  verification_method: official_https_fetch_http_200; html_text_review
+  access_limit: >-
+    Nature pages returned the cookies_not_supported query parameter but HTTP 200;
+    the official page HTML and readable text were inspected. No page version or
+    effective date was shown.
+  scope:
+    - Nature Materials AI policy and image-integrity policy pages
+    - Nature Materials preparation and formatting rules for initial submission and acceptance in principle
+    - linked Nature Branded Research Journals final artwork guide; article-type distinctions retained
+  sources:
+    ai_policy:
+      title: Artificial Intelligence (AI) — Nature Materials
+      url: https://www.nature.com/nmat/editorial-policies/ai
+      source_version: live_page_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_https_fetch_http_200; html_text_review
+      verified_clauses:
+        - Springer Nature applies a risk-based framework across authors, reviewers and editors; human accountability is non-transferable and AI must not replace scholarly judgement.
+        - Green assistive use is permitted; Amber evaluative or interpretive use requires human oversight, verification and transparent disclosure; Red opaque use, delegated responsibility, confidentiality breaches and fabricated material are not permitted.
+        - Authors remain accountable for originality, accuracy and integrity and should disclose AI use for transparency; the AI policy page does not set a single disclosure location. The journal's Preparing your material page separately requires LLM use to be documented in Methods or, when no Methods section exists, a suitable alternative.
+        - Confidential manuscripts and peer-review materials must not be uploaded to unsecured or public AI systems. Reviewers remain responsible for their assessment and should disclose AI use in their report.
+        - Editors remain accountable for decisions. Nature Portfolio editorial AI is limited to specified support such as summarising, retrieving or highlighting; editors make all decisions.
+    image_integrity:
+      title: Image integrity and standards — Nature Materials
+      url: https://www.nature.com/nmat/editorial-policies/image-integrity
+      source_version: live_page_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_https_fetch_http_200; html_text_review
+      general_image_clauses:
+        - Images for review should be minimally processed; the final image must represent original data and meet community standards.
+        - Editors may request unprocessed source files during peer review or after publication; retain raw data and metadata.
+        - Name image-acquisition tools and processing software and document key acquisition settings and processing manipulations in Methods.
+        - Do not combine images acquired at different times or locations unless the composite is clearly described as time-averaged or a time-lapse sequence; mark and describe essential juxtaposition boundaries.
+        - Cloning, healing or other tools that deliberately obscure manipulation are unacceptable. Brightness/contrast changes must be applied consistently to the entire image and controls; do not erase data or selectively emphasize regions.
+      microscopy_clauses:
+        - Apply adjustments to the whole image. Avoid threshold manipulation, expansion/contraction of signal ranges and alteration of high signals.
+        - Disclose pseudocolouring and nonlinear adjustments such as gamma changes; state relevant per-channel adjustments in the legend.
+        - Methods should identify equipment and acquisition software; relevant figure legends should identify manipulations such as deconvolution, reconstruction, rendering, filtering, thresholding or projection.
+      limits:
+        - Gel and blot rules are retained on the source page but only apply when those data types occur; they are not generalized to materials-science figures.
+        - This page does not establish a blanket prohibition on all AI-assisted scientific figures; consult the exact relevant AI and artwork policy before use.
+    preparing_material:
+      title: Preparing your material — Nature Materials
+      url: https://www.nature.com/nmat/submission-guidelines/preparing-your-submission
+      source_version: live_page_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_https_fetch_http_200; html_text_review
+      verified_clauses:
+        manuscript_contents:
+          - Manuscript file includes Methods, Figures and Extended Data where applicable; also include cover letter; Supplementary Information is optional.
+          - LLMs such as ChatGPT do not satisfy authorship criteria.
+          - LLM use must be documented in Methods, or a suitable alternative part if Methods is unavailable.
+          - Findings should include sufficient method and material details to enable expert replication.
+        extended_data:
+          maximum_display_items: 10
+          note: Online-only items support the main article but are not main display items.
+        cover_letter:
+          disclose_related_manuscripts: true
+          prior_editor_discussions: true
+          double_anonymized_review_author_details: Put author affiliation and contact information in cover letter instead of manuscript.
+        supplementary_information:
+          sent_to_reviewers: true
+          inclusion: Include information needed to understand and replicate the work and relevant to its conclusions.
+    initial_formatting:
+      title: Formatting your initial submission — Nature Materials
+      url: https://www.nature.com/nmat/submission-guidelines/initial-formatting
+      source_version: live_page_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_https_fetch_http_200; html_text_review
+      verified_clauses:
+        - Initial submissions do not need special formatting, provided the study is described suitably for editorial assessment and peer review.
+        - Accepted initial file formats are PDF, Word or TeX/LaTeX; TeX/LaTeX submissions should include compiled PDFs.
+        - Further formatting of text and images is required if accepted for publication.
+      figure_parameters: none_specified_on_this_page
+    aip_and_formatting:
+      title: AIP and formatting — Nature Materials
+      url: https://www.nature.com/nmat/submission-guidelines/aip-and-formatting
+      source_version: live_page_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_https_fetch_http_200; html_text_review
+      applicability: >-
+        Formatting requirements on this page apply after the manuscript is
+        accepted in principle (AIP), when detailed production instructions are
+        sent; they are not initial-submission requirements.
+      verified_clauses:
+        manuscript:
+          accepted_formats: [Word, TeX/LaTeX]
+          pdf_final_submission_accepted: false
+          tables: Include at the end of the text document; complex tables may be separate Excel files.
+        figures:
+          citation_order: Cite figures in sequence in the main text.
+          minimum_resolution_dpi: 300
+          maximum_width_mm: 180
+          standard_label_font: sans-serif
+          standard_label_size_pt: {minimum: 5, maximum: 7}
+          greek_character_font: Symbol
+          scale_representation: Use scale bars, not magnification factors.
+          editable_content: Do not flatten labels, scale bars or error bars onto images.
+          legend: Include a brief title and panel descriptions in sequence; report centre values, error bars and how calculated, sample size, statistical test and P values where applicable.
+        permissions:
+          requirement: Authors must secure rights to publish protected third-party figures and illustrations.
+          biorender: Confirm full publish licence or free trial plan when submitting BioRender figures.
+    final_artwork_guide:
+      title: Nature Branded Research Journals Guide to Preparing Final Artwork
+      url: https://www.nature.com/documents/NRJs-guide-to-preparing-final-artwork.pdf
+      linked_from: https://www.nature.com/nmat/submission-guidelines/aip-and-formatting
+      source_version: live_pdf_no_version_label
+      verified_date: '2026-12-03'
+      verification_method: official_pdf_opened_and_text_reviewed
+      applicability: >-
+        Guide says it applies to Nature Branded Research Journals and lists
+        article types. Retain its article-type-specific width/color distinctions;
+        check editorial instructions for the specific Nature Materials paper.
+      verified_clauses:
+        text:
+          font: sans-serif; Helvetica or Arial preferred
+          size_pt: {minimum: 5, maximum: 7}
+        widths_mm:
+          original_research_and_review_content:
+            one_column: 88
+            two_column: 180
+          all_other_content:
+            one_column: 58
+            two_column: 121
+            three_column: 185
+        maximum_figure_height_mm_by_caption_words:
+          under_300: {one_column: 130, two_column: 185}
+          under_150: {one_column: 180, two_column: 210}
+          under_50: {one_column: 220, two_column: 225}
+        colour:
+          original_research_content: RGB
+          other_content: CMYK
+        export:
+          line_art_graphs_charts_schematics: editable vector; AI, EPS or PDF
+          photographs_complex_technical_illustrations: bitmap at least 300 dpi at maximum use size
+          do_not_upscale_bitmap_resolution: true
+          keep_text_and_overlays_editable: true
+          recommended_maximum_file_size_mb: 50
+        rights:
+          third_party_images: Source and permission required
+          biorender: Include on Third Party Rights form and confirm full licence or trial plan
+  conflict_and_scope_notes:
+    - >-
+      The AIP page gives a maximum figure width of 180 mm. The linked artwork
+      guide distinguishes content types and lists 185 mm for three-column
+      "all other content"; do not merge these into one universal limit. Follow
+      the applicable article-type instruction and editor's production request.
+    - >-
+      The artwork guide is for final artwork and the AIP page is also expressly
+      post-acceptance. These values must not be used as initial-submission
+      defaults or for another journal.
+    - >-
+      Image-integrity processing clauses are not numerical figure-production
+      specifications and do not authorize or prohibit generative AI by themselves.
+  rules:
+    - id: do_not_infer_portfolio_scope
+      statement: Do not transfer these Nature Materials or branded-journal figure parameters to other journals.
+      severity: hard_stop
+    - id: do_not_infer_article_stage
+      statement: Do not use AIP/final-artwork dimensions as initial-submission defaults.
+      severity: hard_stop
+    - id: recheck_before_submission
+      statement: Confirm the target article type and the current editor/submission instructions before production use.
+      severity: required
+  pending_verification:
+    - target_article_type_and_editor_specific_production_instructions
+    - confirm current policy again when the target submission is prepared
+  notes:
+    - This is a verified reference profile, not the user's selected submission target or a ready-to-use submission checklist.
+    - The rules are source-bound and stage-bound; source text should be rechecked before an actual submission.

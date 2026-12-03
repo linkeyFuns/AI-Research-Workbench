@@ -1,0 +1,64 @@
+schema_version: '1.0'
+case_id: DEMO-006
+asset_id: DEMO-006-OI-transition-map
+asset_version: '0.1'
+updated: '2026-12-03'
+status: evidence_linked_internal_draft
+scope: NIST O I 777 nm 三条精细结构发射跃迁的能级示意；不展示激发机制或数据集拟合权重映射
+records:
+  - id: TR-OI-777-1944
+    assertion: 777.1944 nm 空气中观测线，对应 3p 5P_3 -> 3s 5S°_2
+    evidence_type: official_atomic_database_line_record
+    source_id: NIST-O-I-777
+    source_locator: NIST ASD Lines Data O I query, observed air wavelength 777.194 nm
+    applicability: NIST ASD v5.12 返回的原子谱线记录；用于本图标注
+    limitations: 查询页面未提供所选波长的不确定度；观测谱宽不用于判定该线可分辨性
+  - id: TR-OI-777-4166
+    assertion: 777.4166 nm 空气中观测线，对应 3p 5P_2 -> 3s 5S°_2
+    evidence_type: official_atomic_database_line_record
+    source_id: NIST-O-I-777
+    source_locator: NIST ASD Lines Data O I query, observed air wavelength 777.417 nm
+    applicability: NIST ASD v5.12 返回的原子谱线记录；用于本图标注
+    limitations: 查询页面未提供所选波长的不确定度；观测谱宽不用于判定该线可分辨性
+  - id: TR-OI-777-5388
+    assertion: 777.5388 nm 空气中观测线，对应 3p 5P_1 -> 3s 5S°_2
+    evidence_type: official_atomic_database_line_record
+    source_id: NIST-O-I-777
+    source_locator: NIST ASD Lines Data O I query, observed air wavelength 777.539 nm
+    applicability: NIST ASD v5.12 返回的原子谱线记录；用于本图标注
+    limitations: 查询页面未提供所选波长的不确定度；观测谱宽不用于判定该线可分辨性
+  - id: TR-OI-777-JWEIGHTS
+    assertion: 不能把公开数据集 j1/j2 确定映射到以上任一跃迁
+    evidence_type: dataset_dictionary_and_method_audit
+    source_id: DEMO-006-sources-and-model-audit
+    source_locator: sources.yaml known_limits; model_reconstruction_audit.md 待原始拟合定义或来源方确认
+    applicability: 当前归档的数据包说明、论文及作者博士论文证据范围
+    limitations: 来源方确认或公开原拟合定义出现前，不得给 j1/j2 指定跃迁
+  - id: TR-OI-777-EXCITATION
+    assertion: 本案例没有足以支持具体碰撞激发或粒子布居路径的来源证据
+    evidence_type: project_scope_boundary
+    source_id: DEMO-006-sources-and-model-audit
+    source_locator: sources.yaml and model_reconstruction_audit.md
+    applicability: 当前案例边界
+    limitations: 该记录表示缺少本图所需证据，不代表相关物理路径不存在
+sources:
+  NIST-O-I-777:
+    title: NIST Atomic Spectra Database, version 5.12, Lines Data for O I
+    url: 'https://physics.nist.gov/cgi-bin/ASD/lines1.pl?A_out=0&I_scale_type=1&J_out=on&allowed_out=1&bibrefs=1&conf_out=on&de=0&en_unit=0&enrg_out=on&forbid_out=1&format=0&intens_out=on&line_out=0&low_w=7700&max_low_enrg=&max_str=&max_upp_enrg=&min_accur=&min_intens=&min_str=&order_out=0&output=0&output_type=0&page_size=15&plot_out=0&show_av=2&show_calc_wl=1&show_obs_wl=1&spectra=O+I&submit=Retrieve+Data&term_out=on&tsb_value=0&unc_out=1&unit=0&upp_w=7800'
+    verified_on: '2026-12-02'
+    recorded_air_wavelength_nm: [777.1944, 777.4166, 777.5388]
+    verification_note: NIST 查询结果给出三条跃迁和能级；结果页面未提供所选观测或 Ritz 波长的不确定度
+  DEMO-006-sources-and-model-audit:
+    source_files:
+      - sources.yaml
+      - model_reconstruction_audit.md
+      - source/PSST_Ceppelli_2021_Data/Stark/README.md
+    verification_date: '2026-12-03'
+    limitation: j1/j2 组件映射、center 数学定义及原拟合设置未确定
+figure:
+  editable_source: outputs/oi_777_transition_map.svg
+  generated_by: scripts/build_atomic_transition_map.py
+  output_formats: [SVG]
+  font_dependencies: system sans-serif fallback stack; no fonts bundled
+  target_journal: not specified
+  cross_platform_visual_check: not performed

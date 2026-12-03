@@ -1,0 +1,51 @@
+review:
+  asset_id: ASSET-SCIENTIFIC-ANNOTATION-KIT
+  asset_version: "0.1"
+  reviewer: "Codex（内部自检；非独立审阅）"
+  date: "2026-12-03"
+  purpose_and_scope: "对通用科研图注/标注矢量组件的结构、说明、渲染预览、可编辑源和复用边界进行内部审查；不审查任何科研数据或具体图件。"
+  target_standard_and_version: "未指定目标期刊或机构；尺寸、字号及标注格式未作官方合规结论。"
+  hash_baseline_date: "2026-12-03"
+  hash_baseline_note: "对组件 SVG、说明、元数据 YAML 与 PNG 预览建立 SHA-256 基线；映射见 04_Toolkit/evidence_hashes.yaml。"
+  hashes:
+    svg_sha256: e97c029c7ac62ab405ae33bb99bcd9e08474eeb71f80372b75bac2385156919b
+    readme_sha256: 4a9d4a7a2977ed0632e291c827ca3f630edcfa6caf600e7163e69f67d5cf2f25
+    metadata_sha256: 9752d92569e21b5a2767c35ac38ac74391d5afd77e3e76ec01c2a700728868f4
+    preview_sha256: 4bdf4a65c93d5553a18bc4498297dda3100de205f399338110456a93eb3e0ef1
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: "组件只包含几何形状和编辑提示，不含数据、模型结果或科学断言；箭头、比例尺、区间和边界均要求由项目证据定义语义。此项仅审查素材本身。"
+    academic_compliance:
+      status: needs_revision
+      evidence: "没有目标投稿规范；组件画布与字号只是预览布局，不代表官方尺寸或格式要求。"
+    visual_communication:
+      status: pass
+      evidence: "本机 Inkscape 导出 1200 px PNG 并逐项目视；七张卡片内部图形与分行说明均在边界内，预览未见明显遮挡或裁切。此结论限于当前本机渲染。"
+    editability:
+      status: needs_revision
+      evidence: "SVG 由独立文本、路径、线和形状元素组成，Inkscape 可解析并渲染；尚未在目标编辑器内逐对象修改、保存、重开。"
+    reproducibility:
+      status: needs_revision
+      evidence: "已记录源 SVG、说明、元数据和 PNG 的摘要；未在第二台设备或另一软件环境重建预览。"
+    research_integrity:
+      status: pass
+      evidence: "说明文档明确禁止把图形形状默认解释为统计区间、因果关系、比例尺或设备边界，并要求使用者依据项目方法、数据及图注解释含义；未复用第三方图像、字体文件或机构标志。"
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - "目标投稿及其图注、字号和输出规范未指定。"
+    - "独立审阅及目标编辑器逐对象编辑测试未完成。"
+    - "跨平台、色觉模拟与打印效果未检查。"
+    - "素材未声明开放许可；再分发前须核对适用政策。"
+  corrective_actions:
+    - "指定用途后按官方规范适配画布和标注方式。"
+    - "在目标编辑器中修改、保存、重开并检查输出对象。"
+    - "需要用于具体科学图件时，复核每个符号的证据、定义、单位及图注。"
+    - "按组织政策确认再分发条件。"
+  evidence_paths:
+    - "03_Assets/science_figure_annotation_kit_v0.1/annotation_components.svg"
+    - "03_Assets/science_figure_annotation_kit_v0.1/README.md"
+    - "03_Assets/science_figure_annotation_kit_v0.1/components.yaml"
+    - "03_Assets/science_figure_annotation_kit_v0.1/annotation_components_preview.png"
+    - "06_Deliverables/阶段05进度报告_v0.1.md"

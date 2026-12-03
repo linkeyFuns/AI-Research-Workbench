@@ -1,0 +1,94 @@
+review:
+  asset_id: DEMO-006-OI-triplet
+  asset_version: '1.0'
+  reviewer: Codex
+  date: '2026-12-03'
+  purpose_and_scope: 基于 4TU.ResearchData CC BY 4.0 实测光谱的 O I 777 nm 候选三重线归属与仪器线宽演示；非本项目实验结果
+  target_standard_and_version: 目标期刊未指定；图件为内部分析示例，正式投稿尺寸与格式待核验。
+  hashes:
+    source_archive_sha256: 3e1b048345d118885ea06bfe08e185fdd83e1d8ea0865e8059bfa05129fb82c3
+    source_lines_sha256: 145f39c5eef2c8c063ea765d6ad8e636fb793a2f39df5d3d8c0db265b74d2e9e
+    analysis_summary_sha256: 336c485469317a2da89a26e298c9e55cc2ef6c71b698e5a207feeb9689076388
+    model_mapping_screen_script_sha256: c67df28d95d3b59017a0ddc55d3c766f9912933ef5eb10594040c15aec3803fb
+    model_mapping_screen_result_sha256: 95052db5c52ce5b90d261611b60f9ec513c7f18303dfd7bd221a160194c0cf23
+    model_reconstruction_audit_sha256: 709aeb3fbd60d135334864f857cb2b3f5ff955a2bf211a73ae75c55deb0c8ebb
+    case_readme_sha256: 2aa85aef2f3244308039d9828581f31fb315d460ca3707aeb57f8609ea5e10a1
+    uncertainty_record_sha256: a2cceed4693988cf34105a47690bff639094298186a51c364bfcfb423bf8ed1a
+    sources_yaml_sha256: 8aab16f409640671a82427908e2e338b8db7b4f21c0ad56cd208470d61531b41
+    technical_report_docx_sha256: c0380aec4eaca45b60864f3995eb029ea04c695144f1d486b5aecc22837c4088
+    technical_report_pdf_sha256: f09ded8b968a9c8a315950e3a157e4a06b26e72980810c6edd5a3274c7e1a06f
+    technical_report_builder_sha256: ad0d1ac9cb7c9f08e54ac755e30055169b53a95da22158663676b92c48606625
+    technical_report_sha256: 40256e535eb12b49c0aa17fc46a53f4ce3c6434ab099e95472236c8056361c92
+    raw_sample_audit_sha256: 3f60c6254ed5aa3b32c4b0c68734d071183689318ae4f6c2ba67482b7b0202e0
+    analysis_script_sha256: 3327810e1aae187a0811efba632d680a96ea803f17a8ec8cf1df817ee3b7caa3
+    local_figure_support_sha256: 433d7b2c6678d4c007bb14ce09dcc1a8d43cc3ab8c0fa61bb7e76cae90f5f078
+    style_profile_sha256: b41f4db4077e98fbdf62bc39cbc2229fa021620d51674ab35d4033d6a3e5511d
+    requirements_sha256: dd6c335f8ad65a569141a110594f110533934100c04eea86c2e8213c9b8dbb94
+    wheel_lock_sha256: 74a4d5e7f33da09febda34640e318a9231304f514bed36a3c41a22dc7c847975
+    environment_record_sha256: 3fe1220ec398c04ae4a52df789306910e8e0963661bc99676b593563dec2267e
+    figure_zh_png_sha256: ce92e34462ad35d3d9f54d0b8f593a83c50999a251df3610a2ec6c2f6c13ac0b
+    figure_en_pdf_sha256: 56008610905d6cbb2bd6d7cc289f0ff329980c5d6a1940d2fff8a913d3ae3359
+    geometry_checks_sha256: befba84d6384adf34b38b7776ba2bed024d56cd6dc6809b484225d1405f7477b
+    alignment_zh_sha256: 97ca6477bb0b1210e0346e2cd19f9f6297f584dcc207a1354bdb8157007e24e4
+  hash_source: 2026-12-03 本地 SHA-256 文件校验；随包 MANIFEST.sha256 可复核
+  dimensions:
+    scientific_correctness:
+      status: pending
+      evidence: 独立复核原文 Appendix A（DOI 10.1088/1361-6595/ac2411）确认 105 ns 图示采用加权 O I 三重线拟合，并以 O2 afterglow 确定 Voigt 仪器响应 FWHM 0.29±0.01 nm；NIST
+        ASD 核对三个空气波长。修正采样筛查为相邻样本间线性基线插值、左右采样间隔相加，上界 <0.053962 nm（约 18.6%）；这是近似采样网格筛查，不是物理线宽或成因证据。该点仍标人工复核、未自动剔除。数据字典确认 777.846260 nm 是拟合三重线中心，j1/j2
+        是权重；不能与局部最大值当作同一量比较。数据字典确认 Spectra/*_calib.txt 的 Calibrated 列是任意单位光谱强度，未声明为波长参考线或轴残差；因此不能据此量化 777 nm 轴偏差。期刊论文及作者博士论文支持加权三重线与仪器 Voigt/Stark Lorentzian 卷积结构；但 j1/j2 到三条跃迁的映射、center 数学定义和拟合目标/边界/范围/实现均未披露，故不能声称复现原始拟合。波长轴残差与原始采集上下文亦仍缺失，暂不定因或逐线归属。本次检查 TU/e 官方数据门户及所存数据包（35 个 TXT、5 个 Markdown，无可见拟合代码文件），并在所列公开检索范围内未找到可核验的源拟合仓库；不能据此断言作者从未发布代码。六种 j1/j2 排列的探索性拟合在不同局部样本筛查条件下最优项变化、RMSE 近似并列，拟合 Stark 宽度也明显改变；该筛查不能确定真实映射或判定样本成因，见模型审计及脚本/JSON。
+      # 独立探索筛查：六种排列在不同局部排除条件下最优项变化，映射仍未确定；详见模型审计 JSON 和脚本。
+    academic_compliance:
+      status: pending
+      evidence: 4TU 数据集记录 CC BY 4.0，原始档案保留；TU/e 仓储页将论文 PDF 标识为 TAVERNE，PDF 不随工作站重新分发。图示和说明保留 DOI；目标期刊未指定。
+    visual_communication:
+      status: pass
+      evidence: 修正版中英 PNG 已目视检查；最高原始采样点用橙色倒三角标为待复核，图注明确这是采样网格近似上界，不是测得物理线宽，且不判成因。两语言 Matplotlib 面板对齐检查 strict 模式完成，尺寸 150.5 × 91.0 mm、1778 × 1075
+        px @300 dpi。PNG/PDF/SVG 均生成。
+    editability:
+      status: needs_revision
+      evidence: 输出 PDF 和 SVG 保留矢量格式；外部 figure-style/figure-composer 内核依赖本机绝对路径，跨平台编辑兼容性未核验。
+    reproducibility:
+      status: needs_revision
+      evidence: 原始完整存档、提取数据、输入映射及分析脚本已保留；绘图辅助和版本档案位于工作站内。requirements-demo-006.txt 固定 Python 依赖版本；Windows x86_64 / CPython 3.13 wheel 哈希记录在 requirements-demo-006-win-cp313-hashed.txt。该锁已在本机离线安装并通过
+        pip check，之后完整脚本退出码为 0，outputs/ 目录 15 个文件 SHA-256 无变化。已知局限：只在同一 Windows 11 / CPython 3.13.14 主机验证，第二主机、其他操作系统、其他 Python ABI 和跨软件编辑兼容性未验证。
+    research_integrity:
+      status: pass
+      evidence: 明确标为公开数据分析示例；相对强度未经绝对定标，不由拟合混合中心推断单线跃迁，不声称分辨三条线，也不将结果归为用户实验。
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+  - 期刊论文与作者博士论文已补入模型结构证据；原始 j1/j2 组件映射、center 定义、拟合目标和源实现仍缺失，未声称原模型复现。
+  - 实测窗口最大值与拟合三重线中心不是同一量；文章和作者博士论文已支持模型结构，但 j1/j2 对应分量、center 数学定义、拟合范围/目标/约束及源实现仍缺失。任何自建拟合必须清楚标为假设重建。
+  - 数据包附带强度校准文件，但其字段定义不提供波长参考标准、轴校正系数或残差；不能把这些文件误作已验证的波长校准记录。
+  - 最高原始采样点的采样网格近似上界低于所报仪器响应 FWHM；该近似筛查不能分类成因。须取得原始采集上下文和校准残差后再评估。
+  - 目标期刊未指定；第二主机、其他操作系统及其他 Python ABI 未验证，图件跨软件编辑兼容性未验证。
+  corrective_actions:
+  - 已补记期刊论文 Appendix A、作者博士论文第 4 章 §4.5.1、数据字段说明与 NIST 查询依据；在缺少模型参数映射时，不得将假设重建称作源模型复现。
+  - 不得在解释中心偏移前将拟合中心作为单条谱线波长或输出电子密度结论。
+  - 保留该原始样本及强度；不得仅凭宽度筛查自动删除、替换或称为已确认噪声。
+  - 目标投稿确定后核验官方图件规格；在第二主机或其他操作系统按记录安装依赖并复跑，比较输出哈希或定义可接受的数值/视觉差异。
+  evidence_paths:
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/README.md
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/technical_report_v1.md
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/model_reconstruction_audit.md
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/uncertainty_evidence_record.yaml
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/scripts/model_mapping_screen.py
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/model_mapping_screen_2026-12-03.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/sources.yaml
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/source/source_record.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/source/PSST_Ceppelli_2021_Data/Spectra/README.md
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/data/NIST_OI_777_triplet.csv
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/scripts/analyze_triplet.py
+  - 04_Toolkit/figure_support.py
+  - 01_Design_System/figure_style_profile_v1.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/requirements-demo-006.txt
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/requirements-demo-006-win-cp313-hashed.txt
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/environment-demo-006.yaml
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/analysis_summary.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/raw_sample_audit_105ns.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/figure_zh.png
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/figure_en.pdf
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/alignment_render_zh.json
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/alignment_render_en.json

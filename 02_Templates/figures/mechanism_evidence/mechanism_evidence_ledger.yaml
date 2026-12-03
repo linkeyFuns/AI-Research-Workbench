@@ -1,0 +1,44 @@
+schema_version: '0.1'
+status: template_pending_research_content
+diagram:
+  id: null
+  title: null
+  research_question: null
+  system_boundary: null
+  conditions_and_scope: null
+  target_use: null
+  target_standard_and_version: pending_verification
+  verified_date: null
+  figure_file: mechanism_diagram_template.svg
+  figure_sha256: null
+  notes: null
+node_records: []
+# Add one record for each ID printed in the figure. Do not infer node meaning from its shape.
+# node_record_template:
+#   id: N-01
+#   label: null
+#   definition: null
+#   evidence_class: observed | reported | model_based | inference | hypothesis
+#   source_id: null
+#   source_locator: null
+#   scope_and_limits: null
+claim_records: []
+# Add one record for every relation/arrow ID printed in the figure.
+# claim_record_template:
+#   id: R-01
+#   figure_element: null
+#   from_node: N-01
+#   to_node: N-02
+#   wording: null
+#   relation_type: pending_definition
+#   evidence_class: observed | reported | model_based | inference | hypothesis
+#   source_id: null
+#   source_title_and_version: null
+#   source_url_or_project_path: null
+#   source_locator: null
+#   data_or_quote_reference: null
+#   scope_and_limits: null
+#   opposing_or_missing_evidence: null
+#   source_sha256: null
+#   verification_status: pending_source_review
+#   reviewer_and_date: null

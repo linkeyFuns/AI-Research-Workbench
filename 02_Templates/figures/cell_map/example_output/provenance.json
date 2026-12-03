@@ -1,0 +1,38 @@
+{
+  "template": "cell-map-v0.1",
+  "created": "2026-12-03",
+  "source_kind": "simulation",
+  "source_reference": "values invented for this template demonstration",
+  "source_note": "Synthetic rectangular cells; no physical interpretation",
+  "input_file": "example_cells.csv",
+  "input_sha256": "f562542dc09e35c96168a9c428c7c4867f5f13c72eae55f2f0314fb431e27512",
+  "script_sha256": "55c48dfb740df794c60960c0e7b19adf1f0575d3c418e78812e1707fe9651d60",
+  "columns": [
+    "x_left",
+    "x_right",
+    "y_bottom",
+    "y_top",
+    "value"
+  ],
+  "rows_and_cells": 6,
+  "grid_shape": {
+    "y_intervals": 2,
+    "x_intervals": 3
+  },
+  "x_label": "x coordinate (arbitrary)",
+  "y_label": "y coordinate (arbitrary)",
+  "color_label": "Synthetic value (arbitrary)",
+  "color_limits": {
+    "minimum": 0.0,
+    "maximum": 8.0
+  },
+  "colormap": "viridis",
+  "aspect": "auto",
+  "transformation": "none; values and explicit cell bounds plotted without interpolation, aggregation, sorting, or clipping",
+  "size_mm": {
+    "width": 120.0,
+    "height": 92.0
+  },
+  "text_size_pt": 8.0,
+  "matplotlib_version": "3.11.1"
+}

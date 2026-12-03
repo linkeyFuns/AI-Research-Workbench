@@ -1,0 +1,41 @@
+review:
+  asset_id: DEMO-004
+  asset_version: system_v2
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: '通用 OES 装置示意，用于内部教学'
+  target_standard_and_version: '目标期刊及具体设备规范待核验'
+  hash_baseline_date: '2026-12-02'
+  hash_baseline_note: '基于当日文件建立基线，用于后续变化检测。'
+  hashes:
+    zh_svg_sha256: 885b8cb3991bbe7790d949f784153cc3a9e1f313cf25dd73119ccdeee885224d
+    en_svg_sha256: d9b1b0a3ac41e2dc05188bf001f388a34be04c2f0046c7f64d453df721998501
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '腔外光纤、视窗和光谱仪关系参照公开实验方法，实际布局和视场明确为示意。'
+    academic_compliance:
+      status: pending
+      evidence: '公开来源及日期已记录，投稿规范尚未确定。'
+    visual_communication:
+      status: needs_revision
+      evidence: '双语图已目视检查，样式 PASS。原始碰撞各 7 fail、1 warn，基线拆分后各 0 fail、0 warn。SVG 检查有尺寸及字号提示，正式用途待复核。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 保留文字对象，目标软件打开和编辑待验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '脚本、配置和导出结果已保存，跨机器重跑待验证。'
+    research_integrity:
+      status: pass
+      evidence: '示意图不声明设备型号、实验结果或实际观测角度。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '目标设备及校准配置、投稿规范和跨软件兼容性待确认。'
+  corrective_actions:
+    - '依据具体机台资料修订并复审。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-004/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-004/system_v2_qa_zh/pdf_collisions.json'
+    - '05_Research/plasma_spectroscopy/DEMO-004/system_v2_qa_zh/pdf_collisions_line_traces.json'

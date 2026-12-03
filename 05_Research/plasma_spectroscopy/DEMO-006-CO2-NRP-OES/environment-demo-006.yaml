@@ -1,0 +1,32 @@
+case_id: DEMO-006
+schema_version: '1.0'
+status: pinned_environment_tested_on_one_platform
+updated: '2026-12-02'
+runtime:
+  implementation: CPython
+  python: 3.13.14
+  platform: Windows 11 x64 (10.0.26300)
+  reproducible_pdf_timestamp: '2026-12-02T00:00:00Z (SOURCE_DATE_EPOCH=1796169600, set by the analysis script)'
+  requirements_file: requirements-demo-006.txt
+  wheel_hash_lock: requirements-demo-006-win-cp313-hashed.txt
+  wheel_hash_scope: Windows x86_64 / CPython 3.13 compatible wheels only
+packages:
+  numpy: 2.5.3
+  matplotlib: 3.11.1
+  Pillow: 12.3.0
+  contourpy: 1.3.3
+  cycler: 0.12.1
+  fonttools: 4.64.0
+  kiwisolver: 1.5.1
+  packaging: '26.3'
+  pyparsing: 3.3.2
+  python-dateutil: 2.9.0.post0
+  six: 1.17.0
+verification_scope:
+  clean_virtual_environment: passed_twice_in_isolated_venv_on_same_host
+  hash_locked_offline_install: passed_from_downloaded_wheelhouse_with_require_hashes
+  script_after_hash_locked_install: passed_exit_code_0
+  output_directory_files_unchanged: 15
+  second_host: not_tested
+  second_operating_system: not_tested
+  wheel_hashes: recorded_for_windows_x86_64_cp313_lock_file

@@ -1,0 +1,71 @@
+profile:
+  id: nature_portfolio_ai_policy
+  publisher: Springer Nature / Nature Portfolio
+  scope: Nature Portfolio authors, peer reviewers and editors; individual journal or article-type instructions may add requirements
+  source_url: https://www.nature.com/nature-portfolio/editorial-policies/ai
+  verified_date: '2026-12-03'
+  source_version: null
+  verification_method: official_web_page_read_full_text_for_ai_policy; partial_read_for_portfolio_image_integrity_page
+  access_limit: On 2026-12-03 the official web reader returned the full Nature Portfolio AI policy and Nature initial-submission page. The Nature Portfolio image-integrity page returned an editorial-reference index rather than its detailed image clauses; detailed figure rules are separately recorded from the official Nature Research Figure Guide and are scoped to that guide.
+  status: ai_policy_full_text_verified_image_integrity_page_partial
+  limitations:
+    - The page presents a periodically reviewed risk framework and does not expose a version number in the retrieved text.
+    - Target journal, article type, research field and submission stage may impose more specific disclosure or image requirements; confirm their current author instructions.
+    - The Nature Portfolio image-integrity landing page did not expose its detailed clauses in the current page read; do not infer those clauses from a journal-specific page.
+    - The prohibition on generative AI in figures is recorded from the linked official Nature Research Figure Guide and should not be inferred to unrelated publishers.
+  policy:
+    core_expectations:
+      - Human accountability for scholarly content, review and editorial decisions is non-transferable.
+      - AI may support clarity, efficiency and exploration, but must not replace scholarly judgement or determine conclusions, evaluations or editorial decisions.
+      - Authors should disclose AI use for transparency and remain accountable for originality, accuracy and integrity; the policy describes disclosure as trust-building, and specific placement should be verified for the target journal.
+      - Manuscripts, peer-review reports and sensitive data must not be shared with unsecured or public AI systems.
+    risk_framework:
+      green_permitted_assistive:
+        scope: Expression, organization or efficiency without influencing scholarly or evaluative judgement; reversible and verifiable, with no new intellectual content.
+        examples: [language polishing, structure or formatting suggestions, translation, data cleaning, deduplication]
+        expectation: Permitted; disclosure supports transparency.
+      amber_caution_evaluative_or_interpretive:
+        scope: May influence interpretation, framing, emphasis or judgement but remains under human control.
+        examples: [method suggestions, explanatory summaries, comparing results with literature, exploratory pattern identification, explaining statistical outputs]
+        expectation: Permitted with human oversight, verification and disclosure; demonstrate human-led accountability.
+      red_not_permitted:
+        scope: Opaque or unverifiable output, replacement of accountable human contribution, confidentiality breach or integrity compromise.
+        examples: [presenting AI-generated hypotheses or conclusions as human-derived, fabricating data/citations/results, undisclosed core reasoning, AI authorship, delegating peer review, photorealistic deepfakes]
+    author_use:
+      disclosure: Authors should disclose AI use for transparency. The associated Nature initial-submission page says LLM use should be documented in Methods, or a suitable alternative where Methods is unavailable; verify target-journal placement before submission.
+      authorship: AI systems/tools cannot be listed as authors or take responsibility for the manuscript.
+      image_generation: Generative AI use in figures is not permitted under the official Nature Research Figure Guide, including Photoshop Generative Fill and content-aware AI editing. Do not use generative AI to create or alter scientific figures under this guide.
+    peer_review:
+      confidentiality: Do not upload manuscripts, peer-review reports or confidential material to unsecured or public AI systems.
+      disclosure: Reviewers should disclose AI assistance in their report; AI must not replace expert evaluation, reasoning, recommendations or decisions.
+    editorial_use:
+      permitted_functions: [summarise, retrieve, highlight information]
+      accountability: Editors make all decisions; any substantive AI use beyond the listed functions is declared on an individual article basis.
+      accessory_content: Nature Portfolio journals may use Springer Nature developed or approved tools to generate accessory content; authors or editors edit and fact-check that content.
+      governance: Existing research-integrity, ethics and editorial-governance processes apply; the policy is reviewed periodically.
+    integrity_veto:
+      prohibited: [fabricating data/citations/results, presenting AI conclusions as human-derived, listing AI as author, undisclosed AI use that creates core research reasoning, delegating peer review, generative-AI-created or altered figures under the Nature Research Figure Guide]
+  official_sources:
+    - title: Artificial Intelligence (AI) — Nature Portfolio editorial policy
+      url: https://www.nature.com/nature-portfolio/editorial-policies/ai
+      verified_date: '2026-12-03'
+      source_version: null
+      verification_method: official_web_page_read_full_text
+      verified_details: Full policy text read on 2026-12-03, including Green-Permitted, Amber-Exercise caution, and Red-Not permitted risk levels; author accountability and disclosure; reviewer independence, confidentiality and disclosure; editorial use limited to summarising, retrieving or highlighting information with editorial decisions remaining human; and periodic policy review.
+      limitation: No policy version number is displayed; recheck the live page and target journal instructions at submission.
+    - title: Image Integrity — Nature Research Figure Guide
+      url: https://research-figure-guide.nature.com/figures/image-integrity/
+      verified_date: '2026-12-03'
+      verification_method: official_web_page_read
+      scope: Figure and image integrity guidance; states that generative AI in figures is not permitted.
+    - title: Initial submission — Nature
+      url: https://www.nature.com/nature/for-authors/initial-submission
+      verified_date: '2026-12-03'
+      verification_method: official_web_page_read_full_text
+      scope: Nature journal submission page; documents LLM use in Methods or suitable alternative.
+    - title: Image integrity and standards — Nature Portfolio
+      url: https://www.nature.com/nature-portfolio/editorial-policies/image-integrity
+      verified_date: '2026-12-03'
+      verification_method: official_web_page_read; page returned editorial-reference index
+      scope: Nature Portfolio image-integrity policy landing page; current read exposed references to image guidance but not detailed clauses.
+      limitation: Do not claim a full audit of the image-integrity landing page; detailed principles are recorded only against the specific official pages that were read.

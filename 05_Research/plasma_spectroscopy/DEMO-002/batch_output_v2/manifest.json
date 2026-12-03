@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {
+      "id": "gaussian_simulation",
+      "input": "theoretical_gaussian.csv",
+      "wavelength_unit": "nm",
+      "medium": "unspecified",
+      "intensity_label": "Intensity (a.u.)",
+      "source_kind": "simulation"
+    }
+  ]
+}

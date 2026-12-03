@@ -1,0 +1,2 @@
+# Dependency for quality_check.py, review_inventory.py, verify_evidence_hashes.py and related audits.
+PyYAML==6.0.3

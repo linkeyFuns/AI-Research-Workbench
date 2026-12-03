@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\15418\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+    "C:\\Users\\15418\\.workbuddy\\skills\\nature-figure\\scripts\\audit_figure_collisions.py",
+    "AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\output_v2\\spectrum.pdf",
+    "--json"
+  ],
+  "cwd": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站",
+  "exit_code": 0,
+  "stdout": "{\n  \"pdf\": \"AI-Research-Workbench\\\\05_Research\\\\plasma_spectroscopy\\\\DEMO-002\\\\output_v2\\\\spectrum.pdf\",\n  \"auditable\": true,\n  \"verdict\": \"PASS\",\n  \"page_count\": 1,\n  \"visible_text_box_count\": 13,\n  \"text_trace_count\": 13,\n  \"stroke_path_count\": 14,\n  \"filled_region_count\": 13,\n  \"image_region_count\": 0,\n  \"summary\": {\n    \"fail\": 0,\n    \"warn\": 0,\n    \"contained_fill_overlays\": 0,\n    \"contained_image_overlays\": 0\n  },\n  \"thresholds\": {\n    \"text_inset_pt\": 0.6,\n    \"min_overlap_ratio\": 0.05,\n    \"clipping_tolerance_pt\": 0.5\n  },\n  \"findings\": []\n}\n",
+  "stderr": ""
+}

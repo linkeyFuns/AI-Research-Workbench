@@ -1,0 +1,49 @@
+review:
+  asset_id: TEMPLATE-GRAPHICAL-ABSTRACT
+  asset_version: 0.1
+  reviewer: "Codex（内部自检；非独立审阅）"
+  date: "2026-12-03"
+  purpose_and_scope: "通用图文摘要空白版式与内容模板；审查叙事结构、安全边界、渲染预览和文件追溯，不审查任何填入后的研究内容。"
+  target_standard_and_version: "目标期刊、会议或机构未指定；官方版式规范未适用/核验。"
+  hash_baseline_date: "2026-12-03"
+  hash_baseline_note: "对本次交付的 SVG 源、Markdown 内容模板及 PNG 预览建立 SHA-256 基线；映射登记于 04_Toolkit/evidence_hashes.yaml。"
+  hashes:
+    svg_sha256: 781c1bd506ecbc88ab0037e71380ec1c112891c2812f0c359e7643705302880b
+    content_sha256: 8aaffd31f95ac7d6a62d10475ae82743fd48f672c83b8e9091bd98bc7a7b50d5
+    preview_sha256: 366aad1e5f13980ca5d6b199d01459e6d8b5f0af9b0ccf83de9e213044227f0e
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: "空白模板未包含实测值、模型输出、文献结论或科学事实。提示文字要求填写来源、单位、范围及证据支持的结论；此判断不覆盖未来填入的研究内容。"
+    academic_compliance:
+      status: needs_revision
+      evidence: "模板明确标注目标尺寸、方向、格式和分辨率待按目标官方指南核验；当前没有目标活动及其版本，因此不作合规结论。"
+    visual_communication:
+      status: pass
+      evidence: "本机 Inkscape 导出 PNG 并逐张目视检查；在当前预览中未见明显遮挡、裁切或文字重叠，区块层级和占位框可读。此检查仅限本机该导出尺寸。"
+    editability:
+      status: needs_revision
+      evidence: "SVG 按独立 text/shape 元素组织，且本机 Inkscape 成功解析渲染；尚未逐个在目标编辑器内修改、保存并重开，跨软件兼容待核验。"
+    reproducibility:
+      status: needs_revision
+      evidence: "当前 SVG 与 PNG 已记录 SHA-256，预览由本机 Inkscape 渲染；尚未在第二环境按同一流程重新导出并比较。"
+    research_integrity:
+      status: pass
+      evidence: "模板提示区分实测、公开数据、理论、模拟和示意，要求提供图件来源与许可，并限制结论与证据范围。未核实的目标规范和具体研究字段以待填写/待核验表示。"
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - "目标期刊、会议或机构官方规范尚未指定与核验。"
+    - "尚无独立学科审阅。"
+    - "目标编辑器中对象编辑、保存/重开及跨软件渲染尚未验证。"
+    - "预览重建仅在当前 Windows/Inkscape 环境执行。"
+  corrective_actions:
+    - "明确具体用途后逐项核验官方要求，并按目标改版。"
+    - "安排独立学科审阅；当前内部自检不能替代。"
+    - "在用户实际目标编辑器中进行对象修改、保存、重开与输出检查。"
+    - "在另一台设备或软件环境重建预览并比较关键布局。"
+  evidence_paths:
+    - "02_Templates/reports/GRAPHICAL_ABSTRACT_LAYOUT_TEMPLATE.svg"
+    - "02_Templates/reports/GRAPHICAL_ABSTRACT_CONTENT_TEMPLATE.md"
+    - "02_Templates/reports/GRAPHICAL_ABSTRACT_LAYOUT_TEMPLATE_preview.png"
+    - "06_Deliverables/阶段04进度报告_v0.8.md"

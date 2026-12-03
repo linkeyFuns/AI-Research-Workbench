@@ -1,0 +1,102 @@
+case_id: DEMO-005
+schema_version: '1.0'
+status: literature_extraction_pending_review
+paper:
+  title: Effect of Substrate Temperature on the Structural, Optical and Electrical Properties of DC Magnetron Sputtered VO2 Thin Films
+  authors_short: Zhang et al.
+  journal: Materials
+  year: 2022
+  volume: 15
+  issue: 21
+  article_number: 7849
+  doi: 10.3390/ma15217849
+  pmc: PMC9657141
+  license: CC BY 4.0
+  verified_on: '2026-12-02'
+substrates:
+  values: [single-crystal p-Si (100), r-cut sapphire]
+  source: Methods
+  per_substrate_parameter_differences_reported: false
+conditions:
+  - parameter: target_material
+    value: vanadium
+    unit: null
+    detail: high purity
+    reported_purity_percent: 99.95
+    source: Methods
+    origin: current_study
+  - parameter: argon_flow
+    value: 100
+    unit: sccm
+    source: Methods
+    origin: current_study
+  - parameter: oxygen_flow
+    value: 1.3
+    unit: sccm
+    source: Methods_and_Table_1
+    origin: current_study
+  - parameter: dc_sputtering_power
+    value: 100
+    unit: W
+    source: Table_1
+    origin: current_study
+  - parameter: working_pressure
+    value: 1.3
+    unit: Pa
+    source: Methods
+    origin: current_study
+    note: Table 1 separately reports 1.33 Pa; unresolved source precision difference.
+  - parameter: working_pressure
+    value: 1.33
+    unit: Pa
+    source: Table_1
+    origin: current_study
+    note: Methods separately reports 1.3 Pa; do not normalize silently.
+  - parameter: deposition_duration
+    value: 2
+    unit: h
+    source: Methods_and_Table_1
+    origin: current_study
+  - parameter: substrate_temperature
+    values: [350, 400, 450, 500, 550, 600]
+    unit: degC
+    source: Methods_and_Table_1
+    origin: current_study_six_values
+    phase_by_temperature:
+      '350': V2O5
+      '400': V2O5
+      '450': V2O5
+      '500': VO2
+      '550': VO2
+      '600': VO2
+  - parameter: substrate_temperature
+    value: 650
+    unit: degC
+    source: Table_1_row_marked_reference_17
+    origin: cited_comparison_condition
+    associated_reference:
+      citation: Zhang et al., J. Alloys Compd. 848 (2020), 156323
+      doi: 10.1016/j.jallcom.2020.156323
+    note: Keep outside the current study's six substrate-temperature points.
+  - parameter: substrate_cleaning
+    value: ultrasonically cleaned in ethanol and dried in air
+    unit: null
+    source: Methods
+    origin: current_study
+not_reported:
+  - argon_partial_pressure
+  - oxygen_partial_pressure
+  - target_to_substrate_distance
+  - substrate_bias
+  - target_diameter
+  - substrate_rotation
+  - substrate_temperature_measurement_location_and_uncertainty
+  - deposition_rate
+  - film_thickness
+  - cleaning_duration
+  - ethanol_grade
+source_urls:
+  article: https://pmc.ncbi.nlm.nih.gov/articles/PMC9657141/
+  ncbi_bioc_xml: https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9657141/unicode
+  doi: https://doi.org/10.3390/ma15217849
+  cited_reference_17_doi: https://doi.org/10.1016/j.jallcom.2020.156323

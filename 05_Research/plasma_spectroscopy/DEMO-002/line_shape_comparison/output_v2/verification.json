@@ -1,0 +1,48 @@
+{
+  "rows": 1601,
+  "fwhm_nm": [
+    1.0,
+    1.0,
+    0.9999999999997653
+  ],
+  "relative_tail_at_2_nm": {
+    "gaussian": 1.525878906250001e-05,
+    "lorentzian": 0.05882352941176471,
+    "voigt": 0.03060485214252872
+  },
+  "csv_replay_bytes_equal": true,
+  "formats": {
+    "zh": {
+      "pdf_size_mm": [
+        150.0,
+        67.0
+      ],
+      "png_size_px": [
+        1771,
+        791
+      ],
+      "png_replay_pixels_equal": true,
+      "svg_live_text_count": 33,
+      "pdf_minimum_text_pt": 6.0,
+      "pdf_collision_failures": 0,
+      "pdf_collision_warnings": 0,
+      "panel_alignment": "PASS"
+    },
+    "en": {
+      "pdf_size_mm": [
+        150.0,
+        67.0
+      ],
+      "png_size_px": [
+        1771,
+        791
+      ],
+      "png_replay_pixels_equal": true,
+      "svg_live_text_count": 33,
+      "pdf_minimum_text_pt": 6.0,
+      "pdf_collision_failures": 0,
+      "pdf_collision_warnings": 0,
+      "panel_alignment": "PASS"
+    }
+  }
+}

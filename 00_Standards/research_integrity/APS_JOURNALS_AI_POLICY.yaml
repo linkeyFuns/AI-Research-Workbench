@@ -1,0 +1,63 @@
+profile:
+  id: aps_journals_ai_policy
+  publisher: American Physical Society (APS)
+  scope: Authors and reviewers for APS journals; policy states it governs author manuscript preparation and reviewer peer review, with editors restricted to APS-managed/licensed tools
+  source_url: https://journals.aps.org/authors/appropriate-use-ai-tools
+  verified_date: '2026-12-03'
+  source_version: null
+  announcement_date: '2026-06-17'
+  verification_method: official_web_page_read
+  status: publisher_policy_verified_journal_specific_details_required
+  access_limit: Official APS Journals AI policy and Physical Review E author guide were read through the web page reader. A separate local HTTPS request to journals.aps.org encountered an anti-automation browser challenge; no local HTTP 200 is claimed for those pages. The APS announcement page returned HTTP 200 by direct local HTTPS request.
+  limitations:
+    - The policy page is periodically updated and does not display a version number; recheck before submission or review.
+    - Individual journal and article instructions may add requirements; this is a publisher-wide baseline.
+    - APS permits AI-assisted data visualizations under conditions. This is not blanket permission for any generated illustration or image modification; ensure scientific accuracy, rights, licensing, attribution, and compliance with APS editorial policies.
+policy:
+  authors:
+    accountability:
+      - AI cannot replace author expertise, judgment, or accountability, and cannot be listed as an author.
+      - Authors are responsible for accuracy and must review and refine AI-generated content.
+      - Keep a record of AI use.
+    disclosure:
+      substantive_uses: Required in the paper. Includes scientific reasoning or interpretation; drafting or revising scientific claims, conclusions or explanations; literature synthesis beyond routine organization; figure generation or image analysis; derivations/calculations; material code generation/debugging; simulations/numerical analysis; data/statistical analysis.
+      placement: AI Use Disclosure section below Conflicts of Interest.
+      required_details: [tool name and version, how AI assisted, how the authors directed the tool, how output was verified]
+      light_editing: Polishing, condensing, or light text editing does not require disclosure.
+      research_methods: AI used to conduct the actual research, such as data analysis, must also be disclosed in Methods.
+      figures: AI use for figure generation should also be mentioned and explained in the figure caption.
+    figures_and_rights:
+      allowed: AI may be used for data visualizations, subject to verification and rights protection.
+      requirements: [figures/graphics must be accurate and scientifically correct, media must accurately represent the paper, comply with copyright/licensing/attribution, follow APS editorial policies and proper permissions, review tool terms for rights claims and usage limits]
+  reviewers:
+    allowed_uses: [organize thoughts, prioritize feedback, improve clarity or tone, translate review, use AI as a learning tool]
+    disclosure: If AI helps draft or edit a review beyond light editing, tell the editor with tool name/version, assistance, direction, and verification details.
+    confidentiality: Review material may only be used with AI tools whose terms state that uploaded manuscripts or reports will not be used as training data; uploading confidential review content to unrestricted tools is prohibited.
+    rights: Check that the tool claims no rights over reviewer content and imposes no usage limits.
+    accountability: Reviewer remains responsible for the final report and must review and refine AI output.
+  editors:
+    tools: Only APS-managed and licensed AI tools, vetted so uploaded content is never used as training data.
+    disclosure: Substantive AI use in editorial writing beyond light editing must be disclosed with tool name/version, assistance, direction, and verification details.
+  integrity_veto:
+    prohibited: [AI listed as author, undisclosed substantive AI use, unverified scientific claims or figures, misleading or inaccurate visual representations, rights/licensing/attribution violations, sharing confidential review materials with unrestricted AI, using AI in place of author/reviewer/editor judgment]
+official_sources:
+  - title: Appropriate Use of AI Tools — APS Journals
+    url: https://journals.aps.org/authors/appropriate-use-ai-tools
+    verified_date: '2026-12-03'
+    page_read: true
+    access_note: Read through official web page reader; local HTTPS client encountered anti-automation challenge.
+  - title: APS announcement of updated journals AI policy
+    url: https://www.aps.org/about/news/2026/06/releases-updated-ai-policy-journals
+    verified_date: '2026-12-03'
+    policy_update_date: '2026-06-17'
+    direct_https_status: 200
+  - title: Physical Review E — Information for Authors
+    url: https://journals.aps.org/pre/authors
+    verified_date: '2026-12-03'
+    page_read: true
+    access_note: Read through official web page reader; confirms Physical Review E scope includes plasma physics and directs authors to APS AI policy.
+  - title: Information for Reviewers — APS Journals
+    url: https://journals.aps.org/referees
+    verified_date: '2026-12-03'
+    page_read: true
+    access_note: Read through official web page reader; restates reviewer confidentiality restrictions.

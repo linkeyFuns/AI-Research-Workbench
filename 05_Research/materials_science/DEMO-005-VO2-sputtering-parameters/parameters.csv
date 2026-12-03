@@ -1,0 +1,10 @@
+parameter,value,unit,source_location,origin,notes
+Vanadium target purity,99.95,%,Methods,current_study,High-purity vanadium target
+Argon flow,100,sccm,Methods,current_study,
+Oxygen flow,1.3,sccm,Methods and Table 1,current_study,
+DC sputtering power,100,W,Table 1,current_study,
+Working pressure,1.3,Pa,Methods,current_study,Table 1 separately reports 1.33 Pa
+Working pressure,1.33,Pa,Table 1,current_study,Methods separately reports 1.3 Pa
+Deposition duration,2,h,Methods and Table 1,current_study,
+Substrate temperature,350;400;450;500;550;600,degC,Methods and Table 1,current_study six temperature settings,Phase entries in parameters.yaml
+Substrate temperature,650,degC,Table 1 row [17],cited comparison condition,Not one of the current study's six settings

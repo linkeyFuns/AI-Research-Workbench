@@ -1,0 +1,42 @@
+review:
+  asset_id: DEMO-002
+  asset_version: 'line_shape_comparison v1.0, output_v2'
+  reviewer: Codex
+  date: '2026-12-01'
+  purpose_and_scope: '理论线形教学与阶段 07 内部验证'
+  target_standard_and_version: '目标期刊与正式投稿要求待核验'
+  hashes:
+    profiles_csv_sha256: 7782d93371abf1ffd2ee66ac2d8349263d7009384dbf7a2e1f083f680bc1015c
+    zh_png_sha256: 4ae787e735a5d437d03ed2af824b74567c8431ea28d508229c0e09c52470619b
+    en_pdf_sha256: f65d57a2fe6850e5dc2521713136d03225a02681b23661ca0a405b28af08c65e
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '独立读取 1601 行 CSV，验证峰值、对称性、单侧单调性和三条曲线的半高全宽。半高全宽复算值为 1、1、0.9999999999997653 nm。'
+    academic_compliance:
+      status: pending
+      evidence: '已核对 SciPy 官方模型定义。期刊、投稿阶段及各自图件要求待核验。'
+    visual_communication:
+      status: pass
+      evidence: '中英文 PNG 已目视检查。两张 PDF 的面板对齐与碰撞检查通过，各 0 fail、0 warn。PDF 最小文字 6 pt，页面 150 × 67 mm。仅限本教学图版，未运行结构图 style_guard。'
+    editability:
+      status: needs_revision
+      evidence: '两份 SVG 各保留 33 个文字对象。指定矢量编辑软件的打开、字体替换和另存未验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '同机重跑后 CSV 字节一致，中英文 PNG 像素一致。生成入口、色板、依赖版本及外部内核哈希已记录。其他环境未验证。'
+    research_integrity:
+      status: pass
+      evidence: '图题与图注明确标为理论模型，完整强度值留在 CSV。无实测数据、拟合或实验归属结论。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '目标期刊、投稿阶段、正式版式检查及图宽待核验。'
+    - '跨机器字体和指定编辑软件兼容性待核验。'
+  corrective_actions:
+    - '有正式投递需求时按目标规范和目标编辑环境复审。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/output_v2/provenance.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/output_v2/verification.json'

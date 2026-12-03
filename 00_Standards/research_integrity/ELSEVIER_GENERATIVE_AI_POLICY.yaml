@@ -1,0 +1,68 @@
+profile:
+  id: elsevier_generative_ai_journals
+  publisher: Elsevier
+  scope: Elsevier 期刊作者、审稿人与编辑使用生成式 AI 和 AI 辅助工具；具体期刊要求可能不同
+  source_url: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals
+  verified_date: '2026-12-03'
+  source_updated: '2026-06'
+  source_version: null
+  verification_method: directly_accessed_official_page
+  status: publisher_policy_verified_journal_specific_requirements_pending
+  limitations:
+    - 出版社页面说明政策会随实践更新，且各期刊适用的 AI 使用范围可能不同；投稿前检查目标期刊及稿件类型的实时要求。
+    - 本档案只摘录作者工作流相关政策，不代表出版社全部编辑政策、期刊特定指南或法律意见。
+  policies:
+    authors:
+      human_accountability: 作者必须监督、核验并对最终稿件内容负责；AI 不得替代作者的批判判断、专业知识、分析与原创贡献。
+      disclosure:
+        required: manuscript_preparation_ai_use
+        location: 稿件中单独的 AI 声明，投稿时提交并随发表文章公开
+        include: [工具名称, 使用目的, 人工监督程度]
+        exceptions:
+          - 仅拼写、语法和标点检查无需声明
+          - 仅用于无障碍目的的专门辅助技术无需声明
+          - 对句子结构或内容组织作实质改写时需要披露
+      research_process: 若 AI 用于研究过程而非稿件准备，应在方法部分详细说明；代码辅助也按相关领域的有效性和可复现标准记录。
+      confidentiality_and_rights:
+        - 使用前检查数据隐私、机密性、个人信息、知识产权及工具服务条款。
+        - 确认输入材料授权范围、是否用于训练、输出是否受限于后续发表。
+      authorship: AI 工具不得列为作者、共同作者或以作者身份引用；作者需对准确性、完整性、偏差、来源及原创性负责。
+    figures_images_and_artwork:
+      explanatory_images:
+        permitted: true
+        disclosure: 图注披露具体工具、版本和用途，并加入通用 AI 声明；核验图示准确、原创并有第三方材料许可。
+      data_visualizations:
+        permitted: only_if_faithfully_derived_from_underlying_data_with_reproducible_methods
+        must_not: [伪造结果, 虚构或篡改底层数据, 制作未忠实派生于数据与方法的图]
+        disclosure: 方法部分披露工具/模型名称、版本、开发者或制造商及可复现方法。
+      primary_research_images:
+        rule: 不得使用 AI 创建或改动并非研究中直接获得的原始观察或实验图像；图像调整应使用既定图像处理软件。
+      research_methods_exception:
+        permitted: true
+        disclosure: 若 AI 属于正式研究设计或研究方法，应在方法部分可复现地说明名称、版本、开发者/制造商（如适用）及其用途。
+      graphical_abstracts:
+        general_purpose_generative_ai: prohibited
+        guidance: 使用专门科学插图工具，并核查出版授权。
+      journal_cover_art:
+        permitted: only_with_prior_permission_from_editor_and_publisher
+    peer_review:
+      manuscript_upload: prohibited
+      use: AI 仅可辅助改善审稿报告语言结构或背景文献搜索，且须保障保密并由审稿人独立评价。
+      disclosure: 在审稿报告中说明工具及用途；基础拼写和语法检查无需披露。
+    integrity_veto:
+      prohibited: [伪造数据或结果, 编造或篡改参考文献, 以 AI 生成或修改原始研究图像, 将 AI 列为作者, 上传保密审稿稿件]
+      reviewer_rule: 审稿人不得将提交稿件或其中任何内容上传到 AI 工具。
+  official_sources:
+    - title: Generative AI policies for journals
+      url: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals
+      source_updated: '2026-06'
+      verified_date: '2026-12-03'
+      source_locations:
+        - For authors
+        - The use of AI tools in figures, images and artwork
+        - For reviewers
+        - Frequently asked questions
+    - title: Elsevier Artwork sizing
+      url: https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing
+      verified_date: '2026-12-03'
+      scope: 出版社一般图件可读性和分辨率指导；目标期刊指南优先

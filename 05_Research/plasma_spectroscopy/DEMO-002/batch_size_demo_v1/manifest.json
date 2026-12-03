@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "small",
+      "input": "theoretical_gaussian.csv",
+      "wavelength_unit": "nm",
+      "medium": "unspecified",
+      "intensity_label": "Normalized intensity",
+      "source_kind": "simulation",
+      "width_mm": 85,
+      "height_mm": 60,
+      "text_size_pt": 8
+    },
+    {
+      "id": "large",
+      "input": "theoretical_gaussian.csv",
+      "wavelength_unit": "nm",
+      "medium": "unspecified",
+      "intensity_label": "Normalized intensity",
+      "source_kind": "simulation",
+      "width_mm": 150,
+      "height_mm": 85,
+      "text_size_pt": 8
+    }
+  ]
+}

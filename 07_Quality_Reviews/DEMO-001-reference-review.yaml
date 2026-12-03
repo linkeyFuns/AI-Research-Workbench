@@ -1,0 +1,50 @@
+review:
+  asset_id: DEMO-001
+  asset_version: 'nist_ar_i_selected.csv; 2026-12-01'
+  reviewer: Codex
+  date: '2026-12-01'
+  purpose_and_scope: 'NIST ASD 四条 Ar I 参考记录的转录审查；不评估用户实验谱峰'
+  target_standard_and_version: '内部参考数据，未指定投稿目标'
+  asset_path: '05_Research/plasma_spectroscopy/DEMO-001/nist_ar_i_selected.csv'
+  asset_sha256: ee8d89d451e8ad54a3629697f07eefb85d2a6771a16231347b09198a8df6328f
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '仅限四行字段转录：对照 NIST 查询页物种、观测与 Ritz 空气波长、上下能级及引用编号；空不确定度与页面空项一致。不验证实验归属或原始论文数值。'
+    academic_compliance:
+      status: needs_revision
+      evidence: '已记录数据库版本、DOI 和查询链接；L2634 的 NIST 书目元数据已登记，T5223 已按 NIST 单条引用详情核对为 Wiese et al. 1989（见 re_review 与 REFERENCE_CHECK_2026-12-02.md）。未逐项核验 Norlén 原文表格数值，且未指定投稿目标，因此本维度仍需修改。'
+    visual_communication:
+      status: not_applicable
+      evidence: '本资产是内部 CSV 数据摘录，没有图形或版面交付。'
+      not_applicable_reason: '本次审查仅覆盖公开数据库 CSV 的字段转录，不包含图形、表格版面或其他视觉交付。'
+    editability:
+      status: pass
+      evidence: 'CSV 为 UTF-8 文本，标准 CSV 解析得到四行和九个字段；不代表已验证某一软件的编辑效果。'
+    reproducibility:
+      status: needs_revision
+      evidence: '完整查询参数保存在案例说明中；本机下载完整响应遇 HTTP 403，未保存原始结果快照，数据库后续版本可能变化。'
+    research_integrity:
+      status: pass
+      evidence: '案例明确标识公开数据库摘录、非完整谱线表及非用户测量；不确定度空白未解释为零。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '未保存 NIST 查询原始完整响应；源页面可能变化。'
+    - 'Norlén 原文表格中四条数据尚未逐项核对；T5223 书目映射已核验，但论文跃迁概率值未使用。'
+    - '未提供实验光谱、校准和分辨率，不能完成谱峰归属。'
+  corrective_actions:
+    - '在可访问时保留原始结果并核对数据库版本与字段。'
+    - '目标投稿任务明确后核验其要求；若需引用 NIST 原始论文数值，逐项核对原文并复审。'
+    - '使用实测数据时检查波长介质、校准、分辨率与潜在重叠线。'
+  re_review:
+    date: '2026-12-02'
+    reviewer: Codex
+    scope: '仅补核 T5223 的 NIST 官方书目映射，不复核原论文数值或实验谱峰归属'
+    result: 'NIST 官方编号 T5223 映射到 Wiese et al. 1989；整体结论仍为 needs_revision。'
+    evidence_path: '05_Research/plasma_spectroscopy/DEMO-001/REFERENCE_CHECK_2026-12-02.md'
+    source_url: 'https://physics.nist.gov/cgi-bin/ASBib1/get_ASBib_ref.cgi?db=tp&db_id=5223&comment_code=&element=Ar&spectr_charge=1&ref=5223&type='
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-001/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-001/nist_ar_i_selected.csv'
+  source_url: 'https://physics.nist.gov/cgi-bin/ASD/lines1.pl?A_out=0&I_scale_type=1&J_out=on&allowed_out=1&bibrefs=1&conf_out=on&en_unit=0&enrg_out=on&forbid_out=1&format=0&g_out=on&intens_out=on&line_out=0&low_w=690&order_out=0&output=0&output_type=0&page_size=15&plot_out=0&show_av=2&show_calc_wl=1&show_obs_wl=1&spectra=Ar&submit=Retrieve+Data&term_out=on&tsb_value=0&unc_out=1&unit=1&upp_w=920'

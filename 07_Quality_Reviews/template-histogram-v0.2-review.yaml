@@ -1,0 +1,80 @@
+review:
+  asset_id: TEMPLATE-HISTOGRAM
+  asset_version: '0.2'
+  reviewer: Codex（内部自检；非独立审阅）
+  date: '2026-12-03'
+  purpose_and_scope: 审查直方图模板 v0.2、SVG 文本节点、人工模拟输入、分箱逻辑及 Inkscape 命令行导出；不解释真实实验分布。
+  target_standard_and_version: 未指定目标期刊、机构或目标编辑器；尺寸、字号与色板不是官方规范。
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: 本版本源文件、测试、输入、导出、计数表、provenance、Inkscape 导出及进度记录的 SHA-256 见 04_Toolkit/evidence_hashes.yaml。
+  hashes:
+    readme_sha256: 1def825805e1d1c1b67f12b1a90ff0284583666b423f6dc818761f7ab0045b0b
+    script_sha256: 4d8b9a4209b5e9f1c0ad7fbc97393003de6e0cbf7d40bb846bd42559dbd1668f
+    test_sha256: 59e6cb1483a400ca83f2fa1490f6570b2c21fc65be83b32d16673aa936ce3af4
+    svg_text_test_sha256: cf1759e922c2a3a82ddd165b7d5198006ba7e94c09b22189e650342947d682fe
+    input_sha256: 7086fa454bb110598a6ff83996286816558d662792abb814dd08c61e905216b3
+    palette_sha256: 3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da
+    svg_sha256: 0dc3b4932d2a0f23ef890d4d1c36b1bcbc32a27009acbe7fbff8cb0656cacfe6
+    pdf_sha256: aff30ec2dfa14a0f64c11779420ebf8f6d0a500c8eb3949270489da6739a61f2
+    preview_sha256: 8d762d81dfc493b6ced70e567589a717ff2708ee14261d1c87ebfe2f8c0be569
+    counts_sha256: 1cb76c3a33cf0521fdf4b68caf6c08e4f21ecea4064258ecd272c4abdca5ff42
+    provenance_sha256: 27ab5d522941cd4620afb2831824eacd000dae1dd2d5c70f2f49535b9f01e109
+    inkscape_svg_copy_sha256: 0dc3b4932d2a0f23ef890d4d1c36b1bcbc32a27009acbe7fbff8cb0656cacfe6
+    inkscape_pdf_sha256: 2956bd14103f1c322908d0767c187093a2b4007f369f69ca9c44060355167e47
+    inkscape_png_sha256: 75c58d21f5098bec06e246e66bcd158140bd4229973c420b8f76171e2f2892aa
+    validation_note_sha256: 1c169afe3d87b048582ea17ac4a7f5bd3c8cfb55d6dc16563887ec56100f6734
+    gui_roundtrip_copy_sha256: 90571afebdd52c25804f6a298bc319c0e43efdf2ae48abd9ea7b73581963982b
+    gui_roundtrip_note_sha256: 1174597c00abea2dffe5c57f7a55c8f830d1e7460de8dbc43848c204ce97524c
+    gui_stage_report_sha256: 968506fec7b8c03f388c0c454e41749b1d66ae1ae782884fd58aad48fd82eee9
+    stage_report_sha256: d5732d8e1baa4546525f9acf029aee4131670458c9da4d66d16d7d343894e24e
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: 沿用 v0.1 已测分箱逻辑；v0.2 原有 7 项脚本测试通过，2 组共 30 个合成观测全部计入 5 个显式等宽箱。
+    academic_compliance:
+      status: needs_revision
+      evidence: 目标投稿和机构未指定；尺寸、字体及模板参数须按实际要求核验。
+    visual_communication:
+      status: pass
+      evidence: 本机 Inkscape 导出 1600 px PNG 已目视检查；标题、共享横坐标、原始计数纵坐标和系列线型可辨。独立复审及打印未做。
+    editability:
+      status: pass
+      evidence: Inkscape 1.4.4 GUI 中已对该人工模拟直方图输出副本改标题、保存、关闭、重开；重开后曲线、图例及新标题可见。结论仅适用一份本机输出副本，不外推所有 SVG/软件/系统。
+    reproducibility:
+      status: needs_revision
+      evidence: 脚本、输入、色板、计数、provenance、SVG/PDF/PNG 留存；仅当前 Windows/Python/Matplotlib
+        与 Inkscape 环境验证。
+    research_integrity:
+      status: pass
+      evidence: 输入明确是合成示例；显式等宽边界、超界拒绝、不归一化、不拟合、不推断，不能表述为实验结果。
+  overall: needs_revision
+  internal_release: approved_for_internal_template_demonstration
+  veto_reason: null
+  unresolved:
+  - 未指定目标投稿；其他模板、软件、系统/设备的 GUI 往返未验证。
+  - 没有独立统计/学科审阅或跨平台复现。
+  - 真实数据应用须按研究设计选箱并报告来源、样本量、单位及选箱依据。
+  corrective_actions:
+  - 如需用于其他编辑器或设备，再对目标文件执行 GUI 往返检查。
+  - 按目标期刊/机构要求检查页面尺寸、字体和输出格式。
+  - 第二环境重跑并由独立审阅者核对科学解释。
+  evidence_paths:
+  - 02_Templates/figures/histogram/v0.2/README.md
+  - 02_Templates/figures/histogram/v0.2/histogram.py
+  - 02_Templates/figures/histogram/v0.2/test_histogram.py
+  - 02_Templates/figures/histogram/v0.2/test_svg_text_export.py
+  - 02_Templates/figures/histogram/v0.2/example_observations.csv
+  - 02_Templates/figures/histogram/v0.2/example_output/figure.svg
+  - 02_Templates/figures/histogram/v0.2/example_output/figure.pdf
+  - 02_Templates/figures/histogram/v0.2/example_output/figure.png
+  - 02_Templates/figures/histogram/v0.2/example_output/bin_counts.csv
+  - 02_Templates/figures/histogram/v0.2/example_output/provenance.json
+  - 02_Templates/figures/histogram/v0.2/example_output/inkscape_export/editable_roundtrip.svg
+  - 02_Templates/figures/histogram/v0.2/example_output/inkscape_export/figure.pdf
+  - 02_Templates/figures/histogram/v0.2/example_output/inkscape_export/figure.png
+  - 02_Templates/figures/histogram/v0.2/INKSCAPE_IMPORT_EXPORT.md
+  - 06_Deliverables/阶段03进度报告_v1.0.md
+  - 02_Templates/figures/histogram/v0.2/GUI_ROUNDTRIP_CHECK_v0.1.md
+  - 02_Templates/figures/histogram/v0.2/example_output/figure_gui_roundtrip_v0.1.svg
+  - 06_Deliverables/阶段03进度报告_v0.7.md
+  - 02_Templates/figures/multipanel_lines/series_palette_6.json

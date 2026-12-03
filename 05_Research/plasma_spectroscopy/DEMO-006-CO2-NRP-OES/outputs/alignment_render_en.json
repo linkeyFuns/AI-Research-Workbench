@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "workbench-matplotlib-panel-alignment",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 1,
+    "exemptions": 0
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "workbench-matplotlib-panel-alignment",
+    "figure": {
+      "width_pt": 426.6141732283465,
+      "height_pt": 257.9527559055118
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          0.0,
+          127.55905511811024,
+          426.6141732283465,
+          257.9527559055118
+        ]
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          0.0,
+          0.0,
+          426.6141732283465,
+          102.04724409448819
+        ]
+      }
+    ],
+    "row_groups": [],
+    "column_groups": [
+      {
+        "id": "column-1",
+        "panels": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "boundary_groups": [],
+    "exemptions": []
+  },
+  "comparisons": [
+    {
+      "id": "column-1",
+      "panels": [
+        "a",
+        "b"
+      ],
+      "left_edge_delta_pt": 0.0,
+      "right_edge_delta_pt": 0.0,
+      "max_delta_pt": 0.0,
+      "status": "pass"
+    }
+  ],
+  "findings": []
+}

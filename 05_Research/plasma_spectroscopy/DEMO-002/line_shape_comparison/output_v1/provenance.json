@@ -1,0 +1,28 @@
+{
+  "data_kind": "theoretical_simulation",
+  "center_offset_nm": 0.0,
+  "target_fwhm_nm": 1.0,
+  "log_display_floor": 1e-05,
+  "normalization": "divide by peak",
+  "parameters": {
+    "gaussian_sigma_nm": 0.42466090014400953,
+    "lorentzian_gamma_nm": 0.5,
+    "voigt_sigma_nm": 0.27769017599926143,
+    "voigt_gamma_nm": 0.27769017599926143
+  },
+  "python": "3.13.14",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.1",
+  "font_families": {
+    "zh": "Microsoft YaHei",
+    "en": "Arial"
+  },
+  "sha256": {
+    "source": "d1db9ad8d0e9aad3b05f5bab05f272afd441c3ce584401ce6c602d98a4a83b75",
+    "data_style": "f3bde45ac1977dc9abaa1116ba847c12ef37a5ab907e55883f11816ac8d38aca",
+    "style_kernel": "d60f25bc9a4f80e568b3a1ccf2a266de26d90e1821b4efb6b60ca4c93569a16b",
+    "alignment_audit": "3fd6426506e7a72326899b90cdce0fb4e3b80ba51b75d61a7fe25266578eed13",
+    "profiles.csv": "7782d93371abf1ffd2ee66ac2d8349263d7009384dbf7a2e1f083f680bc1015c"
+  }
+}

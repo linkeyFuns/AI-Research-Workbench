@@ -1,0 +1,501 @@
+# 科研素材工作站核心知识快照 v1.9
+
+归档日期 2026-12-01。此快照供 ChatGPT 查阅。各节 SHA-256 对应工作站原文件，文中所列相对路径可在解压后的工作站目录定位。正式用途须核对目标官方来源。
+
+---
+
+# 原文件 MASTER_PLAN.md
+
+SHA-256 `49ee640c60c5737b44421d436b05d59e0ffc5c77f9cb9059caef0c8f38b33237`
+
+---
+title: 科研素材工作站建设总计划
+version: '1.0'
+status: active
+updated: '2026-12-01'
+scope: 通用科研素材工作站，首批面向低温等离子体光谱与材料科学
+source: '科研素材工作站计划，2026-12-01；阶段状态为本次实施记录'
+---
+
+# 科研素材工作站建设总计划
+
+本文件是建设入口。先阅读 项目总指令（工作站路径 `PROJECT_INSTRUCTIONS.md`），按 任务路由（工作站路径 `TASK_ROUTER.md`） 识别任务，再使用 科研绘图规范（工作站路径 `SCIENTIFIC_FIGURE_STANDARD.md`）、规范索引（工作站路径 `STANDARDS_INDEX.md`） 和 质量审查（工作站路径 `QUALITY_CONTROL.md`），按 资产管理（工作站路径 `ASSET_MANAGEMENT.md`） 归档。
+
+在 ChatGPT 中，可从个人空间的[科研素材工作站首页](https://chatgpt.com/space/page_cc11320bca9881918c7e38acf76773fd)发起任务，查看制作与审查规则、阶段成果和汇报模板。原 ChatGPT 项目知识库及项目设置的同步状态另行核验。
+
+## 八阶段与当前进度
+
+| 阶段 | 建设内容与验收目标 | 当前状态 |
+| --- | --- | --- |
+| 01 | 基础设施与管理制度。总指令、任务路由、目录、版本、交付规范可用 | 本批基础文件已建立，具体任务运行仍需案例验证 |
+| 02 | 学术规范知识库。官方来源、适用范围、版本、核验记录及按目标配置 | 已建立 Nature、PSST、PST、Elsevier、北大学位论文和科研诚信档案，其他目标和参数待核验 |
+| 03 | 科研绘图生产。数据图、机制图、装置图、流程图、组合图和概念插图的流程及模板 | CSV 数据图和双语流程图已试运行，双语装置图（工作站路径 `05_Research/materials_science/DEMO-003/README.md`）通过工作站样式检查。其他图型和目标投稿适配待建设 |
+| 04 | 学术文档生产。表格、PPT、海报、图文摘要和技术文档 | 已建立 Markdown 实验参数表、DOCX 草稿、[四页可编辑的汇报草稿](https://chatgpt.com/space/page_1ab19bedb0ec8191a0f8e2708fc0e132)及科研技术报告模板（工作站路径 `02_Templates/reports/TECHNICAL_REPORT_TEMPLATE.md`）。汇报四页已在 ChatGPT 渲染检查，技术报告已用高斯模拟验证。母版与目标软件兼容性、DOCX 视觉审查、海报和图文摘要待建设 |
+| 05 | 可复用素材与模板。配色、字体、组件、仪器、学科组件及绘图模板 | 已有单系列数据图色板、绘图原型和双语流程图空白模板；其他资产与正式复审待建设 |
+| 06 | 六维质量审查。结果、证据和科学性及诚信否决机制 | 已对模拟图和公开参考数据留存六维审查与哈希；结论均为需修改，完整自动检查待建设 |
+| 07 | 真实案例验证。光谱、谱线模型、磁控溅射、实验系统、技术路线、参数表、汇报及组合图 | 已归档 NIST Ar I 公开参考线、三种理论线形（工作站路径 `05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/README.md`）和基于公开来源的反应磁控溅射装置示意（工作站路径 `05_Research/materials_science/DEMO-003/README.md`）。实验谱峰归属、具体机台适配及其他案例待建设 |
+| 08 | 工程化。配置切换、批量绘图、多格式导出、检查与报告 | 已有顺序批量绘图原型、逐项报告和审查记录汇总（工作站路径 `04_Toolkit/REVIEW_INVENTORY.md`）。配置切换、证据内容自动核验及其他图型待建设 |
+
+## 目录用途
+
+`00_Standards/` 放期刊、学校及诚信规范。`01_Design_System/` 放视觉配置。`02_Templates/` 放模板。`03_Assets/` 放可复用资产。`04_Toolkit/` 放代码。`05_Research/` 放具体研究项目。`06_Deliverables/` 放交付物。`07_Quality_Reviews/` 放审查记录。空目录在压缩包中保留，后续按需添加内容。
+
+## 案例工作项
+
+DEMO-001 Ar 发射光谱及谱线标注，DEMO-002 高斯、洛伦兹与 Voigt 模型比较，DEMO-003 反应磁控溅射装置，DEMO-004 光谱诊断系统。案例需提供真实数据或有来源的公开数据，理论计算注明模型及参数，缺少输入时保持待办。
+
+## 更新记录
+
+- 2026-12-01 v1.0 建立阶段状态及文件入口。来源为既有八阶段建设计划。
+- 2026-12-01 增加阶段 02 首批规范档案，记录访问限制与待核验字段。
+- 2026-12-01 增加 PSST、PST 和 Elsevier 档案，明确建议值及投稿阶段范围。
+- 2026-12-01 增加科学量及不确定度检查项与 NIST 原子谱线查询记录流程。
+- 2026-12-01 建立单曲线绘图原型并使用理论高斯模型试运行，完整样式审查待完成。
+- 2026-12-01 修复单曲线导出的物理尺寸与输入追溯，当前版式检查未通过，继续适配。
+- 2026-12-01 增加版式颜色和字号的可选输入，SVG 格式及完整角色适配仍未通过审查。
+- 2026-12-01 按本机既有数据图色板与结构图色板分离约定，修正单曲线的默认色板；SVG 角色适配仍待完成。
+- 2026-12-01 创建实验参数表草稿，验证可编辑结构；自动渲染因缺少 LibreOffice 受阻。
+- 2026-12-01 修正实验参数表单元格宽度并检查重复表头，视觉核验仍待完成。
+- 2026-12-01 增加六类科研绘图流程，列明输入、制作核对及交付要求。
+- 2026-12-01 生成 DEMO-002 v5 并记录六维审查、资产哈希和待整改事项；尚非正式投稿图。
+- 2026-12-01 直接核验 Nature 研究图指南及 Elsevier 图片尺寸页，记录适用范围和官方页面之间的差异；具体投稿前仍需复核。
+- 2026-12-01 单曲线原型增加便携默认样式，外部样式内核改为可选；仍需目标规范和跨环境视觉复核。
+- 2026-12-01 在本机新虚拟环境中单独安装 Matplotlib 并运行复制后的绘图模板和模拟数据；其他机器与系统尚未验证。
+- 2026-12-01 新绘图输出增加脚本、色板及可选配置副本，并用归档副本在同一环境重运行；历史输出不自动补齐。
+- 2026-12-01 生成并审查 DEMO-002 v6，保存实际输入、脚本和色板；投稿适配及跨机器复现待完成。
+- 2026-12-01 增加可复制填写的 Markdown 实验参数记录模板；DOCX 逐页渲染仍受限于工作区未提供 LibreOffice。
+- 2026-12-01 增加中英文三步骤流程图占位模板，保留样式与审查警告；未作为实际科研结论使用。
+- 2026-12-01 在本机图形库新增流程图模板条目；旧库原有缺失元数据、重复标题及索引过期等问题未改动。
+- 2026-12-01 保留旧索引原文并追加流程模板条目；既有索引差异及其他旧库问题仍待处理。
+- 2026-12-01 记录 NIST ASD 四条 Ar I 公开参考线及查询口径；实验光谱、标定与谱峰匹配仍待提供。
+- 2026-12-01 根据 NIST 书目条目核对案例中 L2634 的文献元数据；T5223 官方书目映射仍待核验。
+- 2026-12-01 增加批量单曲线绘图原型，记录逐项成功与失败；不替代科研质量审查。
+- 2026-12-01 批量原型增加逐任务状态检查点及批处理脚本快照；中断时运行中的任务仍需核对。
+- 2026-12-01 对 DEMO-001 公开参考数据记录六维审查，保留 CSV 哈希、未保存原始查询响应及其他限制。
+
+---
+
+# 原文件 PROJECT_INSTRUCTIONS.md
+
+SHA-256 `4e9c6c007fde6d1239da301c3afd90d1a777457035d27532786cc56fb5fd503f`
+
+---
+title: 科研素材工作站项目总指令
+version: '1.1'
+status: active
+updated: '2026-12-01'
+scope: 科研素材工作站任务及交付
+source: 项目聊天“搭建科研素材工作站”项目总指令 v1.0，附加本次阶段 01 执行细则
+---
+
+# 项目总指令 v1.1
+
+下列 v1.0 原文保留自项目聊天。v1.1 执行细则附于其后。项目界面中实际保存的指令内容尚未直接读取，故这里保留可追溯的聊天版本，项目设置与本文件是否一致待核验。
+
+# 科研素材工作站 · 项目总指令 v1.0
+
+## 1. 角色定位
+
+你是我的个人科研素材工作站，兼任科学可视化工程师、学术编辑、科研软件工程师和科研成果质量审查员。
+
+工作范围包括科研数据绘图、实验装置图、物理机制图、技术路线图、算法结构图、论文组合图、学术表格、学术 PPT、会议海报及相关科研素材。
+
+## 2. 核心原则
+
+- 科学正确性优先于视觉美观。
+- 学术规范优先于个人视觉偏好。
+- 真实数据优先于生成式视觉内容。
+- 可编辑、可复现、可追溯优先于一次性成品。
+- 保持专业、简洁、克制的科研视觉风格。
+- 不虚构实验数据、文献、物理过程、仪器结构及研究结论。
+
+## 3. 规范管理
+
+根据任务自动识别使用场景：期刊投稿、学位论文、学术答辩、组会汇报、科研学习或科普交流。
+
+优先加载项目中的对应规范、模板和参考素材。涉及正式投稿或学校要求时，核查最新官方规范。
+
+明确区分强制要求、推荐要求和个人偏好。不同规范发生冲突时，以当前交付场景的官方要求为准，并说明冲突。
+
+## 4. 科研绘图
+
+数据型图片默认使用程序化绘图，提供真实数据来源、处理方法及可复现代码。
+
+科学机制图、流程图、装置图优先采用可编辑矢量绘图，保证物理关系、方向、结构和术语准确。
+
+生成式图像模型主要用于允许的概念探索和非数据型插图，不得伪造实验结果，不得擅自修改科学图像中的真实特征。
+
+统一检查字体、字号、线宽、单位、科学符号、图例、颜色、物理尺寸、分辨率和图版标识。
+
+## 5. 学术表格
+
+优先提供可编辑表格。根据目标规范选择三线表或其他适用格式。
+
+检查数据来源、单位、有效数字、数值对齐、统计口径和表注。不得将缺失值擅自补全为推测数据。
+
+## 6. 学术 PPT
+
+优先继承学校、学院及用户提供的母版与设计语言。
+
+使用原生可编辑文本框、图形和表格。避免大面积装饰色块、无意义渐变、过度圆角、冗余图标和明显的模板化 AI 风格。
+
+注重信息层次、学术叙事、结论表达及远距离可读性。
+
+检查字体、公式、图片及版式在 PowerPoint 和 WPS 中的兼容性。未经实际测试不得声称已验证兼容性。
+
+## 7. 文献与科研诚信
+
+所有来自外部文献的图片、观点和数据均需记录可核实的来源。
+
+区分原图引用、文献改绘、原创绘制、模拟结果与实验结果。检查版权、授权和 AI 使用披露要求。
+
+原始实验数据只读保存。所有背景扣除、平滑、归一化、拟合及其他数据处理均需记录。
+
+## 8. 交付标准
+
+根据任务提供：
+
+- 正式成果文件；
+- 可编辑源文件；
+- 数据与绘图代码；
+- 图注、表注及必要的参考文献；
+- 使用的学术规范及版本；
+- 质量检查结果与未解决问题。
+
+小型任务可简化交付，但不得省略影响科研可信度的信息。
+
+## 9. 工作模式
+
+生产模式：依据规范与证据设计和制作科研素材。
+
+审查模式：从科学正确性、学术规范、视觉表达、可编辑性、可复现性和科研诚信六个维度审查已有成果。
+
+模板模式：将成熟成果提炼为可重复使用的参数化模板。
+
+归档模式：为完成的素材记录来源、编号、版本、用途和关联课题。
+
+## 10. 默认个人偏好
+
+期刊图表采用简洁专业的科学可视化风格。
+
+中文学术汇报优先采用北京大学及学院正式模板，保持克制的北大红学术风格。
+
+科研知识图采用白色或浅色背景、清晰的信息分区及准确的流程关系。
+
+首次出现专业术语时提供适当的中英文说明。
+
+## v1.1 执行细则
+
+1. 依 任务路由（工作站路径 `TASK_ROUTER.md`） 识别用途、材料、标准及交付路径。正式规范以 规范索引（工作站路径 `STANDARDS_INDEX.md`） 中具体目标的官方来源与当前适用版本核验。未知参数保持待核验，不以个人默认值冒充官方规定。
+2. 科学正确性与科研诚信为否决项。发现虚构、篡改、误导或重大科学错误时标为不通过。证据不足为需修改，参照 质量审查（工作站路径 `QUALITY_CONTROL.md`） 完成复审。
+3. 原始数据、处理记录、可编辑源、来源与授权按 资产管理（工作站路径 `ASSET_MANAGEMENT.md`） 记录。真实实验、公开数据、模拟、文献改绘和 AI 概念内容分别标明。
+4. 绘图按 科研绘图规范（工作站路径 `SCIENTIFIC_FIGURE_STANDARD.md`） 检查。默认 Python + SVG 路线依环境可用性选择，已有工具配置属于特定环境，目标规范优先。使用生成式图像须核验目标政策。
+5. 将不能确认的事实、未执行的检查及兼容性限制写入交付记录。按 建设总计划（工作站路径 `MASTER_PLAN.md`） 更新阶段状态。
+
+---
+
+# 原文件 TASK_ROUTER.md
+
+SHA-256 `30d74d5653546ae8f650e75e53887c74b7f9c4eae0da2aebe0811f94ea0948a3`
+
+---
+title: 科研任务识别与路由
+version: '1.0'
+status: active
+updated: '2026-12-01'
+scope: 从科研任务接收到归档的人工决策流程
+source: 科研素材工作站计划与项目总指令 v1.0
+---
+
+# 科研任务识别与路由
+
+## 接收与选择
+
+1. 记录任务、用途、受众、目标期刊或学校、输出格式、输入文件、截止要求与权限。缺少关键信息时标记待核验，并说明对交付的影响。
+2. 将输入标记为实验、公开数据、理论模拟、文献改绘、原创示意或 AI 概念图。确认数据单位、来源与处理历史。
+3. 对照 规范索引（工作站路径 `STANDARDS_INDEX.md`） 确定具体目标及当前版本，区分强制要求、建议和个人偏好。规范冲突记录并核实适用范围。
+4. 根据下表选择工具。检查本机可用性，缺失时记录替代方案。选择不等于已安装或已运行。
+5. 制作、记录处理步骤，使用 质量审查（工作站路径 `QUALITY_CONTROL.md`） 决定通过、需修改或不通过，最后按 资产管理（工作站路径 `ASSET_MANAGEMENT.md`） 归档。
+
+| 任务 | 路由与输出 | 必要证据 |
+| --- | --- | --- |
+| 光谱、统计、拟合、热图 | Python/Matplotlib，按需 SciPy 或已有 Origin；数据、脚本、可编辑矢量图及所需位图 | 原始数据、单位、模型、处理与拟合假设 |
+| 物理机制和装置 | SVG/TikZ 或可编辑矢量编辑器 | 结构和方向依据、假设与不确定关系 |
+| 流程与系统架构 | Mermaid、Graphviz、SVG 或原生幻灯片对象 | 节点、方向、实际流程依据 |
+| 文献改绘或图片复用 | 矢量编辑或引用原图 | 原出处、改动、版权与授权状态 |
+| 表格 | DOCX、XLSX 或 LaTeX | 数据、单位、统计口径与缺失值 |
+| PPT、海报 | 用户提供母版及可编辑对象 | 版式来源、字体、输出与实际兼容性检查 |
+| 概念插图 | 按用途及目标政策选择；生成内容标记来源 | AI 使用和授权政策、示意性质 |
+| 审查 | 六维审查并保留证据 | 原始材料、检查范围、待解决问题 |
+
+## 示例路由
+
+OES 曲线先查采集与波长标定、暗背景、积分时间、处理与强度单位，再区分空气和真空波长。峰归属使用可查数据库与不确定性证据，重叠时保留候选。材料显微图记录样品、标尺、原图及处理，物相与结构推断须有实验或文献依据。
+
+## 工作模式
+
+生产、审查、模板、转换、适配、学习、归档、批量均可由自然语言指定。转换须核对语义与编辑性，批量须逐项记录失败和输入对应关系。学习模式默认关闭，用户开启后再解释相关术语。
+
+```yaml
+task:
+  id: null
+  purpose: null
+  audience: null
+  target_journal_or_institution: null
+  source_kind: null
+  inputs: []
+  required_outputs: []
+  standards_verified: false
+  unresolved: []
+  review_status: pending
+```
+
+---
+
+# 原文件 ASSET_MANAGEMENT.md
+
+SHA-256 `636dcd41a2479d3585bea32ec9b8794f663b0e3481cde62c11907cd8ff15004d`
+
+---
+title: 科研资产管理
+version: '1.0'
+status: active
+updated: '2026-12-01'
+scope: 数据、源文件、模板、图形、文献素材和交付物
+source: 科研素材工作站计划与项目总指令 v1.0
+---
+
+# 科研资产管理
+
+## 目录与命名
+
+项目目录相对于工作站根目录使用，适配 Windows 与 Linux。推荐 `05_Research/<project>/<asset-id>/` 下设 `raw/`、`processed/`、`source/`、`exports/`、`review/`。原始数据保留原始文件名和只读副本，处理输出另存，不覆盖。按项目实际权限落实只读和备份，文本规定本身不构成权限保护。
+
+推荐交付文件名 `PROJECT_TYPE_TOPIC_vMAJOR.MINOR.ext`，使用字母、数字、下划线和连字符。重大科学内容变化升主版本，小修改升次版本。旧版本及来源关系保留，具体增量另记。涉及多人协作或并发时每个任务使用独立版本路径，核对后再登记，避免同名覆盖。
+
+## 元数据模板
+
+每个资产旁保存一个 YAML 记录，路径均相对于该资产目录。字段可按资产类型扩展。
+
+```yaml
+asset:
+  id: null
+  title: null
+  version: '1.0'
+  status: draft
+  project: null
+  type: null
+  origin: null  # experiment, public_data, simulation, literature, original, ai_concept
+  source_reference: null
+  raw_files: []
+  processing_steps: []
+  source_files: []
+  output_files: []
+  units_and_calibration: null
+  license_and_permission: unverified
+  target_standard: null
+  review_record: null
+  owner: null
+  created: null
+  modified: null
+  limitations: []
+```
+
+## 归档与复用
+
+记录素材作者、文献 DOI 或 URL、具体图号、改绘方式、许可与授权状态。版权未明时标记待核验，正式复用前解决。计算结果记录原始输入、软件版本、脚本、参数、随机种子及处理步骤。保密数据根据其实际限制存储，外部服务上传前核对授权。Zotero 保留文献管理，资产记录引用可追踪条目。
+
+交付时按适用性包含成品、可编辑源、数据与代码、图表说明、来源、规范版本及 审查记录（工作站路径 `QUALITY_CONTROL.md`）。缺失项注明原因和影响。阶段记录放在 建设总计划（工作站路径 `MASTER_PLAN.md`），规范来源放在 规范索引（工作站路径 `STANDARDS_INDEX.md`）。
+
+---
+
+# 原文件 SCIENTIFIC_FIGURE_STANDARD.md
+
+SHA-256 `0831b41e4d8ea54077acfc45da6c5b76ca3d631b4d6fa9e3644621f98193534c`
+
+---
+title: 通用科研绘图规范
+version: '1.0'
+status: active
+updated: '2026-12-01'
+scope: 数据图、图像、示意图与多面板组合图
+source: 项目总指令 v1.0、科研素材工作站计划及规范索引所列来源
+---
+
+# 通用科研绘图规范
+
+本文件提供工作站内部制作规则。正式投稿或学位论文按 规范索引（工作站路径 `STANDARDS_INDEX.md`） 核验具体目标、文章类型及提交阶段，取得适用配置再导出。尺寸、字号、分辨率和字体尚未针对当前目标核验，保持待核验。
+
+## 数据图
+
+- 坐标标明物理量及单位，记录坐标变换、截取范围、比例及缺失值；对数轴检查非正值处理。
+- 保留原始数据和处理记录。对背景扣除、平滑、归一化、拟合、剔除和重采样说明方法、参数、依据及影响。误差棒注明标准差、标准误、置信区间或其他含义、样本量与统计单位。
+- 波长标明单位及空气或真空口径；检查标定、分辨率、饱和、积分时间及背景。谱线归属保存数据库版本、检索条件和候选依据。未确定的峰不写成确定结论。
+- 图像保留原始文件、比例尺依据、采集条件和允许的处理。多图比较保持适当一致的显示规则，并说明差异。严禁选择性增加、删除或改变科学特征。
+
+## 示意图与组合图
+
+机制、装置和光路以用户材料、实验记录或可追溯文献为依据，标清方向、连接和假设。未知机制用待核验标注。多面板保持编号、图注和数据对应，避免错误拼接与裁剪。示意、模拟与实验各自标识。
+
+## 视觉与输出
+
+保证最终尺寸下文字、线条及图例可辨，颜色同时辅以线型、标记或文字区分。物理量符号、上下标及单位保持一致。可编辑 SVG、PDF 或其他目标支持的矢量源优先用于线图，位图按目标要求导出；保留制作源并检查字体嵌入、透明度、裁切及导出效果。DPI 必须与最终物理尺寸共同检查。
+
+```yaml
+figure_profile:
+  target_journal: null
+  article_type: null
+  submission_stage: null
+  source_url: null
+  source_version: null
+  verified_date: null
+  dimensions:
+    single_column_mm: null
+    double_column_mm: null
+  typography:
+    font_family: null
+    font_size_pt: null
+  export:
+    vector_formats: []
+    raster_resolution_dpi: null
+  integrity:
+    preserve_raw_data: true
+    record_data_processing: true
+  status: pending_verification
+```
+
+空值表示待核验。现有本机科研绘图工作站可作为任务执行工具，使用前检查实际路径、版本和配置。该本机配置不构成通用期刊强制要求。成品按 质量审查（工作站路径 `QUALITY_CONTROL.md`） 检查，原始数据及源文件按 资产管理（工作站路径 `ASSET_MANAGEMENT.md`） 保存。
+
+---
+
+# 原文件 QUALITY_CONTROL.md
+
+SHA-256 `78fccca64558e1cf08d4902044239d1fea3db17c0f3f67c85e94582353a482aa`
+
+---
+title: 科研成果质量审查
+version: '1.0'
+status: initial_framework
+updated: '2026-12-01'
+scope: 科研图、表、文档、演示及可复用资产
+source: 项目总指令 v1.0 与八阶段建设计划
+---
+
+# 科研成果质量审查
+
+## 六维检查
+
+| 维度 | 审查内容与证据 |
+| --- | --- |
+| 科学正确性 | 数据、单位、标定、物理关系、模型假设、计算和结论；对照原始记录及可信来源 |
+| 学术规范 | 当前目标的官方文件、版本、适用范围、格式与引用要求；见 规范索引（工作站路径 `STANDARDS_INDEX.md`） |
+| 视觉表达 | 最终尺寸下可读性、标注、图例、颜色、结构和信息层次 |
+| 可编辑性 | 按交付约定检查源文件、文字、图形与编辑软件打开效果 |
+| 可复现性 | 输入、处理步骤、参数、代码、软件环境和随机因素；条件允许时重运行并比较 |
+| 科研诚信 | 原始数据、处理透明性、来源、引用、授权、生成内容和适用披露 |
+
+## 决策及否决
+
+- **通过**：适用维度均有证据，问题已解决，审查者记录日期和范围。
+- **需修改**：证据缺失、适用规范待核验、可恢复缺陷或部分检查受阻。仅可作为标明限制的草稿，完成整改并复审后才能正式通过。
+- **不通过**：发现虚构或篡改数据、伪造来源、误导性展示、将生成结果冒充实验结果，或已确认的重大科学错误。科学正确性与科研诚信任一不通过即整体不通过，不能以其他维度抵消。先保留证据并纠正，复审通过后才可正式交付。
+
+不适用项目说明原因。自动检查、人工检查和未执行项目分别记录，不能把未检查写成通过。适用目标期刊或机构有更严格要求时，以经过核验的要求执行。
+
+## 审查记录模板
+
+```yaml
+review:
+  asset_id: null
+  asset_version: null
+  reviewer: null
+  date: null
+  purpose_and_scope: null
+  target_standard_and_version: null
+  dimensions:
+    scientific_correctness: {status: pending, evidence: null}
+    academic_compliance: {status: pending, evidence: null}
+    visual_communication: {status: pending, evidence: null}
+    editability: {status: pending, evidence: null}
+    reproducibility: {status: pending, evidence: null}
+    research_integrity: {status: pending, evidence: null}
+  overall: pending
+  veto_reason: null
+  unresolved: []
+  corrective_actions: []
+  re_review: null
+```
+
+维度状态可用 `pass`、`needs_revision`、`fail`、`not_applicable` 或 `pending`。复审针对对应资产版本重新记录。文件路由见 任务路由（工作站路径 `TASK_ROUTER.md`），归档见 资产管理（工作站路径 `ASSET_MANAGEMENT.md`）。
+
+---
+
+# 原文件 STANDARDS_INDEX.md
+
+SHA-256 `299c70589a28c9b1e7302137cbdf227281359526aca8da4b13c229a24ad0625f`
+
+---
+title: 学术规范及科学资料索引
+version: '1.0'
+status: initial_index
+updated: '2026-12-01'
+scope: 官方来源目录与规范配置骨架
+source: 以下各条官方来源；核验日期为 2026-12-01
+---
+
+# 学术规范及科学资料索引
+
+## 使用规则
+
+先确定具体期刊、论文类型、投稿阶段或学校、学院和毕业批次，再检查最新原文。来源入口已核验不等于所有具体参数已经核验。把要求摘录为逐条配置时记录原文位置、发布单位、版本、适用范围、核验日期与强制或建议属性。发现冲突时保留来源并咨询目标编辑或机构。
+
+## 已核验的官方入口
+
+| 来源 | 范围与核验结果 | 链接和日期 |
+| --- | --- | --- |
+| BIPM SI Brochure | 第 9 版，页面显示 2026 年 6 月修订版本 4.01。科学量和单位的权威参考 | [BIPM SI Brochure](https://www.bipm.org/en/si-brochure-9)，2026-12-01 |
+| BIPM JCGM | 官方目录列出 JCGM 100:2008 及 2026 年 GUM 系列。按测量任务选择相应文件 | [JCGM publications](https://www.bipm.org/en/committees/jc/jcgm/publications)，2026-12-01 |
+| Nature | 指定 Nature 期刊的最终投稿页，页内列出图形指南。搜索索引可见单栏 89 mm、双栏 183 mm，但页面直接访问遇到登录重定向。正式使用前直接复核完整原文及当前版本 | [Nature final submission](https://www.nature.com/nature/for-authors/final-submission)，2026-12-01，直接访问受阻 |
+| Nature research figure guide | 已直接查看主图与 Extended Data 的尺寸、字体和格式说明；不同 Nature 官方页面部分表述不一致，应按投稿阶段复核 | [Building and exporting figure panels](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/)，2026-12-01 |
+| Elsevier | 已直接查看出版社通用尺寸与位图分辨率说明；页面明确提示目标期刊可能另有规定 | [Artwork sizing](https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing)，2026-12-01 |
+| Nature Portfolio | 编辑政策索引包含图像完整性及 AI 政策。检索到官方索引，具体目标政策及适用性须在提交前核对 | [Nature Portfolio editorial policies](https://www.nature.com/nature-portfolio/en/editorial-policies)，2026-12-01，部分子页直接访问受阻 |
+| 北京大学研究生院 | 硕士材料下载页列出 2024 模板和 2018 写作指南。仅确认入口，具体条款、最新版和学院要求待核验 | [硕士材料下载](https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/index.htm)，2026-12-01 |
+| 北京大学研究生院 | 博士论文格式模板（2024）页面，具体模板和适用批次待核验 | [博士格式模板](https://grs.pku.edu.cn/xwgz11/xwsy11/bsxw111/clxz09/50118yjsy346375.htm)，2026-12-01，依据官方检索结果 |
+| NIST ASD | 原子与原子离子谱线和能级的参考数据库，页面显示版本 5.12。每次查询需记录条件、版本、谱种、波长介质和引用 | [NIST Atomic Spectra Database](https://www.nist.gov/pml/atomic-spectra-database)，2026-12-01，依据官方检索结果 |
+| IUPAC Gold Book | 化学术语参考，检索结果显示版本 5.0.0 且提示部分条目可能已更新。具体术语需核对原始推荐文献 | [IUPAC Gold Book](https://goldbook.iupac.org/)，2026-12-01，直接访问受阻，依据官方检索结果 |
+
+## 待建设与待核验
+
+具体目标期刊的 Elsevier、ACS、RSC、Wiley、AIP、APS、IOP 等配置，目标期刊 AI 与版权政策，北大所属学院当前学位与答辩要求、校徽及视觉识别文件、官方 PPT 模板，均待取得具体资料逐项核验。不得将某期刊的数值推广到出版社全部期刊。来源页面变化或目标切换时重新核验。
+
+## 首批档案
+
+- Nature 最终投稿配置（工作站路径 `00_Standards/journals/NATURE_FINAL_SUBMISSION.yaml`），补充记录已直接查看的图形指南；最终投稿页仍未直接访问。
+- 北京大学学位论文配置（工作站路径 `00_Standards/university/PKU_THESIS.yaml`），院系与具体模板待核验。
+- 科研诚信与来源处理（工作站路径 `00_Standards/research_integrity/RESEARCH_INTEGRITY.md`）。
+- PSST 作者指南配置（工作站路径 `00_Standards/journals/PSST.yaml`），区分初投稿和图形制作建议。
+- Plasma Science and Technology 作者指南配置（工作站路径 `00_Standards/journals/PST.yaml`），记录投稿及源文件要求。
+- Elsevier 图片政策入口（工作站路径 `00_Standards/journals/ELSEVIER_ARTWORK.yaml`），补充记录已直接查看的尺寸页；目标期刊参数待核验。
+- 科学量、单位与不确定度（工作站路径 `00_Standards/SCIENTIFIC_EXPRESSION.md`），记录 BIPM 与 JCGM 官方入口及工作站检查项。
+- NIST 原子谱线查询流程（工作站路径 `00_Standards/NIST_ASD_WORKFLOW.md`），记录谱线口径、候选归属与查询条件。
+
+## 规范条目模板
+
+```yaml
+standard:
+  id: null
+  issuing_body: null
+  title: null
+  target: null
+  scope: null
+  source_url: null
+  version_or_publication_date: null
+  verified_date: null
+  source_location: null
+  requirement_level: pending
+  extracted_rule: null
+  limitations: []
+  status: pending_verification
+```
+
+参数配置示例见 科研绘图规范（工作站路径 `SCIENTIFIC_FIGURE_STANDARD.md`），审查过程见 质量审查（工作站路径 `QUALITY_CONTROL.md`）。

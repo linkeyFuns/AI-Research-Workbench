@@ -1,0 +1,50 @@
+profile:
+  id: acs_publications_ai_policy
+  publisher: American Chemical Society (ACS) Publications
+  scope: Authors, editors, and peer reviewers participating in ACS Publications journals; target journal instructions may add requirements
+  source_version: Policy page updated 2026-11-06
+  source_url: https://researcher-resources.acs.org/publish/aipolicy
+  verified_date: '2026-12-03'
+  verification_method: official_policy_page_full_text_read
+  status: publisher_policy_verified_journal_specific_review_required
+  limitations:
+    - This is a publisher-level AI policy, not a specific journal's full author instructions or artwork specifications.
+    - Recheck the policy and target journal's current instructions at submission.
+policy:
+  authors:
+    permitted_assistance: [improving_language_readability_or_organization_of_author_created_text, translation, literature_search_support]
+    required_review: Authors must review and verify AI-assisted content.
+    prohibited_uses:
+      - Generative AI may not create, alter, or enhance underlying paper data or results.
+      - Generative AI may not create, alter, or enhance an image representing research results.
+      - Generative AI may not supply the substance of scientific reasoning, analysis, or interpretation.
+      - Generative AI may not generate substantial amounts of commentary, analysis, or literature-review content.
+    research_method_exception: If AI or machine learning is part of the research methodology, describe its use fully in Methods and make original data available to editors and reviewers on request.
+    standard_image_processing: Permitted when applied to the entire image, does not obscure, remove, or introduce features, and is disclosed in Methods or the figure caption.
+    disclosure:
+      trigger: Generative AI creates or substantially modifies text, permitted images/figures, or other submission content.
+      details: [AI tool, version_or_model_if_available, purpose, affected_manuscript_portions]
+      placement: Brief disclosure in Acknowledgments; extensive use in Methods or another appropriate section.
+      generated_image_caption: Explain how the image or graphic was created in the relevant figure caption.
+    artwork:
+      journal_cover: AI-generated art permitted subject to disclosure, commercial-use permission, sufficient rights for ACS, and no third-party infringement or real-person likeness.
+      table_of_contents_graphic: AI-generated images not permitted.
+    responsibility: Authors remain responsible for accuracy, non-infringement, bias, plagiarism, attribution, and all submitted content; AI tools are not authors.
+  editors_and_reviewers:
+    editorial_judgment: Editors must not delegate editorial judgment or decisions to generative AI.
+    review_report: Reviewers must not use generative AI to generate, draft, or revise peer-review reports.
+    confidentiality: Submission materials, associated data, peer-review reports, and correspondence may not be shared with AI systems except ACS-authorized tools integrated into the editorial/review system.
+  integrity_veto:
+    prohibited: [fabricated_or_altered_research_data_or_results, generative_AI_creation_or_enhancement_of_research_result_images, undisclosed_triggering_AI_use, AI_listed_as_author, AI-generated_table_of_contents_image, unauthorized_disclosure_of_confidential_review_material]
+official_sources:
+  - title: Artificial Intelligence (AI) Policy for ACS Publications Authors, Editors, and Peer Reviewers
+    url: https://researcher-resources.acs.org/publish/aipolicy
+    updated: '2026-11-06'
+    verified_date: '2026-12-03'
+    page_read: true
+    sections_reviewed: [definition_of_generative_AI, authors, required_disclosures, journal_cover_art, table_of_contents_graphics, author_responsibility, editors_and_peer_reviewers]
+  - title: Publication Ethics — ACS Publications
+    url: https://pubs.acs.org/page/policy/ethics/index.html
+    verified_date: '2026-12-03'
+    page_read: true
+    scope: Policy index and ethical-guidelines entry point; the AI-specific rules above are taken from the dedicated policy page.

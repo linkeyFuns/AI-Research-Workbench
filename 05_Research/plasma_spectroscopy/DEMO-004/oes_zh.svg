@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="52mm" viewBox="0 0 800 277" data-style-profile="academic-compact-color" font-family="'Times New Roman', SimSun, serif">
+  <title>光发射光谱采集链</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" data-style-role="arrowhead" fill="#506984" />
+    </marker>
+  </defs>
+  <rect width="800" height="277" data-style-role="canvas" fill="#ffffff" />
+  <rect x="20" y="105" width="136" height="66" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <text x="88" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">等离子体</text>
+  <path d="M156 138 H176" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="176" y="105" width="136" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="244" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">光学视窗</text>
+  <path d="M312 138 H332" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="332" y="105" width="136" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="400" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">采集光纤</text>
+  <path d="M468 138 H488" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="488" y="105" width="136" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="556" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">光谱仪</text>
+  <path d="M624 138 H644" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="644" y="105" width="136" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="712" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">光谱数据</text>
+</svg>

@@ -1,0 +1,57 @@
+review:
+  asset_id: TEMPLATE-MULTIPANEL-LINES
+  asset_version: '0.1'
+  reviewer: 'Codex（内部自检；非独立审阅）'
+  date: '2026-12-03'
+  purpose_and_scope: '审查多面板共享坐标折线模板的输入约定、原始数值绘制、预览、可编辑交付与来源记录；示例是 DEMO-002 理论模拟曲线，不审查实验结论。'
+  target_standard_and_version: '未指定目标期刊或机构；示例尺寸及字号不代表正式规范。'
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: '脚本、说明、输入、色板、SVG/PDF/PNG 与运行摘要的 SHA-256 映射见 04_Toolkit/evidence_hashes.yaml。'
+  hashes:
+    readme_sha256: 766756e3df8d85b7c6b5429f09cafd313df5ce2b249dbfbe45fec4a40b394646
+    script_sha256: e0f265aeb9f6c2a6630e0eea461c27fbd65222e05478596ac648453a792e408c
+    input_sha256: 7782d93371abf1ffd2ee66ac2d8349263d7009384dbf7a2e1f083f680bc1015c
+    palette_sha256: 3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da
+    svg_sha256: bf0694b78b9c9975176b33511fa3f993eed57e5d3a965a326b0fe774aa39cb39
+    pdf_sha256: 715112fdcc7a3818f7665f1c722347b3849a704f01e8d152925f50e0e0fafcf3
+    preview_sha256: 715e14a0ef7bfc9b0e7dabca533eaf582dfa392fc2da8110b6f1b7382ea730ff
+    provenance_sha256: 452eb5deeffdf7d5c69aaa16191c0170e51b17566f01462deaac278b74fdf101
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '本模板仅作逐行 CSV 数值与 x 值绘图；源代码未排序、归一化、拟合、插值或删点。示例来源及模拟属性在页面、图注说明和 provenance.json 中标出；此项不验证原模型之外的科学解释。'
+    academic_compliance:
+      status: needs_revision
+      evidence: '没有指定投稿期刊、机构或发表尺寸。150 mm 宽、每面板 38 mm 与默认字号只是模板参数。'
+    visual_communication:
+      status: pass
+      evidence: '本机 PNG 目视检查：A–C 标题、共享 x/y 轴和图形边界完整可见；颜色与线型提供双重区分。此结论限于本次 Matplotlib 3.11.1 本机预览。'
+    editability:
+      status: needs_revision
+      evidence: '导出 SVG 保留矢量路径和文字；未在用户指定的矢量编辑器逐对象修改、另存并重开。'
+    reproducibility:
+      status: needs_revision
+      evidence: '输出目录保存 CSV、脚本、色板和 provenance 摘要；同机生成产物已保留，尚无第二机器、第二系统或独立环境的重建证据。'
+    research_integrity:
+      status: pass
+      evidence: '示例图和 provenance 明确标为理论模拟，未声称实验结果或拟合结论；科研输入的来源、单位和语义仍由使用者填写并核实。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '目标期刊、机构版式、投稿阶段及正式图宽待确认。'
+    - '指定编辑器、打印、跨软件与跨环境输出一致性尚未核验。'
+    - '独立学科审阅尚未完成。'
+  corrective_actions:
+    - '确定用途后按适用官方要求复核图宽、字号、字体、色彩及文件格式。'
+    - '在目标矢量编辑器修改、保存、重开 SVG，并检查 PDF/PNG 导出。'
+    - '使用真实项目数据时复核原始来源、量纲、采样对齐、缺失值和处理口径。'
+  evidence_paths:
+    - '02_Templates/figures/multipanel_lines/README.md'
+    - '02_Templates/figures/multipanel_lines/multipanel_lines.py'
+    - '02_Templates/figures/multipanel_lines/example_profiles.csv'
+    - '02_Templates/figures/multipanel_lines/series_palette_6.json'
+    - '02_Templates/figures/multipanel_lines/example_output/provenance.json'
+    - '02_Templates/figures/multipanel_lines/example_output/figure.svg'
+    - '02_Templates/figures/multipanel_lines/example_output/figure.pdf'
+    - '02_Templates/figures/multipanel_lines/example_output/figure.png'

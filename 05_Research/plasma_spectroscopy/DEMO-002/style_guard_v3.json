@@ -1,0 +1,474 @@
+{
+  "status": "FAIL",
+  "profile": "academic-compact-color",
+  "mode": "color",
+  "text_count": 13,
+  "paint_count": 55,
+  "errors": [
+    {
+      "kind": "outside-palette",
+      "tag": "metadata",
+      "text": "2026-12-01T10:21:12.082622\n    image/svg+xml\n    \n     \n    ",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "RDF",
+      "text": "2026-12-01T10:21:12.082622\n    image/svg+xml\n    \n     \n    ",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "Work",
+      "text": "2026-12-01T10:21:12.082622\n    image/svg+xml\n    \n     \n    ",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "type",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "date",
+      "text": "2026-12-01T10:21:12.082622",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "format",
+      "text": "image/svg+xml",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "creator",
+      "text": "Matplotlib v3.11.1, https://matplotlib.org/",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "Agent",
+      "text": "Matplotlib v3.11.1, https://matplotlib.org/",
+      "value": "#000000"
+    },
+    {
+      "kind": "not-auditable-style",
+      "tag": "style"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "style",
+      "text": "*{stroke-linejoin: round; stroke-linecap: butt}",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "496",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "496",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "496",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "498",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "498",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "498",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "500",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "500",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "500",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "502",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "502",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "502",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "504",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "504",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "504",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "Wavelength (nm; unspecified)",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "Wavelength (nm; unspecified)",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "Wavelength (nm; unspecified)",
+      "actual": "8px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "0.0",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "0.0",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "0.0",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "0.2",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "0.2",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "0.2",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "0.4",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "0.4",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "0.4",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "0.6",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "0.6",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "0.6",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "0.8",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "0.8",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "0.8",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "use",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "1.0",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "1.0",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "1.0",
+      "actual": "6px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "text",
+      "text": "Intensity (a.u.)",
+      "value": "#000000"
+    },
+    {
+      "kind": "font-family",
+      "text": "Intensity (a.u.)",
+      "actual": "'Times New Roman', 'DejaVu Sans', sans-serif",
+      "expected": "'Times New Roman', SimSun, serif"
+    },
+    {
+      "kind": "font-size",
+      "text": "Intensity (a.u.)",
+      "actual": "8px"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#1f77b4"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "path",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "clipPath",
+      "text": "",
+      "value": "#000000"
+    },
+    {
+      "kind": "outside-palette",
+      "tag": "rect",
+      "text": "",
+      "value": "#000000"
+    }
+  ]
+}

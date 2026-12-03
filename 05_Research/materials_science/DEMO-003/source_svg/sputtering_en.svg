@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="78mm" viewBox="0 0 800 416" font-family="'Times New Roman', SimSun, serif" data-style-profile="academic-compact-color" role="img" aria-labelledby="title description" xml:lang="en">
+  <title id="title">Reactive magnetron sputtering setup</title>
+  <desc id="description">Schematic Ar/O₂ DC reactive magnetron sputtering example. Arrows indicate gas paths or sputtered flux. Geometry is illustrative.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" data-style-role="arrowhead" fill="#506984" />
+    </marker>
+  </defs>
+  <rect width="800" height="416" data-style-role="canvas" fill="#ffffff" />
+  <rect id="chamber" x="200" y="68" width="400" height="317" rx="13" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <path id="dc-feed" d="M400 55 V113" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="argon-flow" d="M159 157 H226" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="oxygen-flow" d="M159 238 H226" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="vacuum-flow" d="M600 256 H646" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="sputtered-flux-364" d="M364 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="sputtered-flux-400" d="M400 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="sputtered-flux-436" d="M436 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="target-leader" d="M469 155 H488" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="film-leader" d="M446 309 H472" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="substrate-leader" d="M457 326 H472" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect id="power-supply" x="323" y="16" width="154" height="39" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="argon-mfc" x="20" y="129" width="139" height="56" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="oxygen-mfc" x="20" y="210" width="139" height="56" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="pump" x="646" y="234" width="134" height="44" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="magnetron" x="318" y="113" width="164" height="35" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="target" x="331" y="148" width="138" height="14" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <ellipse id="plasma" cx="400" cy="191" rx="83" ry="23" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <rect id="film" x="354" y="305" width="92" height="9" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <rect id="substrate" x="343" y="314" width="114" height="19" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="holder" x="312" y="333" width="176" height="29" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="400" y="40" id="label-power" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">DC power supply</text>
+  <text x="218" y="92" id="label-chamber" text-anchor="start" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">Vacuum chamber</text>
+  <text x="89.5" y="151" id="label-argon" text-anchor="middle" data-style-role="emphasis" fill="#202020" font-family="'Times New Roman', SimSun, serif" font-size="15" font-weight="700" font-style="normal">Ar inlet</text>
+  <text x="89.5" y="232" id="label-oxygen" text-anchor="middle" data-style-role="emphasis" fill="#202020" font-family="'Times New Roman', SimSun, serif" font-size="15" font-weight="700" font-style="normal">O₂ inlet</text>
+  <text x="89.5" y="172" id="label-mfc-argon" text-anchor="middle" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">Mass flow controller</text>
+  <text x="89.5" y="253" id="label-mfc-oxygen" text-anchor="middle" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">Mass flow controller</text>
+  <text x="713" y="261" id="label-pump" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Pumping system</text>
+  <text x="400" y="136" id="label-cathode" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Magnetron cathode</text>
+  <text x="494" y="159" id="label-target" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Target</text>
+  <text x="400" y="197" id="label-plasma" text-anchor="middle" data-style-role="focal-heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">Plasma region</text>
+  <text x="455" y="263" id="label-flux" text-anchor="start" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">Sputtered flux</text>
+  <text x="478" y="313" id="label-film" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Deposited film</text>
+  <text x="478" y="330" id="label-substrate" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Substrate</text>
+  <text x="400" y="352" id="label-holder" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Substrate holder</text>
+</svg>

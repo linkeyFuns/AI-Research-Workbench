@@ -1,0 +1,4 @@
+peak_id,peak_nm,status,species,reference_nm,peak_minus_reference_nm,line_reference
+sim_1,696.5500,candidate_only,Ar I,696.5431,0.0069,L2634
+sim_2,701.0000,no_candidate,,,,
+sim_3,706.7200,candidate_only,Ar I,706.7218,-0.0018,L2634

@@ -1,0 +1,5 @@
+species,observed_wavelength_air_nm,upper_term,lower_term,reference,notes
+O I,777.194,2s2 2p3(4S°)3p 5P3,2s2 2p3(4S°)3s 5S°2,NIST ASD v5.12,individual line in unresolved/broadened triplet
+O I,777.417,2s2 2p3(4S°)3p 5P2,2s2 2p3(4S°)3s 5S°2,NIST ASD v5.12,individual line in unresolved/broadened triplet
+O I,777.539,2s2 2p3(4S°)3p 5P1,2s2 2p3(4S°)3s 5S°2,NIST ASD v5.12,individual line in unresolved/broadened triplet
+

@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "id": "pst_single",
+      "input": "theoretical_gaussian.csv",
+      "wavelength_unit": "nm",
+      "medium": "unspecified",
+      "intensity_label": "Normalized intensity",
+      "source_kind": "simulation",
+      "journal": "PST",
+      "column": "single",
+      "height_mm": 60,
+      "text_size_pt": 8
+    },
+    {
+      "id": "psst_double",
+      "input": "theoretical_gaussian.csv",
+      "wavelength_unit": "nm",
+      "medium": "unspecified",
+      "intensity_label": "Normalized intensity",
+      "source_kind": "simulation",
+      "journal": "PSST",
+      "column": "double",
+      "height_mm": 85,
+      "text_size_pt": 8
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+profile:
+  id: nature_final_submission
+  journal: Nature
+  scope: final submission, figure preparation
+  source_url: https://www.nature.com/nature/for-authors/final-submission
+  source_location: Figures section
+  source_version: live_page_no_version_label
+  verified_date: '2026-12-03'
+  verification_method: official_https_fetch_http_200; html_text_review
+  access_limit: The web connector could not open this page, but a direct HTTPS request
+    to the official Nature URL returned HTTP 200 and the page HTML was inspected.
+  status: official_page_direct_http_verified
+  dimensions:
+    single_column_mm: 89
+    double_column_mm: 183
+    one_and_half_column_range_mm:
+    - 120
+    - 136
+    full_page_depth_mm: 247
+    source_note: Values were directly extracted from the live official final-submission
+      page. Full-page depth is not the same field as the research figure guide maximum
+      figure height.
+  typography:
+    figure_font_family: sans-serif; Helvetica or Arial preferred
+    panel_label_size_pt: 8 pt, bold, upright
+    other_text_size_pt:
+      minimum: 5
+      maximum: 7
+    line_weight_pt:
+      minimum: 0.25
+      maximum: 1
+    text_handling: Do not rasterize or convert text to outlines.
+  export:
+    preferred_vector_formats:
+    - AI
+    - PostScript
+    - EPS
+    - PDF
+    photo_resolution_dpi_range:
+    - 300
+    - 600
+    photographic_image_minimum_dpi: 300
+    color: RGB or CMYK accepted; RGB recommended by the page
+  notes:
+  - Scope is the named journal Nature and production-quality final submission after
+    acceptance in principle when an editor requests production files; do not apply
+    these values to initial submission or other Nature Portfolio journals.
+  - On 2026-12-03 the official page HTML was fetched directly with HTTP 200. It lists
+    89 mm single-column, 183 mm double-column, 120–136 mm one-and-a-half-column, and
+    247 mm full page depth, along with lettering, line-weight and file-format guidance.
+  - The browser web connector still cannot open this page; the direct HTTPS fetch and
+    inspection of the official HTML are the evidence for this record.
+  - The separately opened Nature research figure guide confirms 89/183 mm, gives a
+    170 mm maximum figure height, 5–7 pt text, editable text, no outlines, and font
+    embedding. Full-page depth 247 mm and maximum figure height 170 mm are distinct
+    statements from distinct sections.
+  - Values are source-specific records; do not enable them as defaults outside a selected
+    Nature final-production task. Verify the latest page and editor instructions before
+    actual submission.
+  supplementary_source:
+    title: Nature research figure guide — Building and exporting figure panels
+    url: https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/
+    verified_date: '2026-12-03'
+    verification_method: directly_accessed_official_page
+    source_version: null
+    scope: Nature printed main figures and Extended Data; see separate sections below
+    main_figures:
+      printed_width_mm:
+        single_column: 89
+        double_column: 183
+      maximum_height_mm: 170
+      font_size_pt:
+        minimum: 5
+        maximum: 7
+      font_guidance: Standard fonts such as Arial or Helvetica; text legible and editable;
+        do not outline; embed fonts.
+      preferred_vector_formats:
+      - ai
+      - eps
+      - pdf
+      other_formats: See Main figure accepted formats section for conditions on SVG
+        and other formats.
+    extended_data:
+      color_space: RGB
+      maximum_dpi: 300
+      maximum_file_size_mb: 10
+      file_formats:
+      - jpeg
+      - tiff
+      - eps
+    caveats:
+    - This guide states 89/183 mm printed widths and a 170 mm maximum figure height;
+      the final-submission page search extract lists 247 mm as full page depth. Do
+      not conflate page depth with figure height.
+    - Official initial-submission guidance reports different 90/180 mm values; choose
+      by exact article stage and recheck target editor instructions.
+    - This is the official figure guide for the named Nature journal, not an automatically
+      validated figure or a rule for all Nature Portfolio journals.
+  archive_revision: 2026-12-03 official-source recheck

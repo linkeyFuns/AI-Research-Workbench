@@ -1,0 +1,30 @@
+profile_id: academic-compact-color
+title: 工作站双语图示字体配置
+version: '0.1'
+status: local_profile_pending_licensing_review
+updated: '2026-12-02'
+scope: 双语流程图 SVG 试用配置；不可直接推定为所有图形或投稿字体
+source: 03_Assets/flow_template_v1/profile.json；本机 Matplotlib 字体发现查询
+roles:
+  latin_and_math:
+    preferred: Times New Roman
+    fallback: [serif]
+  chinese_body:
+    preferred: SimSun
+    fallback: [SimHei, sans-serif]
+  chinese_heading:
+    preferred: SimHei
+    fallback: [SimSun, sans-serif]
+validation:
+  checked_on: '2026-12-02'
+  environment: Windows 本机隔离 Python / Matplotlib font_manager
+  names_found: [Times New Roman, SimSun, SimHei]
+  font_files_packaged: false
+  embedding_or_redistribution_license: unverified
+  other_operating_systems: unverified
+  target_journal_or_institution: unverified
+use_rules:
+  - 本配置是可选起点，不是投稿或学校要求。
+  - 不分发字体文件；在目标机器按字体许可自行安装或选择替代。
+  - 若字体替换，复核中文字符覆盖、数学符号、字宽、换行与导出效果。
+  - 交付时记录实际字体、软件和导出环境。

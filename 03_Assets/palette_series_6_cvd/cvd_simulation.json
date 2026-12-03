@@ -1,0 +1,44 @@
+{
+  "asset_id": "palette-series-6-cvd-preview-v0.1",
+  "model": "Machado et al. 2009",
+  "severity": 100,
+  "input_palette": "../../01_Design_System/series_palette_6.json",
+  "input_palette_sha256": "3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da",
+  "matrix_file": "cvd_matrices_severity_100.json",
+  "matrix_sha256": "3863b82c63157ee9d414cffbc462bb02d8d7675f3780d079a594ef787fab4f75",
+  "script_sha256": "b04e2d6156de90bcdabb841f40327f837271854faabc5b025c890f185b89d2eb",
+  "output_png": "preview_cvd.png",
+  "output_png_sha256": "c05f34eb3fc89178635aa5d71adb1c6a1bc33a20e9e896685ae75f8c3d52b8fd",
+  "simulated_hex": {
+    "protanomaly": {
+      "blue": "#275395",
+      "orange": "#756600",
+      "teal": "#7A7667",
+      "purple": "#4E6AA0",
+      "gold": "#837200",
+      "slate": "#606778"
+    },
+    "deuteranomaly": {
+      "blue": "#004891",
+      "orange": "#918000",
+      "teal": "#6C6C6A",
+      "purple": "#5B6E9C",
+      "gold": "#907F08",
+      "slate": "#5B6377"
+    },
+    "tritanomaly": {
+      "blue": "#005E68",
+      "orange": "#DA3547",
+      "teal": "#008178",
+      "purple": "#8A6374",
+      "gold": "#B6605E",
+      "slate": "#476B6C"
+    }
+  },
+  "notes": [
+    "Model-based design preview only; not a representation of any individual observer.",
+    "severity 100 corresponds to complete dichromacy in the Colorspacious model documentation.",
+    "tritanomaly model use is especially limited; detailed effects and prevalence are uncertain.",
+    "No palette values were changed. Line styles and markers remain redundant category cues."
+  ]
+}

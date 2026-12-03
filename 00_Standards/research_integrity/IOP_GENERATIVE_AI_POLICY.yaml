@@ -1,0 +1,47 @@
+profile:
+  id: iop_publishing_genai_policy
+  publisher: IOP Publishing
+  source_url: https://publishingsupport.iopscience.iop.org/ethical-policy-journals/
+  verified_date: '2026-12-03'
+  source_version: live_page_no_version_label
+  verification_method: directly_opened_official_publishing_support_page
+  scope: IOP Publishing owned journals and the partner titles explicitly listed on the policy page
+  applicable_journals:
+    - title: Plasma Sources Science and Technology (PSST)
+      author_guidelines_url: https://publishingsupport.iopscience.iop.org/journals/plasma-sources-science-and-technology/
+      applicability_evidence: Author guidelines say submissions must comply with IOP's ethical policy.
+    - title: Plasma Science and Technology (PST)
+      author_guidelines_url: https://publishingsupport.iopscience.iop.org/journals/plasma-science-and-technology/
+      applicability_evidence: Author guidelines say submissions must comply with IOP's ethical policy.
+  generative_ai:
+    acceptable_uses:
+      - Research ideation, methods, coding, analysis, simulation or model selection where appropriate, disclosed where required and validated.
+      - Editing human-written text and generating text, provided authors critically review accuracy, originality and plagiarism risk.
+      - Generating figures from existing data if the underlying data are not distorted or misrepresented.
+      - Explanatory diagrams or conceptual images if clearly distinguishable from research data and not fabricated or obscuring evidence.
+      - Literature discovery or summarization, with authors responsible for critical synthesis and source verification.
+      - Reviewer-response language editing only; authors must personally assess and write substantive responses.
+    disclosure:
+      requirement: A separate statement in Acknowledgements when AI materially contributes to research, manuscript preparation, analysis, interpretation or presentation.
+      include: Tool/model name and version, use, and how outputs were verified and critically reviewed.
+      research_methods: Describe research-process uses additionally in Methods and other relevant sections.
+      routine_language_editing_exception: No separate statement is required for routine spelling, grammar and language editing that does not materially contribute to the manuscript.
+    unacceptable_uses:
+      - Fabricating original research data or results.
+      - Altering or manipulating original research data or results.
+      - Generating or modifying reference lists; tools may assist formatting/checking, but authors must verify every cited source against the original.
+      - Uploading reviewer reports to GenAI tools.
+      - Generating substantive reviewer responses; language improvement only is allowed.
+      - Hiding prompts in a manuscript to manipulate peer review.
+    confidentiality: Uploading manuscript material to GenAI may expose confidential or third-party information; review material must not be uploaded.
+    responsibility: Authors remain responsible for accuracy, originality and integrity of all submitted content, including AI-assisted outputs.
+    transparency_materials: Prompts, logs, settings, outputs and validation materials may be required as supplementary data when needed for transparency and reproducibility.
+  figures_and_rights:
+    data_figures: AI-assisted figures may be based on existing data only when they do not alter, distort or misrepresent the data.
+    explanatory_images: Must be distinguishable from research data and must not fabricate or obscure scientific evidence.
+    third_party_material: Obtain required permissions and attribute reused third-party figures or content under the applicable rights terms.
+  limitations:
+    - Verify the live policy and target journal requirements again at submission; the policy page has no version label.
+    - This record is specific to IOP Publishing scope and must not be applied to Nature, Elsevier or other publishers.
+    - It records the publisher policy and does not replace journal-specific instructions or editorial advice.
+  status: current_at_verification_date

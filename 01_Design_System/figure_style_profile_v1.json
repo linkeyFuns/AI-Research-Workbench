@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "version": "1.0",
+  "profile_id": "workbench-academic-compact",
+  "status": "workbench_default_not_official_standard",
+  "scope": "DEMO-006 scientific spectrum illustration; general defaults require task-specific review",
+  "source": "AI-Research-Workbench design system",
+  "roles": {
+    "canvas": {"fill": "#ffffff"},
+    "heading": {"fill": "#2d4f70"},
+    "secondary": {"fill": "#505050"},
+    "node": {"stroke": "#6b7785"}
+  }
+}

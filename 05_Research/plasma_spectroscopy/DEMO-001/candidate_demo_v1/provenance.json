@@ -1,0 +1,20 @@
+{
+  "medium": "air",
+  "reference_kind": "observed",
+  "window_nm": 0.02,
+  "reference_column": "observed_air_nm",
+  "skipped_missing_reference_wavelengths": 0,
+  "peaks": {
+    "file": "peaks.csv",
+    "sha256": "3f47a8bd522d93fe3690af471b2df5747fa84a965a101f5ba75c2fa9932711df"
+  },
+  "references": {
+    "file": "references.csv",
+    "sha256": "ee8d89d451e8ad54a3629697f07eefb85d2a6771a16231347b09198a8df6328f"
+  },
+  "script": {
+    "file": "candidate_lines.py",
+    "sha256": "bc02e83283e53eb0faa6f96a2189133c93329e971762fc8f441ae616dc46676f"
+  },
+  "limitation": "Wavelength proximity yields candidates only, not confirmed identifications."
+}

@@ -1,0 +1,47 @@
+{
+  "template": "histogram-v0.2",
+  "svg_text": "labels retained as editable text nodes",
+  "created": "2026-12-03",
+  "source_kind": "simulation",
+  "source_reference": "values invented for this template demonstration",
+  "source_note": "Synthetic values only; no physical interpretation",
+  "input_file": "example_observations.csv",
+  "input_sha256": "7086fa454bb110598a6ff83996286816558d662792abb814dd08c61e905216b3",
+  "script_sha256": "4d8b9a4209b5e9f1c0ad7fbc97393003de6e0cbf7d40bb846bd42559dbd1668f",
+  "palette_sha256": "3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da",
+  "columns": [
+    "series",
+    "value"
+  ],
+  "rows": 30,
+  "series": [
+    {
+      "name": "Synthetic A",
+      "observations": 15
+    },
+    {
+      "name": "Synthetic B",
+      "observations": 15
+    }
+  ],
+  "bin_edges": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+  ],
+  "bin_interval_rule": "left-closed/right-open except the last bin includes the right-most edge",
+  "bin_width": 1.0,
+  "ordinate": "raw count per bin; no probability or density normalization",
+  "count_table": "bin_counts.csv",
+  "transformation": "observations are counted in explicit bins; no filtering, fitting, smoothing, or normalization",
+  "value_label": "Synthetic response (arbitrary units)",
+  "size_mm": {
+    "width": 120.0,
+    "height": 82.0
+  },
+  "text_size_pt": 8.0,
+  "matplotlib_version": "3.11.1"
+}

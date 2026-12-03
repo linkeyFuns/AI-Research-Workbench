@@ -1,0 +1,52 @@
+{
+  "zh": {
+    "embedded_chart_elements_equal": true,
+    "pdf_mm": [
+      150.0,
+      85.0
+    ],
+    "png_px": [
+      1772,
+      1004
+    ],
+    "raw_collisions": {
+      "fail": 5,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "line_collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "pdf_minimum_text_pt": 5.994403,
+    "source_svg_sha256": "803a4804d2f4a6f45e36fe95ed4d86b4c1817ce497c5f31da3432cba7455997f"
+  },
+  "en": {
+    "embedded_chart_elements_equal": true,
+    "pdf_mm": [
+      150.0,
+      85.0
+    ],
+    "png_px": [
+      1772,
+      1004
+    ],
+    "raw_collisions": {
+      "fail": 6,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "line_collisions": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "pdf_minimum_text_pt": 5.994403,
+    "source_svg_sha256": "7638735f372fee07159978f574e03c5c1d3a78ddb3ced5a9d9a38f6acde9388f"
+  }
+}

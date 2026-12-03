@@ -1,0 +1,95 @@
+{
+  "case_id": "DEMO-006",
+  "source_spectrum": "source/PSST_Ceppelli_2021_Data/Stark/Stark_E72_1st_pulse_oxygen_corrected_[20201125].txt",
+  "source_fit_table": "source/PSST_Ceppelli_2021_Data/Stark/Stark_E72_1st_pulse_oxygen_corrected_fits_[20201125].txt",
+  "selected_setting": {
+    "nominal_energy_percent": 72,
+    "pulse": "first",
+    "delay_ns": 105
+  },
+  "selection": {
+    "wavelength_window_nm": [
+      776.4,
+      779.2
+    ],
+    "point_count": 104,
+    "smoothing": false,
+    "baseline_subtraction": false
+  },
+  "observed_window_maximum": {
+    "wavelength_nm": 777.6973229966457,
+    "intensity_source_arb": 33.576188585370296,
+    "meaning": "highest unmodified source sample in the selected display window; not accepted as a line-peak centre",
+    "flagged_for_review": true
+  },
+  "raw_maximum_audit": {
+    "wavelength_nm": 777.6973229966457,
+    "intensity_source_arb": 33.576188585370296,
+    "classification": "flagged_for_manual_review_narrow_sample_relative_to_reported_response",
+    "left_neighbor": {
+      "wavelength_nm": 777.6703418702411,
+      "intensity_source_arb": 5.519687853567485
+    },
+    "right_neighbor": {
+      "wavelength_nm": 777.7243031548626,
+      "intensity_source_arb": 19.02559899280349
+    },
+    "linearly_interpolated_baseline_at_peak_arb": 12.27276458649255,
+    "adjacent_sample_half_prominence_level_arb": 22.924476585931423,
+    "left_gap_nm": 0.02698112640450745,
+    "right_gap_nm": 0.02698015821692934,
+    "width_upper_bound_nm": 0.05396128462143679,
+    "width_bound_method": "sampling-grid linear-interpolation screen: baseline is interpolated between adjacent samples at the peak wavelength; when both adjacent samples are below the resulting half-prominence level, the feature width is bounded by the sum of left and right wavelength gaps; approximate sampling bound, not a measured physical line width",
+    "instrumental_triplet_fwhm_nm": 0.29,
+    "width_bound_to_instrument_fwhm_ratio": 0.18607339524633376,
+    "automatic_rejection": false,
+    "source_data_modified": false,
+    "cause": "unclassified; raw acquisition context is required to distinguish noise, detector artifact, or other cause"
+  },
+  "source_fit_parameters": {
+    "center_nm": 777.8462599798828,
+    "center_semantics": "fitted triplet centre wavelength; not an individual transition wavelength or observed local maximum",
+    "j1_relative_triplet_weight": 2.3982863480071397,
+    "j2_relative_triplet_weight": 0.07130624379885885,
+    "gamma_nm": 0.31662165928528196,
+    "stark_fwhm_nm": 0.6332433185705639,
+    "amplitude_arb": 0.4291665203657711
+  },
+  "candidate_lines": [
+    {
+      "species": "O I",
+      "wavelength_air_nm": 777.194,
+      "upper_term": "2s2 2p3(4S°)3p 5P3",
+      "lower_term": "2s2 2p3(4S°)3s 5S°2"
+    },
+    {
+      "species": "O I",
+      "wavelength_air_nm": 777.417,
+      "upper_term": "2s2 2p3(4S°)3p 5P2",
+      "lower_term": "2s2 2p3(4S°)3s 5S°2"
+    },
+    {
+      "species": "O I",
+      "wavelength_air_nm": 777.539,
+      "upper_term": "2s2 2p3(4S°)3p 5P1",
+      "lower_term": "2s2 2p3(4S°)3s 5S°2"
+    }
+  ],
+  "interpretation_limits": {
+    "instrumental_triplet_fwhm_nm": 0.29,
+    "instrumental_triplet_fwhm_uncertainty_nm": 0.01,
+    "triplet_span_nm": 0.3450000000000273,
+    "adjacent_component_spacing_nm": [
+      0.22300000000007003,
+      0.12199999999995725
+    ],
+    "fit_center_is_individual_transition_wavelength": false,
+    "fit_center_definition_source": "source/PSST_Ceppelli_2021_Data/Stark/README.md",
+    "triplet_weight_parameters_reported": [
+      "j1",
+      "j2"
+    ],
+    "component_resolvability_claimed": false,
+    "intensity_is_absolute": false
+  }
+}

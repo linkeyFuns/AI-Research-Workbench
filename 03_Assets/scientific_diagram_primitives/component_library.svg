@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240mm" height="150mm" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">科研图形通用组件占位示例</title>
+  <desc id="description">可编辑的箭头、分组边界、设备框、样品占位、面板标签、引线和图例线。仅展示通用形状，不表示实验关系或具体装置。</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#506984"/>
+    </marker>
+    <symbol id="wb-arrow" viewBox="0 0 140 40">
+      <path d="M4 20 H132" fill="none" stroke="#506984" stroke-width="3" marker-end="url(#arrowhead)"/>
+    </symbol>
+    <symbol id="wb-boundary" viewBox="0 0 320 180">
+      <rect x="4" y="4" width="312" height="172" rx="8" fill="#F7F9FB" stroke="#6B7785" stroke-width="2" stroke-dasharray="10 7"/>
+      <rect x="18" y="-1" width="142" height="30" fill="#FFFFFF"/>
+      <text x="22" y="20" class="label">分组边界名称</text>
+    </symbol>
+    <symbol id="wb-equipment" viewBox="0 0 280 128">
+      <rect x="8" y="8" width="264" height="112" rx="4" fill="#FFFFFF" stroke="#2D4F70" stroke-width="3"/>
+      <path d="M8 40 H272" stroke="#9AA7B4" stroke-width="2"/>
+      <circle cx="8" cy="64" r="6" fill="#FFFFFF" stroke="#506984" stroke-width="2"/>
+      <circle cx="272" cy="64" r="6" fill="#FFFFFF" stroke="#506984" stroke-width="2"/>
+      <text x="140" y="31" text-anchor="middle" class="label">设备 / 组件名称</text>
+      <text x="140" y="79" text-anchor="middle" class="small">型号、端口和功能需据来源填写</text>
+    </symbol>
+    <symbol id="wb-sample" viewBox="0 0 220 110">
+      <path d="M12 74 H208 V90 H12 Z" fill="#EEF3F8" stroke="#506984" stroke-width="3"/>
+      <path d="M28 62 H192" stroke="#0F4D92" stroke-width="4"/>
+      <text x="110" y="39" text-anchor="middle" class="label">样品占位</text>
+      <text x="110" y="108" text-anchor="middle" class="small">成分 / 尺寸 / 方向待填</text>
+    </symbol>
+    <symbol id="wb-panel-label" viewBox="0 0 48 36">
+      <rect x="1.5" y="1.5" width="45" height="33" rx="3" fill="#FFFFFF" stroke="#6B7785" stroke-width="2"/>
+      <text x="24" y="25" text-anchor="middle" class="label">(a)</text>
+    </symbol>
+    <symbol id="wb-callout" viewBox="0 0 240 72">
+      <circle cx="16" cy="48" r="5" fill="#0F4D92"/>
+      <path d="M20 44 L64 12 H230" fill="none" stroke="#506984" stroke-width="2"/>
+      <text x="68" y="9" class="small">注释内容与依据</text>
+    </symbol>
+    <symbol id="wb-legend-line" viewBox="0 0 220 36">
+      <path d="M4 18 H88" fill="none" stroke="#0F4D92" stroke-width="3" stroke-dasharray="9 5"/>
+      <rect x="42" y="12" width="12" height="12" fill="#FFFFFF" stroke="#0F4D92" stroke-width="2"/>
+      <text x="100" y="23" class="small">类别名称与单位</text>
+    </symbol>
+    <style>
+      .label { font-family: 'Times New Roman', SimSun, SimHei, serif; font-size: 20px; fill: #202020; }
+      .small { font-family: 'Times New Roman', SimSun, SimHei, serif; font-size: 15px; fill: #505050; }
+      .section { font-family: 'Times New Roman', SimSun, SimHei, serif; font-size: 24px; font-weight: 700; fill: #2D4F70; }
+      .hint { font-family: 'Times New Roman', SimSun, SimHei, serif; font-size: 14px; fill: #505050; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="750" fill="#FFFFFF"/>
+  <text x="48" y="58" class="section">科研图形通用组件（可编辑占位示例）</text>
+  <text x="48" y="88" class="hint">形状库不声明实验因果、装置规格或研究结果；复用前需为每条连接与标签补充依据。</text>
+  <g transform="translate(70 135)">
+    <text x="0" y="0" class="label">直线方向箭头</text><use href="#wb-arrow" xlink:href="#wb-arrow" x="0" y="24" width="170" height="48"/>
+  </g>
+  <g transform="translate(360 120)">
+    <text x="0" y="0" class="label">分组边界</text><use href="#wb-boundary" xlink:href="#wb-boundary" x="0" y="12" width="250" height="140"/>
+  </g>
+  <g transform="translate(760 135)">
+    <text x="0" y="0" class="label">面板标签</text><use href="#wb-panel-label" xlink:href="#wb-panel-label" x="0" y="24" width="64" height="48"/>
+    <text x="100" y="55" class="hint">如 (a)，按组合图实际顺序编号</text>
+  </g>
+  <g transform="translate(72 340)">
+    <text x="0" y="0" class="label">通用设备 / 组件框</text><use href="#wb-equipment" xlink:href="#wb-equipment" x="0" y="22" width="300" height="137"/>
+  </g>
+  <g transform="translate(470 340)">
+    <text x="0" y="0" class="label">材料样品占位</text><use href="#wb-sample" xlink:href="#wb-sample" x="0" y="22" width="250" height="125"/>
+  </g>
+  <g transform="translate(810 340)">
+    <text x="0" y="0" class="label">引线注释与图例线</text><use href="#wb-callout" xlink:href="#wb-callout" x="0" y="30" width="270" height="80"/>
+    <use href="#wb-legend-line" xlink:href="#wb-legend-line" x="0" y="115" width="275" height="45"/>
+  </g>
+  <path d="M48 555 H1152" stroke="#D9DEE5" stroke-width="2"/>
+  <text x="48" y="592" class="hint">复制方法：从 &lt;defs&gt; 复制所需 symbol 及依赖的 marker / style 到目标 SVG，再通过 use 调整尺寸和位置。</text>
+  <text x="48" y="618" class="hint">所有可见文案均为占位文字。标注单位、设备型号、样品信息、方向和图注前，须核对原始数据或正式来源。</text>
+  <text x="48" y="704" class="hint">样式取自工作站 academic-compact-color 草稿；颜色和字体为工作站默认配置，不是期刊规范。</text>
+</svg>

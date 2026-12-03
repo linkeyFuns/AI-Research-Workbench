@@ -1,0 +1,11 @@
+series,bin_left,bin_right,count
+Synthetic A,0.0,1.0,2
+Synthetic A,1.0,2.0,3
+Synthetic A,2.0,3.0,3
+Synthetic A,3.0,4.0,3
+Synthetic A,4.0,5.0,4
+Synthetic B,0.0,1.0,1
+Synthetic B,1.0,2.0,3
+Synthetic B,2.0,3.0,3
+Synthetic B,3.0,4.0,3
+Synthetic B,4.0,5.0,5

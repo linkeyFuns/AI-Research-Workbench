@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\15418\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+    "C:\\Users\\15418\\.workbuddy\\skills\\nature-figure\\scripts\\audit_pdf_text.py",
+    "system_outputs\\system_zh.pdf",
+    "--json"
+  ],
+  "cwd": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-004",
+  "exit_code": 0,
+  "stdout": "{\n  \"pdf\": \"system_outputs\\\\system_zh.pdf\",\n  \"auditable\": true,\n  \"minimum_required_pt\": 5.0,\n  \"minimum_found_pt\": 7.972441,\n  \"text_run_count\": 1,\n  \"below_minimum_count\": 0,\n  \"below_minimum\": [],\n  \"warnings\": []\n}\n",
+  "stderr": ""
+}

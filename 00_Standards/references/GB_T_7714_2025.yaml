@@ -1,0 +1,32 @@
+standard:
+  id: GB_T_7714_2025
+  issuing_body:
+    - 国家市场监督管理总局
+    - 国家标准化管理委员会
+  title: 信息与文献 参考文献著录规则
+  english_title: Information and documentation—Rules for bibliographic references and citations to information resources
+  standard_number: GB/T 7714-2025
+  jurisdiction: 中国国家推荐性标准
+  scope: 参考文献著录规则与信息资源引用
+  status: 现行
+  published_date: '2025-12-02'
+  effective_date: '2026-07-01'
+  supersedes:
+    - GB/T 7714-2015
+  history:
+    - standard: GB/T 7714-2015
+      status: 废止，2026-07-01
+      supersedes: GB/T 7714-2005
+  verified_date: '2026-12-03'
+  verification_method: official_national_standard_platform_detail_page_opened
+  source_url: https://std.samr.gov.cn/gb/search/gbDetailed?id=w3O2P1Odh2Q%3D&mode=p
+  source_location: 标准状态、基础信息及“全部代替标准”字段
+  review_unit: 全国信息与文献标准化技术委员会（TC4）
+  standards_committee: 国家标准委
+  adoption: 非等效采用 ISO 690:2021
+  text_access: official_platform_metadata_available; full_text_not_read
+  extracted_clauses: []
+  limitations:
+    - 本记录只核验标准身份、状态、日期及替代关系；未取得或逐条检查标准全文，不转述著录格式条文。
+    - 目标学校、学院或期刊可能提出更具体的参考文献样式，应另行核对其现行官方要求。
+    - 2018 年北大学位论文写作指南仍被 2025 年研究生手册脚注提及，但该指南内引用的 GB/T 7714-2005 已被后续国家标准替代；二者适用范围需分开处理。

@@ -1,0 +1,86 @@
+profile:
+  id: pku_thesis
+  institution: 北京大学
+  scope: 研究生学位论文通用资料；具体学院、学位类别和毕业批次须另核验
+  status: official_general_rules_verified_template_files_retrieved_department_scope_pending
+  degree: null
+  department: null
+  graduation_cohort: null
+  current_template_version: 2024
+  figure_dimensions_mm: null
+  typography: null
+  logo_and_presentation_template: null
+
+sources:
+  - title: 北京大学研究生手册（2025年版）—学位论文基本要求与一般格式
+    url: https://grs.pku.edu.cn/docs/2025-08/20250827111411807279.pdf#page=45
+    verified_date: '2026-12-03'
+    source_location: 目录第035页；正文第035–037页（印刷页码）
+    verification_method: official_pdf_opened_and_text_checked
+    requirements_level: university_general_baseline
+    verified_rules:
+      - 学位论文一般组成次序包括封面、版权声明、题目、中英文摘要、目录、序言/导论、正文、注释、结论、参考文献、附录、致谢等。
+      - 题目一般不宜超过20个字。
+      - 中文摘要要求在3000字以内，关键词3–5个。
+      - 图表、附注、参考文献和公式可连续编号或分章编号；图序和图名置于图下，表序和表名置于表上；公式编号括起置于右侧行末。
+      - 装订后尺寸为285 mm × 205 mm，版心为240 mm × 150 mm，左侧装订。
+    limitations:
+      - 上述为研究生手册的学校层面通用文字，院系、学科和培养方案可能有补充规定。
+      - 285 mm × 205 mm 是装订后论文尺寸，240 mm × 150 mm 是版心尺寸；均不是单幅科研图的尺寸。
+      - 手册脚注指向研究生院学位工作栏目中的《北京大学研究生学位论文写作指南》；已定位官方2018年V2.0指南，但其是否有后续修订仍待确认。
+      - 电子提交、封面样式及毕业批次要求仍需核对当年通知。
+
+  - title: 北京大学研究生学位论文写作指南 V2.0（2018）
+    url: https://grs.pku.edu.cn/docs/2018-03/20180301082929918531.pdf
+    source_page_url: https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/50118yjsy346392.htm
+    published_date: '2018-03-01'
+    verified_date: '2026-12-03'
+    source_location: PDF第6–12页；24页
+    verification_method: official_pdf_downloaded_and_text_checked
+    attachment_local_path: 00_Standards/university/source_files/PKU_THESIS_WRITING_GUIDE_2018_V2.0.pdf
+    attachment_sha256: e5a410856b800e1111e5559230056d98bd2a48770f2abce8359f196160d86d5d
+    attachment_bytes: 953185
+    requirements_level: detailed_reference_named_by_2025_manual; current_application_pending
+    verified_rules:
+      - 第9页规定图序和图名置于图下，示例含按章编号；正文示例规定图题宋体11 pt居中，并说明英文图题另起一行。
+      - 第9页列出表格文字11 pt宋体等排版细节。
+      - 第11页列出A4纸张和页边距：上3.0 cm、下2.5 cm、左2.6 cm、右2.6 cm、装订线0 cm，装订线置左。
+      - 第6–10页列出摘要、正文、脚注、公式及参考文献的字体和段落细节。
+    limitations:
+      - 该指南发布于2018年；2025年版研究生手册脚注仍指向同名写作指南，但本轮未证明指南无后续修订，也未证明所有学院必须采用所有排版细节。
+      - 其参考文献附录引用GB/T 7714—2005。国家标准官方平台显示该标准已由GB/T 7714—2015替代；2015版又于2026-07-01由GB/T 7714—2025替代。不可将2018指南中的2005版引用转述为现行国家标准。
+      - GB/T 7714—2025 的状态和版本链已核实，但标准全文条款未取得；见 [参考文献国家标准档案](../references/GB_T_7714_2025.yaml)。
+      - 实际使用前确认目标学院、学科、学位类型和毕业批次。
+
+  - title: 硕士研究生学位论文格式模板（2024）
+    url: https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/50118yjsy346393.htm
+    published_date: '2024-02-29'
+    verified_date: '2026-12-03'
+    verification_method: official_page_opened_and_attachment_downloaded; Word_readonly_text_extracted
+    attachment_url: https://grs.pku.edu.cn/docs/2024-02/20240229092055895909.doc
+    attachment_local_path: 00_Standards/university/source_files/PKU_MASTER_THESIS_TEMPLATE_2024.doc
+    attachment_sha256: bcdf2bbd7cac76a1cb281397580004eb1f23f0f8a56d5c1dc782fd3d2f5c9f36
+    attachment_bytes: 297472
+    attachment_status: retrieved; template_structure_checked; sample_content_not_treated_as_requirement
+    findings: 官方附件可读取；为可编辑论文模板，含样例正文与占位内容。未从样例推导未明确声明的字体、尺寸或其他规范参数。
+
+  - title: 博士研究生学位论文格式模板（2024）
+    url: https://grs.pku.edu.cn/xwgz11/xwsy11/bsxw111/clxz09/50118yjsy346375.htm
+    published_date: '2024-02-29'
+    verified_date: '2026-12-03'
+    verification_method: official_page_opened_and_attachment_downloaded; Word_readonly_text_extracted
+    attachment_url: https://grs.pku.edu.cn/docs/2024-02/20240229092001843564.doc
+    attachment_local_path: 00_Standards/university/source_files/PKU_DOCTOR_THESIS_TEMPLATE_2024.doc
+    attachment_sha256: 8ad4d5866f8b255e4c32cfcd835685bfa41c24097a1a3811a46c29779c5915c7
+    attachment_bytes: 248279
+    attachment_status: retrieved; template_structure_checked; sample_content_not_treated_as_requirement
+    findings: 官方附件可读取；为可编辑论文模板，含样例正文与占位内容。与硕士模板文本结构相近，不据此推断两者院系适用范围完全一致。
+
+source_index:
+  masters: https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/index.htm
+  doctoral: https://grs.pku.edu.cn/xwgz11/xwsy11/bsxw111/clxz09/index.htm
+
+pending:
+  - 按具体培养单位和学位类别核对现行学位论文通知、模板与补充要求。
+  - 核对2018写作指南是否有后续版本；另行核对现行参考文献国家标准。
+  - 不配置单幅图尺寸，除非目标学院或具体投稿场景给出可核验的图件规则。

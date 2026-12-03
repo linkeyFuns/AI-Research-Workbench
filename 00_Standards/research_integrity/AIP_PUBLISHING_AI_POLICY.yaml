@@ -1,0 +1,51 @@
+profile:
+  id: aip_publishing_ai_policy
+  publisher: AIP Publishing LLC
+  scope: Authors, editors, and reviewers submitting to or participating in AIP Publishing journals; individual journal instructions may add requirements
+  source_url: https://publishing.aip.org/resources/researchers/policies-and-ethics/ai-policy/
+  verified_date: '2026-12-03'
+  source_version: null
+  verification_method: official_page_read_and_direct_https_200
+  status: publisher_policy_verified_journal_specific_review_required
+  limitations:
+    - The policy page does not display a version number or publication date; recheck before submission.
+    - This publisher-level policy does not replace the target journal, article type, or submission-stage instructions.
+    - The image wording prohibits alterations that change accuracy or interpretation of original material; do not broaden it into a blanket ban on every AI-assisted illustration without checking the target journal's current instructions.
+policy:
+  authors:
+    allowed_without_disclosure:
+      - AI tools may prepare manuscripts or improve readability of original author-created content; the policy says disclosure is not required for these uses.
+    disclose_in_methods:
+      trigger: AI use with potential to affect article findings or conclusions, including analysis of content, data, or images; designing or conducting experiments; and extracting or synthesizing information.
+      required_details: [exact tool name, version, manufacturer, task performed, reason for using the tool]
+    accountability:
+      - AI tools cannot be coauthors.
+      - Authors must critically analyze generated or edited content and remain responsible for integrity, accuracy, and originality.
+      - Nonexistent AI-generated references or citations breach publication ethics.
+    original_data_and_images:
+      - Generative AI must not create, alter, or manipulate original research data or results.
+      - Do not adjust original images in ways that alter the accuracy or interpretation of the original material.
+      - Keep original image and data files and provide them if requested during review.
+  reviewers_and_editors:
+    confidentiality: Do not upload any portion of a submitted manuscript or peer-review report to an AI tool not provided or authorized by AIP Publishing; the policy explicitly includes local LLMs.
+    review_integrity: Peer reviewers are expected to perform the review themselves unless participating in co-review; policy violations may result in reviewer replacement or not being invited again.
+  integrity_veto:
+    prohibited: [fabricating references or citations, AI-created or altered original research data/results, image alteration that changes accuracy or interpretation, AI listed as coauthor, uploading confidential submission/review materials to unauthorized AI tools, undisclosed AI use that could affect findings or conclusions]
+official_sources:
+  - title: AI Policy — AIP Publishing
+    url: https://publishing.aip.org/resources/researchers/policies-and-ethics/ai-policy/
+    verified_date: '2026-12-03'
+    page_read: true
+    https_status: 200
+  - title: Ethics for Editors and Reviewers — AIP Publishing
+    url: https://publishing.aip.org/resources/researchers/policies-and-ethics/editors-and-reviewers/
+    verified_date: '2026-12-03'
+    page_read: true
+    https_status: 200
+    scope: Review confidentiality, independent review expectations, and reviewer compliance with AI policy.
+  - title: Ethics for Authors — AIP Publishing
+    url: https://publishing.aip.org/resources/researchers/policies-and-ethics/authors/
+    verified_date: '2026-12-03'
+    page_read: true
+    https_status: 200
+    scope: Authorship policy and author accountability; AI systems cannot be listed as authors.

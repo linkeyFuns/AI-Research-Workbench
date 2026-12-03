@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="240mm"
+   height="170mm"
+   viewBox="0 0 1200 850"
+   version="1.1"
+   id="svg19"
+   sodipodi:docname="workflow_diagram_components_gui_roundtrip_v0.1.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview19"
+     pagecolor="#ffffff"
+     bordercolor="#cccccc"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="1"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0054167"
+     inkscape:cx="453.046"
+     inkscape:cy="321.25984"
+     inkscape:window-width="1536"
+     inkscape:window-height="890"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg19" />
+  <title
+     id="title1">科研流程图组件库——空白编辑页</title>
+  <desc
+     id="desc1">可复用且互不连接的图形组件；不主张任何具体科学过程或因果关系。</desc>
+  <defs
+     id="defs1">
+    <marker
+       id="arrow-head"
+       markerWidth="10"
+       markerHeight="8"
+       refX="8"
+       refY="4"
+       orient="auto"
+       markerUnits="strokeWidth">
+      <path
+         d="M0,0 L8,4 L0,8 z"
+         fill="#48566a"
+         id="path1" />
+    </marker>
+    <style
+       id="style1"><![CDATA[
+      .heading { font: 700 30px sans-serif; fill: #182333; }
+      .subheading { font: 16px sans-serif; fill: #455468; }
+      .label { font: 600 18px sans-serif; fill: #182333; text-anchor: middle; }
+      .hint { font: 14px sans-serif; fill: #526174; text-anchor: middle; }
+      .node { fill: #ffffff; stroke: #38506b; stroke-width: 2.5; }
+      .connector { fill: none; stroke: #48566a; stroke-width: 2.5; marker-end: url(#arrow-head); }
+      .boundary { fill: #f7f9fc; stroke: #64748b; stroke-width: 2; stroke-dasharray: 9 7; }
+      .tag { fill: #fff7df; stroke: #956c16; stroke-width: 2; }
+    ]]></style>
+  </defs>
+  <rect
+     id="page-background"
+     x="0"
+     y="0"
+     width="1200"
+     height="850"
+     fill="#ffffff" />
+  <text
+     id="page-title"
+     x="60"
+     y="62"
+     class="heading">流程图组件库 · 空白编辑页</text>
+  <text
+     id="page-subtitle"
+     x="60"
+     y="94"
+     class="subheading">仅提供可复用图形对象；未连接，不表示具体科研步骤、因果或实验结果。</text>
+  <g
+     id="component-start-end">
+    <rect
+       class="node"
+       x="70"
+       y="145"
+       width="220"
+       height="105"
+       rx="52"
+       id="rect1" />
+    <text
+       x="180"
+       y="190"
+       class="label"
+       id="text1">起点 / 终点</text>
+    <text
+       x="180"
+       y="220"
+       class="hint"
+       id="text2">替换为明确边界</text>
+  </g>
+  <g
+     id="component-process">
+    <rect
+       class="node"
+       x="355"
+       y="145"
+       width="220"
+       height="105"
+       rx="8"
+       id="rect2" />
+    <text
+       x="465"
+       y="190"
+       class="label"
+       id="text3">处理步骤</text>
+    <text
+       x="465"
+       y="220"
+       class="hint"
+       id="text4">填入可追溯的方法</text>
+  </g>
+  <g
+     id="component-decision">
+    <path
+       class="node"
+       d="M750 135 L865 197.5 L750 260 L635 197.5 Z"
+       id="path4" />
+    <text
+       x="750"
+       y="192"
+       class="label"
+       id="text5">判断节点</text>
+    <text
+       x="750"
+       y="218"
+       class="hint"
+       id="text6">写明判据</text>
+  </g>
+  <g
+     id="component-input-output">
+    <path
+       class="node"
+       d="M925 155 L1140 155 L1120 245 L905 245 Z"
+       id="path6" />
+    <text
+       x="1022"
+       y="190"
+       class="label"
+       id="text7">输入 / 输出</text>
+    <text
+       x="1022"
+       y="220"
+       class="hint"
+       id="text8">标明数据与单位</text>
+  </g>
+  <g
+     id="component-connector">
+    <path
+       class="connector"
+       d="M100 340 L335 340"
+       id="path8" />
+    <text
+       x="215"
+       y="320"
+       class="label"
+       id="text9">有据连线</text>
+    <text
+       x="215"
+       y="375"
+       class="hint"
+       id="text10">方向与语义由来源定义</text>
+  </g>
+  <g
+     id="component-evidence-tag">
+    <rect
+       class="tag"
+       x="410"
+       y="292"
+       width="230"
+       height="94"
+       rx="8"
+       id="rect10" />
+    <text
+       x="525"
+       y="328"
+       class="label"
+       id="text11">证据标签 E-##</text>
+    <text
+       x="525"
+       y="358"
+       class="hint"
+       id="text12">关联台账中的来源记录</text>
+  </g>
+  <g
+     id="component-boundary">
+    <rect
+       class="boundary"
+       x="720"
+       y="292"
+       width="400"
+       height="150"
+       rx="14"
+       id="rect12" />
+    <text
+       x="920"
+       y="328"
+       class="label"
+       id="text13">系统 / 适用范围边界</text>
+    <text
+       x="920"
+       y="358"
+       class="hint"
+       id="text14">仅按资料支持范围命名</text>
+    <text
+       x="920"
+       y="410"
+       class="hint"
+       id="text15">框内对象可移动、增删和替换</text>
+  </g>
+  <g
+     id="component-branch-label">
+    <rect
+       class="node"
+       x="70"
+       y="492"
+       width="280"
+       height="96"
+       rx="10"
+       id="rect15" />
+    <text
+       x="210"
+       y="530"
+       class="label"
+       id="text16">分支标签</text>
+    <text
+       x="210"
+       y="560"
+       class="hint"
+       id="text17">逐条标明条件 / 去向</text>
+  </g>
+  <g
+     id="component-note">
+    <rect
+       class="node"
+       x="410"
+       y="492"
+       width="710"
+       height="96"
+       rx="8"
+       fill="#f7f9fc"
+       id="rect17" />
+    <text
+       x="765"
+       y="530"
+       class="label"
+       id="text18"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:18px;line-height:normal;font-family:sans-serif">GUI往返检查</text>
+    <text
+       x="765"
+       y="560"
+       class="hint"
+       id="text19">图注：用途、边界、缩写、来源或待核验项</text>
+  </g>
+  <text
+     id="footer-note"
+     x="60"
+     y="665"
+     class="subheading">编辑约定：复制对象后再连线；每条关系在台账中登记依据。移除未使用对象，保留源文件。</text>
+  <text
+     id="footer-status"
+     x="60"
+     y="705"
+     class="subheading">工作站原创占位组件 · 非期刊尺寸或图形语义规范 · 目标编辑器保存重开待核验</text>
+  <metadata
+     id="metadata19">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>科研流程图组件库——空白编辑页</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

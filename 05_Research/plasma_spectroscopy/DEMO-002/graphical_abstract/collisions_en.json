@@ -1,0 +1,159 @@
+{
+  "pdf": "abstract_en.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 35,
+  "text_trace_count": 34,
+  "stroke_path_count": 74,
+  "filled_region_count": 4,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 6,
+    "warn": 0,
+    "contained_fill_overlays": 0,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 2 stroked path(s)",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": null,
+      "other_bbox": [
+        189.9770050048828,
+        53.132999420166016,
+        280.3280029296875,
+        53.132999420166016
+      ],
+      "object_count": 2,
+      "object_indexes": [
+        76,
+        77
+      ]
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 100.0% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": "Log scale",
+      "other_bbox": [
+        263.661865234375,
+        65.5010986328125,
+        297.86993408203125,
+        74.42076873779297
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 91.6% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": "Theoretical line profiles",
+      "other_bbox": [
+        171.50595092773438,
+        28.73979949951172,
+        253.67713928222656,
+        37.65946960449219
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 28.2% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": "Gaussian",
+      "other_bbox": [
+        150.29371643066406,
+        49.90965270996094,
+        179.83518981933594,
+        56.90312194824219
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 100.0% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": "Lorentzian",
+      "other_bbox": [
+        216.55247497558594,
+        49.90965270996094,
+        249.20603942871094,
+        56.90312194824219
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 76.8% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        171.50595092773438,
+        29.491641998291016,
+        297.87115478515625,
+        75.0831527709961
+      ],
+      "other_text": "Voigt",
+      "other_bbox": [
+        285.9244384765625,
+        49.90965270996094,
+        301.47674560546875,
+        56.90312194824219
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    }
+  ]
+}

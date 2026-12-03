@@ -1,0 +1,63 @@
+review:
+  asset_id: TEMPLATE-HISTOGRAM
+  asset_version: '0.1'
+  reviewer: Codex（内部自检；非独立审阅）
+  date: '2026-12-03'
+  purpose_and_scope: 审查分组原始计数直方图模板、人工模拟输入、分箱逻辑和本机输出；不解释真实实验分布。
+  target_standard_and_version: 未指定目标期刊或机构；画布、字号与色板不是官方规范。
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: 模板、测试、输入、导出、计数表与 provenance 摘要见 04_Toolkit/evidence_hashes.yaml。
+  hashes:
+    readme_sha256: abe020e1d97ffdc87f8ee9bddcacb9e538018aa04c6206518b635c6bf2ff3415
+    script_sha256: bd5375592d15fa78274c30bd369f597365f753d5158f77276d9cd8aec9e1a9c7
+    test_sha256: 59e6cb1483a400ca83f2fa1490f6570b2c21fc65be83b32d16673aa936ce3af4
+    input_sha256: 7086fa454bb110598a6ff83996286816558d662792abb814dd08c61e905216b3
+    palette_sha256: 3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da
+    svg_sha256: dd56c9f134106175ecd723fb8ba0b970ba81666531184808aa904a8e6614ef58
+    pdf_sha256: 3132f55b358062f3780255df46cf7f0395c6fa8975d3b30946b2b63e8817f18d
+    preview_sha256: 8d762d81dfc493b6ced70e567589a717ff2708ee14261d1c87ebfe2f8c0be569
+    counts_sha256: 1cb76c3a33cf0521fdf4b68caf6c08e4f21ecea4064258ecd272c4abdca5ff42
+    provenance_sha256: 4286ac8f9b0a944636d76ecf9605ba07a25c29b2373e255a2a39bdba3a52358b
+    stage_report_sha256: 38b044b9705a1a90867b5c0acef89b47689cb65ec669479d706073ec131e938d
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: 显式等宽共享边界；左闭右开，最右边界包含于末箱；超界和非有限值拒绝。7 项测试覆盖保序、区间边界、均匀箱、范围及有限值。合成样例两组各 15 行、计数和均为 15；结论仅限软件行为。
+    academic_compliance:
+      status: needs_revision
+      evidence: 目标投稿未指定；分箱方案需按真实研究设计在方法/图注中说明，当前画布、字体和字号不是期刊规定。
+    visual_communication:
+      status: pass
+      evidence: 本机 PNG 预览可辨两组阶梯轮廓、共同横坐标与原始计数纵坐标；系列颜色与线型并用。尚无打印打样或独立视觉复审。
+    editability:
+      status: needs_revision
+      evidence: 同时提供 SVG 与 PDF 矢量导出；目标编辑器中逐对象编辑、保存、重开尚未核验。
+    reproducibility:
+      status: needs_revision
+      evidence: 输入、脚本、色板、计数表、provenance 和产物已留存；本机 Python/Matplotlib 示例运行通过，第二主机和其他系统未验证。
+    research_integrity:
+      status: pass
+      evidence: 数据明确标为人工合成。脚本不自动选择边界、不删超界数据、不归一化或推断概率/密度/分布；不会声称模拟样本代表实验发现。
+  overall: needs_revision
+  internal_release: approved_for_internal_template_demonstration
+  veto_reason: null
+  unresolved:
+  - 没有指定目标投稿、编辑器和机构格式。
+  - 没有独立统计/学科审阅或跨平台复现。
+  - 真实应用需报告箱宽选择、数据来源、样本量及单位；不得据形状推断概率分布或显著性。
+  corrective_actions:
+  - 按目标期刊和编辑器核验画布、字体与矢量编辑。
+  - 在第二环境重跑并核对分箱表和输出。
+  - 真实研究中记录选箱依据，保留原始观测并验证箱边界涵盖全部数据。
+  evidence_paths:
+  - 02_Templates/figures/histogram/README.md
+  - 02_Templates/figures/histogram/histogram.py
+  - 02_Templates/figures/histogram/test_histogram.py
+  - 02_Templates/figures/histogram/example_observations.csv
+  - 02_Templates/figures/multipanel_lines/series_palette_6.json
+  - 02_Templates/figures/histogram/example_output/figure.svg
+  - 02_Templates/figures/histogram/example_output/figure.pdf
+  - 02_Templates/figures/histogram/example_output/figure.png
+  - 02_Templates/figures/histogram/example_output/bin_counts.csv
+  - 02_Templates/figures/histogram/example_output/provenance.json
+  - 06_Deliverables/阶段03进度报告_v0.6.md

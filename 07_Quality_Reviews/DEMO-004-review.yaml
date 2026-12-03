@@ -1,0 +1,42 @@
+review:
+  asset_id: DEMO-004
+  asset_version: '0.1'
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: '低温等离子体 OES 采集链通用骨架'
+  target_standard_and_version: '目标期刊及机台规范待核验'
+  hash_baseline_date: '2026-12-02'
+  hash_baseline_note: '基于当日文件建立基线，用于后续变化检测。'
+  hashes:
+    zh_svg_sha256: 0badfa36038478c0c6cc2c427fe68d4cd77b4f23aed68a6f30ba01c7c60d50f4
+    en_svg_sha256: 25a814e60c2783acf2da5c96445d5c9bbe7583335110569158366e09831480cd
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '采集顺序参照公开实验方法，图中不指定具体光路几何或仪器参数。'
+    academic_compliance:
+      status: pending
+      evidence: '公开研究来源已记录。目标投稿格式及机台规范待核验。'
+    visual_communication:
+      status: pass
+      evidence: '中英文 PNG 目视检查。两版样式检查通过，PDF 碰撞检查均为 0 fail、0 warn。SVG 自动检查有幅宽和字号提示。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 保留文字对象；目标编辑软件兼容性待验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '生成脚本和配置随案例保存；跨机器复现待验证。'
+    research_integrity:
+      status: pass
+      evidence: '案例明确为概念骨架，未声称实测、校准或谱线归属。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '实际光学元件、观测几何及校准记录待确定。'
+    - '目标软件、投稿要求和跨机器复现待核验。'
+  corrective_actions:
+    - '结合具体机台资料补齐光路与校准信息并复审。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-004/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-004/qa_zh/style_consistency.json'
+    - '05_Research/plasma_spectroscopy/DEMO-004/qa_en/pdf_collisions.json'

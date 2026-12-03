@@ -1,0 +1,23 @@
+asset_id: DEMO-003
+verified_on: '2026-12-01'
+scope: '公开来源用于核对设备构成与气体口径。几何由工作站重新绘制。'
+references:
+  - title: 'Analysis of Metallic-to-Oxide Sputtering Mode Transition During Reactive Magnetron Deposition of Aluminum Oxide Coatings'
+    authors: 'Kaziev et al.'
+    year: 2025
+    doi: 10.3390/app15084305
+    url: https://www.mdpi.com/2076-3417/15/8/4305
+    kind: primary_research
+    checked_section: 'Materials and Methods，Figure 1 及正文'
+    supports: '直流电源、磁控靶、腔体抽气、Ar 与 O₂ 分路质量流量控制。'
+    limit: '该论文描述其自有设备。本案例没有沿用该设备的参数或图像。'
+  - title: 'What are typical gases used with magnetron sputtering for reactive depositions?'
+    publisher: 'Kurt J. Lesker Company'
+    url: https://www.lesker.com/newweb/faqs/question.cfm?id=173
+    kind: official_manufacturer_faq
+    supports: '典型离子溅射气体可用 Ar，O₂ 或 N₂ 可作为反应气体。本图选择 O₂。'
+    limit: '一般工艺资料，无目标机台的连线、参数或投稿标准。'
+unverified_items:
+  - '具体机台型号、气路和泵组构型、机械尺寸、靶基距及基片方向'
+  - '实际气流、压强、功率、温度、材料及沉积参数'
+  - '具体投稿目标及可编辑源文件交付要求'

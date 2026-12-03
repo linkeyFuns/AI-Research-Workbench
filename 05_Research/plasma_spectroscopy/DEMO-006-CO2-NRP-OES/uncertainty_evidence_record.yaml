@@ -1,0 +1,65 @@
+record:
+  id: DEMO-006-OI-777-uncertainty-evidence
+  version: '0.1'
+  created: '2026-12-03'
+  status: quantitative_uncertainty_not_evaluated
+  scope: Evidence inventory for the public 4TU OES spectrum; not a measurement uncertainty budget
+  crosswalk: ../../../00_Standards/metrology/PLASMA_SPECTROSCOPY_UNCERTAINTY_CROSSWALK.md
+  dataset:
+    title: Data underlying the publication — Time-resolved optical emission spectroscopy in CO2 nanosecond pulsed discharges
+    doi: https://doi.org/10.4121/20254665.v1
+    license_as_recorded: CC BY 4.0
+    selected_spectrum: data/oi_triplet_E72_first_pulse_105ns_window.csv
+    sha256: a97cf784c5c0480c3cab76dee4fd0913266734de8e434642dc39b9bad850fc81
+    selected_setting:
+      energy_label_percent: 72
+      pulse: first
+      delay_ns: 105
+      display_window_nm: [776.4, 779.2]
+  observed_file_facts:
+    row_count: 104
+    columns: [wavelength_nm_source, intensity_arb_source, relative_intensity_window_max]
+    wavelength_range_nm: [776.401139923, 779.179789261]
+    adjacent_sample_spacing_nm:
+      minimum: 0.0269276249999848
+      median: 0.026977253000040946
+      maximum: 0.027026441000089108
+      interpretation: Sampling grid description only; not a wavelength uncertainty estimate.
+    largest_unmodified_sample:
+      wavelength_nm: 777.697322997
+      source_intensity_arb: 33.5761885854
+      interpretation: Highest source sample in the selected display window; flagged for review and not accepted as a line centre.
+  source_reported_fit_values:
+    fitted_triplet_center_nm: 777.8462599798828
+    fitted_triplet_center_definition: Dataset README defines center as the fitted centre wavelength of the triplet, not an individual transition or the local maximum.
+    fitted_stark_fwhm_nm: 0.6332433185705639
+    fit_parameter_uncertainties_available_in_selected_fit_record: false
+  literature_reported_instrument_response:
+    triplet_fwhm_nm: 0.29
+    reported_plus_minus_nm: 0.01
+    source: Ceppelli et al. (2021), PSST 30, 115010, Appendix A; DOI https://doi.org/10.1088/1361-6595/ac2411
+    interpretation_of_plus_minus: pending_source_specific_definition
+    use_limit: Literature-reported instrument response; not an uncertainty estimate for the selected spectrum or fitted Stark width.
+  independently_listed_candidate_transitions:
+    source: NIST ASD v5.12 O I line query, air wavelengths
+    wavelengths_nm: [777.194, 777.417, 777.539]
+    listed_wavelength_uncertainties: not provided in the archived query output
+  unavailable_or_unresolved_inputs:
+    - wavelength reference standard or calibration certificate for the selected spectrum
+    - calibration function, coefficient covariance, drift characterization, or wavelength-axis residuals
+    - raw acquisition context sufficient to classify the flagged local sample
+    - replicate acquisition structure and between-run variation
+    - detector/background/noise model and its parameter uncertainty
+    - full fit covariance, objective function, fit window rationale, and parameter-bound sensitivity for the source fit
+    - definition and coverage interpretation of the paper-reported plus/minus value
+  permitted_conclusion:
+    - The archived CSV and README support the stated sample-grid and source-fit metadata.
+    - The available evidence does not support a complete quantitative uncertainty budget, a wavelength-axis accuracy claim, or a physical interpretation of the local maximum.
+  prohibited_inference:
+    - Do not treat sample spacing, a fit standard error, or the displayed plus/minus value as the complete measurement uncertainty.
+    - Do not infer a wavelength-axis residual from the dataset's Calibrated intensity column.
+    - Do not assign the flagged local sample to noise, detector artifact, or physical emission without acquisition evidence.
+  provenance:
+    computed_from_file: data/oi_triplet_E72_first_pulse_105ns_window.csv
+    computation: CSV row count, wavelength range, adjacent wavelength differences, maximum source-intensity row, and SHA-256; no values were modified.
+    verified_date: '2026-12-03'

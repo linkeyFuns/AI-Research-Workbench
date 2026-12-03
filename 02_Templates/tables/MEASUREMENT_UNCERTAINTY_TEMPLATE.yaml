@@ -1,0 +1,58 @@
+record:
+  id: null
+  asset_id: null
+  version: '0.1'
+  status: draft
+  created: null
+  measurand:
+    name_or_symbol: null
+    definition_and_scope: null
+    unit: null
+    measurement_conditions: null
+  measurement_model:
+    equation_or_algorithm: null
+    output_quantity: null
+    input_quantities: []
+    assumptions_and_corrections: []
+    nonlinearity_assessment:
+      needed: null
+      rationale: null
+      evidence_or_reference: null
+  uncertainty_evaluation:
+    governing_reference: null
+    method: null # e.g. analytical propagation, Monte Carlo, or other justified method
+    input_components:
+      - quantity: null
+        estimate: null
+        standard_uncertainty: null
+        unit: null
+        evaluation_basis: null # record the actual basis; do not infer Type A/B from device precision alone
+        distribution_or_degrees_of_freedom: null
+        source_or_calibration_record: null
+    correlations_or_covariances: null
+    combined_standard_uncertainty: null
+    coverage_factor_or_interval_method: null
+    expanded_uncertainty_or_interval: null
+    coverage_probability_if_applicable: null
+    rounding_and_significant_digits_basis: null
+  reporting:
+    result_and_unit: null
+    uncertainty_statement: null
+    error_bar_or_interval_meaning: null
+    figure_table_or_text_locations: []
+  reproducibility:
+    raw_data_and_metadata: []
+    code_or_calculation_files: []
+    software_and_version: null
+    parameters_and_random_seed_if_applicable: null
+  review:
+    scientific_review_status: pending
+    reviewer: null
+    reviewed_on: null
+    unresolved: []
+    limitations: []
+  guidance:
+    - This template records a measurement evaluation; it does not calculate or validate uncertainty.
+    - Choose the applicable GUM document and method from the measurement model, not from this template's field names.
+    - Leave unknown values null and record why they are unavailable; do not invent input distributions, correlations, or coverage probabilities.
+    - Consult the project's JCGM GUMsuite source record and verify the current official document before formal use.

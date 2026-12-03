@@ -1,0 +1,52 @@
+review:
+  asset_id: DEMO-005-figure
+  asset_version: '1.0'
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: '基于公开论文制作的 VO2 薄膜反应溅射条件与表列相组成双语组合图；内部草稿，不是用户实验结果或投稿终稿'
+  target_standard_and_version: '目标期刊未指定；工作站 figure-style academic-compact-color 配置用于本机绘图，目标投稿规格待核验。'
+  hashes:
+    source_sha256: b0018a28405bf5740a00fa5c7c3f305ef7e1602803437f2962911b4748dffa02
+    zh_svg_sha256: 8de400a86e3baaa3f8c4e64ec7585140348fcad22ddB0673bb33996c1b5fcbd3
+    en_pdf_sha256: 13e95ba1420ca7f1ff0e88c2adc6977f67ad42fb2307b82b5a63def5157d88cf
+    zh_png_sha256: 3e7e1a8d5f88ca4f5e51d471bd9fa05acb36e3044a52db39236c9ff7624d984d
+  hash_source: '2026-12-02 本地 SHA-256 文件校验；随包 MANIFEST.sha256 可复核'
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '绘图使用 phase_data.csv 中 6 个当前研究温度点，并将表 1 标记 [17] 的 650°C 行分开标示；正文 1.3 Pa 与表 1 1.33 Pa 并列保留。逐字段独立审阅尚未完成。'
+    academic_compliance:
+      status: pending
+      evidence: '图注、DOI/PMC 来源及 2026-12-02 来源核验日期已记录；目标期刊未指定。源检查有 3 项提示：无 600 dpi TIFF、宽度 150.5 mm 须按目标核验、投稿规格未确定。'
+    visual_communication:
+      status: pass
+      evidence: '中英文 PNG 已目视检查。Matplotlib 最终版面对齐报告 PASS，1 项比较、0 fail、0 warn；中文 PDF 碰撞检查 0 fail、0 warn，最小文字 6 pt。仅作内部草稿判断。'
+    editability:
+      status: needs_revision
+      evidence: 'PDF 文字可提取且 SVG 保留文本对象；跨平台字体及目标矢量编辑软件兼容性未核验。workstation.py export 的样式守卫拒绝当前 SVG，详见 figure_v1/README.md；没有绕过该门禁。'
+    reproducibility:
+      status: needs_revision
+      evidence: '脚本、输入 CSV、配置名和生成环境记录均已归档；未在独立环境复现。依赖的本机 figure-style 内核路径并非便携路径。'
+    research_integrity:
+      status: pass
+      evidence: '图注明确为公开文献重绘的内部草稿；引用对照与本文六个条件分开，无用户实验数据或推断相界声明。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '需要独立第二审阅者逐项核对参数及相组成与原文表格。'
+    - '目标期刊未确定，需核验尺寸、分辨率、字体和文件格式要求。'
+    - '需修复 profile/palette 与 workstation.py export 样式守卫之间的兼容问题，并在另一环境验证复现。'
+  corrective_actions:
+    - '定稿或用于投稿前，由独立审阅者对照论文 Methods、Table 1 和引用 [17] 复核全部映射。'
+    - '目标期刊确定后按其官方说明调整成图尺寸、文字和导出格式。'
+  evidence_paths:
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/parameters.yaml'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/README.md'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/phase_data.csv'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/make_vector_composite.py'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/alignment_render_zh.json'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/alignment_render_en.json'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/collision_zh.json'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/figure_zh.pdf'
+    - '05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/figure_en.pdf'

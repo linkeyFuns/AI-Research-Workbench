@@ -1,0 +1,62 @@
+review:
+  asset_id: TEMPLATE-WORKFLOW-COMPONENTS
+  asset_version: '0.1'
+  reviewer: Codex（内部自检；非独立审阅）
+  date: '2026-12-03'
+  purpose_and_scope: 检查通用、互不连接的科研流程图占位组件、SVG结构、PNG渲染和来源台账；不审查或声称任何具体科研步骤。
+  target_standard_and_version: 未指定目标期刊、机构或目标矢量编辑器；画布尺寸和形状不声称为正式规范。
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: 模板源文件、渲染预览及阶段报告的 SHA-256 由 04_Toolkit/evidence_hashes.yaml 对应核验。
+  hashes:
+    readme_sha256: ecde553457cdce836d9509ab096612077fe53cb0eb55aa7944ec6101ab9cdadc
+    svg_sha256: 7bfc7a3114965589a860541d313ec3e23f63800e463d0a7186c39321021a0d04
+    ledger_template_sha256: 57e58cd4624a97cd9a161f70afe5b92cdbac95293c4694ce33aa2ede45586f25
+    preview_sha256: b2edb7f94a49b35d2a68c2b141e1ac6f7f7cdeddf13656c6303f2f3ecf5a7065
+    gui_roundtrip_copy_sha256: d8c1d2670605c853093fe95de48a4de080726a4fc0970e08d6f4c176eb1485d1
+    gui_roundtrip_note_sha256: 4ae1e7344cee976e7344254c13389d4b6e3100f9575bdde00466f50cb77679ef
+    editability_status_matrix_sha256: 1bbaa3827c8314d132dbed11e9f0524457d2cea08fad72dc7497b496132ef832
+    stage_report_sha256: 309e923fd7c2292688486d41b614dd35aaf896f778426d329989cfae478f7e8b
+  dimensions:
+    scientific_correctness:
+      status: needs_revision
+      evidence: 文件未提供科学过程内容；使用者填写后需逐节点/连线依据来源核对。当前检查仅确认结构，不形成科学正确性结论。
+    academic_compliance:
+      status: needs_revision
+      evidence: 未指定目标期刊、学院格式或正式画布尺寸。
+    visual_communication:
+      status: pass
+      evidence: Inkscape 1.4.4 CLI 导出 PNG 成功并完成本机目视检查；各空白组件可区分。无独立视觉或打印复审。
+    editability:
+      status: pass
+      evidence: Inkscape 1.4.4 GUI 中对独立副本改字、保存、关闭、重开；重开后“GUI往返检查”可见。仅该流程图组件库的单个副本通过，不外推其他 SVG、编辑器或平台。
+    reproducibility:
+      status: needs_revision
+      evidence: SVG 文件可由本机 Inkscape CLI 渲染；第二主机、第二编辑软件和跨平台输出未验证。
+    research_integrity:
+      status: pass
+      evidence: 模板组件互不连接，且明示不代表实际过程；台账要求填写可定位来源并区分方法、观察、模型、假设和占位。
+  overall: needs_revision
+  internal_release: approved_for_internal_blank_component_demonstration
+  veto_reason: null
+  unresolved:
+  - 目标期刊/机构尺寸和目标编辑器未指定。
+  - GUI 往返仅核验一个 Inkscape 1.4.4 副本；其他编辑器、系统和设备未核验。
+  - 公开再分发许可政策未核验。
+  - 具体项目填入内容后必须重新进行独立科学审阅。
+  corrective_actions:
+  - 如要支持其他目标编辑器/设备，须用对应环境重复编辑、保存、重开检查。
+  - 按目标机构官方原文核验版面和文字规定。
+  - 公开分发前核对工作站平台及机构许可政策。
+  - 每个实际流程逐项关联原始记录、程序逻辑或可核验文献。
+  evidence_paths:
+  - 02_Templates/figures/workflow_components/README.md
+  - 02_Templates/figures/workflow_components/workflow_diagram_components.svg
+  - 02_Templates/figures/workflow_components/workflow_components.yaml
+  - 02_Templates/figures/workflow_components/workflow_diagram_components_preview.png
+  - 06_Deliverables/阶段03进度报告_v0.8.md
+  - 02_Templates/figures/workflow_components/workflow_components.yaml
+
+  - 02_Templates/figures/workflow_components/workflow_diagram_components_gui_roundtrip_v0.1.svg
+  - 02_Templates/figures/workflow_components/GUI_ROUNDTRIP_CHECK_v0.1.md
+  - 06_Deliverables/阶段03可编辑性状态登记_v0.1.md
+  - 06_Deliverables/阶段03进度报告_v1.1.md

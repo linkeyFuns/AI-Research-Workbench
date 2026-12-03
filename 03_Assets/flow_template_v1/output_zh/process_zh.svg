@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="54mm" viewBox="0 0 800 288" data-style-profile="academic-compact-color" font-family="&#x27;Times New Roman&#x27;, SimSun, serif" role="img">
+<title>流程模板（占位）</title>
+<desc>Editable placeholders; arrows represent proposed sequence, not established scientific evidence.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" data-style-role="arrowhead" fill="#506984"/></marker></defs>
+<rect width="800" height="288" data-style-role="canvas" fill="#ffffff"/>
+<path d="M250 144 H290" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" marker-end="url(#arrow)"/>
+<path d="M510 144 H550" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" marker-end="url(#arrow)"/>
+<g><rect x="30" y="100" width="220" height="88" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1"/><text x="140" y="150" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">步骤一</text></g>
+<g><rect x="290" y="100" width="220" height="88" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1"/><text x="400" y="150" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">步骤二</text></g>
+<g><rect x="550" y="100" width="220" height="88" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1"/><text x="660" y="150" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">步骤三</text></g>
+</svg>

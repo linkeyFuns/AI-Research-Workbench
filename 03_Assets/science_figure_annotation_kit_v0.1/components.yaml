@@ -1,0 +1,17 @@
+version: '0.1'
+status: prototype_needs_review
+canvas: {width: 1200, height: 1040, unit: px, meaning: layout_preview_only}
+source: workbench-authored SVG primitives; no embedded external images or fonts
+components:
+  - {id: panel-label, kind: label_badge, semantic_requires_project_definition: true}
+  - {id: direction-arrow, kind: directional_line, semantic_requires_project_definition: true}
+  - {id: callout-leader, kind: annotation_connector, semantic_requires_project_definition: true}
+  - {id: interval-glyph, kind: interval_marker, statistical_meaning: must_be_defined_in_legend}
+  - {id: line-style-key, kind: line_samples, series_mapping: must_be_defined_in_legend}
+  - {id: scale-bar, kind: scale_indicator, requires_calibration_source: true}
+  - {id: schematic-boundary, kind: dashed_boundary, boundary_meaning: must_be_defined_in_caption}
+license_status: no_open_license_asserted; review_local_policy_before_redistribution
+known_limits:
+  - target_editor_compatibility_pending
+  - color_vision_and_print_checks_pending
+  - target_publication_requirements_pending

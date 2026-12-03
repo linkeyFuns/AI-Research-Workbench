@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 1000 1414" data-style-profile="academic-compact-color" font-family="'Times New Roman', SimSun, serif"><title>反应磁控溅射装置示意（教学草稿）</title><rect width="1000" height="1414" fill="#ffffff" data-style-role="canvas" /><text x="30.0" y="40.0" transform="scale(2.4)" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">反应磁控溅射装置与气路示意</text><text x="51.42857142857143" y="107.14285714285715" transform="scale(1.4)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">内部教学示例    作者与单位待填写</text><text x="42.35294117647059" y="129.41176470588235" transform="scale(1.7)" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">研究背景</text><text x="45.0" y="163.75" transform="scale(1.6)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">反应磁控溅射引入反应气体，以制备化合物薄膜。</text><text x="45.0" y="187.5" transform="scale(1.6)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">本示例展示 Ar/O₂ 直流装置的组成和气路。</text><text x="42.35294117647059" y="214.7058823529412" transform="scale(1.7)" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">装置示意</text><svg width="860" height="447" viewBox="0 0 800 416" font-family="'Times New Roman', SimSun, serif" data-style-profile="academic-compact-color" role="img" aria-labelledby="title description" xml:lang="zh" x="70" y="390">
+  <title id="title">反应磁控溅射装置示意图</title>
+  <desc id="description">Ar/O₂ 直流反应磁控溅射示例，箭头表示气路或溅射通量方向，装置几何为示意。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" data-style-role="arrowhead" fill="#506984" />
+    </marker>
+  </defs>
+  <rect width="800" height="416" data-style-role="canvas" fill="#ffffff" />
+  <rect id="chamber" x="200" y="68" width="400" height="317" rx="13" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <path id="dc-feed" d="M400 55 V113" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="argon-flow" d="M159 157 H226" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="oxygen-flow" d="M159 238 H226" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="vacuum-flow" d="M600 256 H646" marker-end="url(#arrow)" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="sputtered-flux-364" d="M364 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="sputtered-flux-400" d="M400 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="sputtered-flux-436" d="M436 215 V302" marker-end="url(#arrow)" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path id="target-leader" d="M469 155 H488" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="film-leader" d="M446 309 H472" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <path id="substrate-leader" d="M457 326 H472" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect id="power-supply" x="323" y="16" width="154" height="39" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="argon-mfc" x="20" y="129" width="139" height="56" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="oxygen-mfc" x="20" y="210" width="139" height="56" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="pump" x="646" y="234" width="134" height="44" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="magnetron" x="318" y="113" width="164" height="35" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="target" x="331" y="148" width="138" height="14" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <ellipse id="plasma" cx="400" cy="191" rx="83" ry="23" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <rect id="film" x="354" y="305" width="92" height="9" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <rect id="substrate" x="343" y="314" width="114" height="19" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <rect id="holder" x="312" y="333" width="176" height="29" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="400" y="40" id="label-power" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">直流电源</text>
+  <text x="218" y="92" id="label-chamber" text-anchor="start" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">真空腔体</text>
+  <text x="89.5" y="151" id="label-argon" text-anchor="middle" data-style-role="emphasis" fill="#202020" font-family="'Times New Roman', SimSun, serif" font-size="15" font-weight="700" font-style="normal">Ar 进气</text>
+  <text x="89.5" y="232" id="label-oxygen" text-anchor="middle" data-style-role="emphasis" fill="#202020" font-family="'Times New Roman', SimSun, serif" font-size="15" font-weight="700" font-style="normal">O₂ 进气</text>
+  <text x="89.5" y="172" id="label-mfc-argon" text-anchor="middle" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">质量流量控制器</text>
+  <text x="89.5" y="253" id="label-mfc-oxygen" text-anchor="middle" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">质量流量控制器</text>
+  <text x="713" y="261" id="label-pump" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">抽气组件</text>
+  <text x="400" y="136" id="label-cathode" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">磁控阴极</text>
+  <text x="494" y="159" id="label-target" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">靶材</text>
+  <text x="400" y="197" id="label-plasma" text-anchor="middle" data-style-role="focal-heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">等离子体区</text>
+  <text x="455" y="263" id="label-flux" text-anchor="start" data-style-role="secondary" fill="#505050" font-size="15" font-weight="400" font-style="normal">溅射通量</text>
+  <text x="478" y="313" id="label-film" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">沉积膜</text>
+  <text x="478" y="330" id="label-substrate" text-anchor="start" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">基片</text>
+  <text x="400" y="352" id="label-holder" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">基片台</text>
+</svg><text x="53.33333333333333" y="642.9629629629629" transform="scale(1.35)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">图示为通用构型，器件几何及膜厚未按比例绘制。</text><text x="42.35294117647059" y="552.9411764705883" transform="scale(1.7)" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">适用范围与待核验事项</text><text x="45.0" y="615.625" transform="scale(1.6)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">实验谱图、膜厚、组分和性能数据待提供。</text><text x="45.0" y="639.375" transform="scale(1.6)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">气流、压强、功率、靶基距及实际管路以机台资料为准。</text><text x="42.35294117647059" y="647.0588235294118" transform="scale(1.7)" data-style-role="heading" fill="#2d4f70" font-size="16" font-weight="700" font-style="normal" font-family="'Times New Roman', SimHei, serif">资料来源</text><text x="57.6" y="914.4" transform="scale(1.25)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Kaziev et al., Applied Sciences 15, 4305 (2025)</text><text x="57.6" y="944.0" transform="scale(1.25)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Kurt J. Lesker Company, reactive sputtering gas FAQ</text><text x="57.6" y="1016.0" transform="scale(1.25)" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">A3 纵向为工作草稿尺寸，正式尺寸及格式待核验。</text></svg>

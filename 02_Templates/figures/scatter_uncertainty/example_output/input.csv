@@ -1,0 +1,9 @@
+series,x,y,yerr_low,yerr_high
+Series A,1,1.2,0.12,0.18
+Series A,2,1.55,0.16,0.11
+Series A,3,1.7,0.14,0.2
+Series A,4,2.05,0.22,0.17
+Series B,1,0.9,0.1,0.13
+Series B,2,1.18,0.14,0.19
+Series B,3,1.42,0.2,0.16
+Series B,4,1.66,0.17,0.24

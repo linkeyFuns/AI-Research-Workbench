@@ -1,0 +1,543 @@
+{
+  "analysis_id": "DEMO-006-model-mapping-screen-2026-12-03",
+  "classification": "exploratory_assumption_based_sensitivity_screen_not_source_fit_reproduction",
+  "source_spectrum": "source/PSST_Ceppelli_2021_Data/Stark/Stark_E72_1st_pulse_oxygen_corrected_[20201125].txt",
+  "source_fit_table": "source/PSST_Ceppelli_2021_Data/Stark/Stark_E72_1st_pulse_oxygen_corrected_fits_[20201125].txt",
+  "source_spectrum_sha256": "61bbf6d0a30965a1962551cd7daa0edc0e6d5c6f5bc054386d3a2979b006a4ef",
+  "source_fit_table_sha256": "d029195dd77c4afb18a984238c7181054153551c9a8a251ccb5b5c7a2175f1ea",
+  "selected_delay_ns": 105,
+  "window_nm": [
+    776.4,
+    779.2
+  ],
+  "raw_highest_sample_nm": 777.6973229966457,
+  "raw_highest_sample_intensity": 33.576188585370296,
+  "source_fit_parameters": {
+    "gamma": 0.31662165928528196,
+    "j1": 2.3982863480071397,
+    "j2": 0.07130624379885885,
+    "center": 777.8462599798828,
+    "amplitude": 0.4291665203657711,
+    "offset": 0.03009990346278446,
+    "Stark": 0.6332433185705639
+  },
+  "model_assumptions": {
+    "line_positions_air_nm": [
+      777.194,
+      777.417,
+      777.539
+    ],
+    "center": "free translation from unweighted centroid; not asserted to match source convention",
+    "weights": "[1,j1,j2] mapped by all six permutations then normalized",
+    "profile": "scipy Voigt per component; sigma=0.0857 nm; Lorentzian HWHM=0.0714 nm + fitted gamma_stark",
+    "baseline": "constant offset",
+    "objective": "unweighted least squares",
+    "mask": "repeat fits excluding samples within radius of highest raw sample; raw data unchanged",
+    "optimizer_bounds": "center 776–780 nm, gamma 0–3 nm, j1/j2 0–50, amplitude >=0; see script"
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "Assumptions do not establish source-author conventions.",
+    "Best-ranked permutation is not evidence of the original j1/j2 mapping.",
+    "The screen does not classify the narrow sample or authorize removal.",
+    "Residual includes unmodeled structure and is not an electron-density result."
+  ],
+  "screens": [
+    {
+      "exclusion_radius_nm": null,
+      "sample_count": 104,
+      "best_order": [
+        0,
+        1,
+        2
+      ],
+      "rmse_range": [
+        3.610961797083368,
+        3.7356542705578253
+      ],
+      "all_mappings": [
+        {
+          "component_order": [
+            0,
+            1,
+            2
+          ],
+          "rmse": 3.610961797083368,
+          "r2": 0.38404040198648826,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5629456394763,
+            "gamma_stark_hwhm_nm": 1.3303049239808537e-24,
+            "j1": 1.0000000005379715e-08,
+            "j2": 2.792044783608342,
+            "amplitude_scale": 5.354846440115807,
+            "constant_offset": 3.1349375578587755
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            0,
+            1
+          ],
+          "rmse": 3.6165984235073037,
+          "r2": 0.3821159042236971,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5642605142106,
+            "gamma_stark_hwhm_nm": 1.1683291022761802e-35,
+            "j1": 49.999984592629474,
+            "j2": 17.879973311057434,
+            "amplitude_scale": 5.3369189843095475,
+            "constant_offset": 3.141086374956069
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            0,
+            2,
+            1
+          ],
+          "rmse": 3.7204924414598444,
+          "r2": 0.34610609013023574,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.6903563801537,
+            "gamma_stark_hwhm_nm": 7.307805376509723e-19,
+            "j1": 1.0001123484324439e-08,
+            "j2": 8.378218822418662,
+            "amplitude_scale": 4.326904688637883,
+            "constant_offset": 3.487816323078227
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            1,
+            0
+          ],
+          "rmse": 3.722820325497481,
+          "r2": 0.3452875611692463,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.6886690913555,
+            "gamma_stark_hwhm_nm": 3.792666874027184e-37,
+            "j1": 49.99097872306907,
+            "j2": 6.191027290909005,
+            "amplitude_scale": 4.34640697960181,
+            "constant_offset": 3.481099356544192
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            2,
+            0
+          ],
+          "rmse": 3.7354386963446395,
+          "r2": 0.34084178914687957,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.9087122007695,
+            "gamma_stark_hwhm_nm": 1.893567181584165e-12,
+            "j1": 49.99999999999999,
+            "j2": 1.0000000000000002e-08,
+            "amplitude_scale": 4.115437012801455,
+            "constant_offset": 3.560498455008681
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            0,
+            2
+          ],
+          "rmse": 3.7356542705578253,
+          "r2": 0.34076570618876734,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.9076302800684,
+            "gamma_stark_hwhm_nm": 4.3070893487522473e-17,
+            "j1": 49.99999999999999,
+            "j2": 1.0000000000000002e-08,
+            "amplitude_scale": 4.08862601711008,
+            "constant_offset": 3.569725888153118
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "exclusion_radius_nm": 0.01,
+      "sample_count": 103,
+      "best_order": [
+        0,
+        1,
+        2
+      ],
+      "rmse_range": [
+        2.971467319420477,
+        3.0115413908199034
+      ],
+      "all_mappings": [
+        {
+          "component_order": [
+            0,
+            1,
+            2
+          ],
+          "rmse": 2.971467319420477,
+          "r2": 0.33897834363857493,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5747365536702,
+            "gamma_stark_hwhm_nm": 0.005687352599324375,
+            "j1": 1.0000000000000002e-08,
+            "j2": 1.8559657085234684,
+            "amplitude_scale": 4.442886135086483,
+            "constant_offset": 3.235124588589439
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            2,
+            0
+          ],
+          "rmse": 2.9714673221248646,
+          "r2": 0.3389783424353586,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5747362871386,
+            "gamma_stark_hwhm_nm": 0.0056853930641232,
+            "j1": 0.5389300731818378,
+            "j2": 1.0000000000000002e-08,
+            "amplitude_scale": 4.442928465452703,
+            "constant_offset": 3.235115739443706
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            1,
+            0
+          ],
+          "rmse": 2.971467323324971,
+          "r2": 0.3389783419014162,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5747236395897,
+            "gamma_stark_hwhm_nm": 0.005684874740890808,
+            "j1": 1.0000000000000002e-08,
+            "j2": 0.538828547913597,
+            "amplitude_scale": 4.442858872017354,
+            "constant_offset": 3.235144006711295
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            0,
+            2,
+            1
+          ],
+          "rmse": 2.971467325215478,
+          "r2": 0.3389783410603058,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5747407419854,
+            "gamma_stark_hwhm_nm": 0.00568630774074599,
+            "j1": 1.855394812155376,
+            "j2": 1.0000000000000002e-08,
+            "amplitude_scale": 4.442966698405928,
+            "constant_offset": 3.2351014132047338
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            0,
+            1
+          ],
+          "rmse": 2.9753263094109896,
+          "r2": 0.3372603154263264,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5759370604044,
+            "gamma_stark_hwhm_nm": 0.00575722789941601,
+            "j1": 49.99999665192149,
+            "j2": 27.078305013838555,
+            "amplitude_scale": 4.427898137633543,
+            "constant_offset": 3.2399811912889276
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            0,
+            2
+          ],
+          "rmse": 3.0115413908199034,
+          "r2": 0.32102865686672877,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.7639175621941,
+            "gamma_stark_hwhm_nm": 0.4648112467657562,
+            "j1": 49.999994791096135,
+            "j2": 1.1350747493670193e-08,
+            "amplitude_scale": 12.46867789045382,
+            "constant_offset": 1.3481555044021791
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "exclusion_radius_nm": 0.04,
+      "sample_count": 101,
+      "best_order": [
+        0,
+        2,
+        1
+      ],
+      "rmse_range": [
+        2.8008739255398973,
+        2.8014511347692257
+      ],
+      "all_mappings": [
+        {
+          "component_order": [
+            0,
+            2,
+            1
+          ],
+          "rmse": 2.8008739255398973,
+          "r2": 0.32146567441290275,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5307366889976,
+            "gamma_stark_hwhm_nm": 0.28563502029096083,
+            "j1": 1.311279239369378,
+            "j2": 3.545581547148554e-08,
+            "amplitude_scale": 8.698233960241906,
+            "constant_offset": 2.0674702023573657
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            1,
+            0
+          ],
+          "rmse": 2.8008739263189346,
+          "r2": 0.32146567403544657,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.53079974423,
+            "gamma_stark_hwhm_nm": 0.28569342958208266,
+            "j1": 3.5035006782158136e-08,
+            "j2": 0.7633413062136885,
+            "amplitude_scale": 8.699611422444839,
+            "constant_offset": 2.0671122434142464
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            2,
+            0
+          ],
+          "rmse": 2.800873941700265,
+          "r2": 0.3214656665829435,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5307742089922,
+            "gamma_stark_hwhm_nm": 0.2857946267306059,
+            "j1": 0.7628762601381879,
+            "j2": 1.4700934918972089e-07,
+            "amplitude_scale": 8.701663395228906,
+            "constant_offset": 2.0666419283409385
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            0,
+            1,
+            2
+          ],
+          "rmse": 2.8008739946481542,
+          "r2": 0.3214656409288358,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5308242187132,
+            "gamma_stark_hwhm_nm": 0.2858653606444042,
+            "j1": 1.4033453308703404e-06,
+            "j2": 1.310018093341939,
+            "amplitude_scale": 8.703457091775443,
+            "constant_offset": 2.0661660039583034
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            0,
+            2
+          ],
+          "rmse": 2.801450667932162,
+          "r2": 0.3211862046388637,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5316861302229,
+            "gamma_stark_hwhm_nm": 0.2908749247219583,
+            "j1": 38.608739731980855,
+            "j2": 49.9732477346031,
+            "amplitude_scale": 8.786442064813027,
+            "constant_offset": 2.048002777790147
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            0,
+            1
+          ],
+          "rmse": 2.8014511347692257,
+          "r2": 0.3211859784021721,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5315826340279,
+            "gamma_stark_hwhm_nm": 0.29091333989965645,
+            "j1": 49.93139897320919,
+            "j2": 38.54125508872956,
+            "amplitude_scale": 8.787053805174972,
+            "constant_offset": 2.047880189347842
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "exclusion_radius_nm": 0.08,
+      "sample_count": 99,
+      "best_order": [
+        1,
+        2,
+        0
+      ],
+      "rmse_range": [
+        2.7153509477398154,
+        2.71577681223643
+      ],
+      "all_mappings": [
+        {
+          "component_order": [
+            1,
+            2,
+            0
+          ],
+          "rmse": 2.7153509477398154,
+          "r2": 0.30887736291559353,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5223476390914,
+            "gamma_stark_hwhm_nm": 0.29713337986733396,
+            "j1": 0.9391959849842694,
+            "j2": 7.533917231052492e-08,
+            "amplitude_scale": 8.498943804883684,
+            "constant_offset": 2.0771482383156905
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            0,
+            2,
+            1
+          ],
+          "rmse": 2.7153509519148837,
+          "r2": 0.3088773607902815,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5222880538065,
+            "gamma_stark_hwhm_nm": 0.2971234675479405,
+            "j1": 1.0654447267372353,
+            "j2": 1.0051189255277134e-08,
+            "amplitude_scale": 8.498668039681547,
+            "constant_offset": 2.0772480063931322
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            1,
+            0
+          ],
+          "rmse": 2.7153510209467413,
+          "r2": 0.3088773256497187,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5223409775833,
+            "gamma_stark_hwhm_nm": 0.2971563300287406,
+            "j1": 3.36879418004032e-06,
+            "j2": 0.9390313374946879,
+            "amplitude_scale": 8.499376117789403,
+            "constant_offset": 2.0770575852853983
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            0,
+            1,
+            2
+          ],
+          "rmse": 2.715351252140979,
+          "r2": 0.30887720796063534,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5223337107925,
+            "gamma_stark_hwhm_nm": 0.2972062953737944,
+            "j1": 1.4562517409938694e-05,
+            "j2": 1.0649491073872819,
+            "amplitude_scale": 8.500505587139937,
+            "constant_offset": 2.0767624783081704
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            1,
+            0,
+            2
+          ],
+          "rmse": 2.7157766433703374,
+          "r2": 0.30866064621528133,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.523383283451,
+            "gamma_stark_hwhm_nm": 0.30089621035050285,
+            "j1": 47.632960876932614,
+            "j2": 49.98676154671533,
+            "amplitude_scale": 8.557040377093273,
+            "constant_offset": 2.0646502790319845
+          },
+          "success": true
+        },
+        {
+          "component_order": [
+            2,
+            0,
+            1
+          ],
+          "rmse": 2.71577681223643,
+          "r2": 0.3086605602407744,
+          "parameters": {
+            "center_unweighted_centroid_offset_nm": 777.5234242037634,
+            "gamma_stark_hwhm_nm": 0.3008473185539705,
+            "j1": 49.966850413545295,
+            "j2": 47.623577567412845,
+            "amplitude_scale": 8.556197782677076,
+            "constant_offset": 2.064836515864476
+          },
+          "success": true
+        }
+      ]
+    }
+  ]
+}

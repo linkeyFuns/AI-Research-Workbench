@@ -1,0 +1,9 @@
+{
+  "id": "research-data-color",
+  "version": "0.1",
+  "scope": "单系列定量数据图",
+  "source": "本机科研绘图素材库 README，Q3，2026-10-29",
+  "source_reference": "C:/Users/15418/WorkBuddy/AI for plasmas/figures/README.md",
+  "series_primary": "#0F4D92",
+  "status": "prototype"
+}

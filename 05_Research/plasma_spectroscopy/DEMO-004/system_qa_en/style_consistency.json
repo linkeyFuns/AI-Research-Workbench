@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\15418\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+    "C:\\Users\\15418\\WorkBuddy\\AI for plasmas\\figures\\workstation\\style_guard.py",
+    "system_outputs\\system_en.svg",
+    "--profile",
+    "C:\\Users\\15418\\WorkBuddy\\AI for plasmas\\figures\\profiles\\academic-compact-color.json"
+  ],
+  "cwd": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-004",
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"profile\": \"academic-compact-color\",\n  \"mode\": \"color\",\n  \"text_count\": 7,\n  \"paint_count\": 21,\n  \"errors\": []\n}\n",
+  "stderr": ""
+}

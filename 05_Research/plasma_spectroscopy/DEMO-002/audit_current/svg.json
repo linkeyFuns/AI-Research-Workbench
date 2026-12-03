@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\15418\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe",
+    "C:\\Users\\15418\\.workbuddy\\skills\\nature-figure\\scripts\\audit_svg_schematic.py",
+    "AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\output_v2\\spectrum.svg",
+    "--json"
+  ],
+  "cwd": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站",
+  "exit_code": 2,
+  "stdout": "{\n  \"svg\": \"AI-Research-Workbench\\\\05_Research\\\\plasma_spectroscopy\\\\DEMO-002\\\\output_v2\\\\spectrum.svg\",\n  \"verdict\": \"NOT AUDITABLE\",\n  \"auditable\": false,\n  \"error\": \"DTD or entity declarations are not supported\",\n  \"findings\": []\n}\n",
+  "stderr": ""
+}

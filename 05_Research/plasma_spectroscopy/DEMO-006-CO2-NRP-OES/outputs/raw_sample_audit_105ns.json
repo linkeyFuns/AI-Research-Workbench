@@ -1,0 +1,24 @@
+{
+  "wavelength_nm": 777.6973229966457,
+  "intensity_source_arb": 33.576188585370296,
+  "classification": "flagged_for_manual_review_narrow_sample_relative_to_reported_response",
+  "left_neighbor": {
+    "wavelength_nm": 777.6703418702411,
+    "intensity_source_arb": 5.519687853567485
+  },
+  "right_neighbor": {
+    "wavelength_nm": 777.7243031548626,
+    "intensity_source_arb": 19.02559899280349
+  },
+  "linearly_interpolated_baseline_at_peak_arb": 12.27276458649255,
+  "adjacent_sample_half_prominence_level_arb": 22.924476585931423,
+  "left_gap_nm": 0.02698112640450745,
+  "right_gap_nm": 0.02698015821692934,
+  "width_upper_bound_nm": 0.05396128462143679,
+  "width_bound_method": "sampling-grid linear-interpolation screen: baseline is interpolated between adjacent samples at the peak wavelength; when both adjacent samples are below the resulting half-prominence level, the feature width is bounded by the sum of left and right wavelength gaps; approximate sampling bound, not a measured physical line width",
+  "instrumental_triplet_fwhm_nm": 0.29,
+  "width_bound_to_instrument_fwhm_ratio": 0.18607339524633376,
+  "automatic_rejection": false,
+  "source_data_modified": false,
+  "cause": "unclassified; raw acquisition context is required to distinguish noise, detector artifact, or other cause"
+}

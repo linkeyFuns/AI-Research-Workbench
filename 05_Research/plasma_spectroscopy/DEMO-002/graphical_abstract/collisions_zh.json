@@ -1,0 +1,137 @@
+{
+  "pdf": "abstract_zh.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 35,
+  "text_trace_count": 39,
+  "stroke_path_count": 74,
+  "filled_region_count": 4,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 5,
+    "warn": 0,
+    "contained_fill_overlays": 0,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 2 stroked path(s)",
+      "text": "b",
+      "text_bbox": [
+        188.62081909179688,
+        30.428272247314453,
+        295.6319580078125,
+        74.77600860595703
+      ],
+      "other_text": null,
+      "other_bbox": [
+        186.99200439453125,
+        53.94499969482422,
+        265.6719970703125,
+        53.94499969482422
+      ],
+      "object_count": 2,
+      "object_indexes": [
+        76,
+        77
+      ]
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 99.6% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        188.62081909179688,
+        30.428272247314453,
+        295.6319580078125,
+        74.77600860595703
+      ],
+      "other_text": "对数坐标",
+      "other_bbox": [
+        263.661865234375,
+        64.27824401855469,
+        295.6319580078125,
+        74.82039642333984
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 80.6% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        188.62081909179688,
+        30.428272247314453,
+        295.6319580078125,
+        74.77600860595703
+      ],
+      "other_text": "理论谱线形状",
+      "other_bbox": [
+        188.62081909179688,
+        28.383163452148438,
+        236.5760498046875,
+        38.92531967163086
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 100.0% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        188.62081909179688,
+        30.428272247314453,
+        295.6319580078125,
+        74.77600860595703
+      ],
+      "other_text": "洛伦兹",
+      "other_bbox": [
+        213.5687713623047,
+        50.78384017944336,
+        234.54917907714844,
+        57.777313232421875
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-text",
+      "page": 1,
+      "message": "Text boxes overlap by 100.0% of the smaller box",
+      "text": "b",
+      "text_bbox": [
+        188.62081909179688,
+        30.428272247314453,
+        295.6319580078125,
+        74.77600860595703
+      ],
+      "other_text": "Voigt",
+      "other_bbox": [
+        271.264892578125,
+        50.78384017944336,
+        288.9063415527344,
+        57.777313232421875
+      ],
+      "object_count": 1,
+      "object_indexes": []
+    }
+  ]
+}

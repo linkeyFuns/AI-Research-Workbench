@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "41c329dfc6491124d2a5bb04365c08d3c081fda65420e0557ae031e44729d73d",
+  "runner_sha256": "2be0c498029e1cbfc08a27aca401f4bd5bd77efca0136b7a12986ba457b91ebd",
+  "state": "completed",
+  "jobs": [
+    {
+      "id": "small",
+      "status": "success",
+      "input": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\theoretical_gaussian.csv",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "id": "large",
+      "status": "success",
+      "input": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\theoretical_gaussian.csv",
+      "exit_code": 0,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+review:
+  asset_id: TEMPLATE-SCATTER-UNCERTAINTY
+  asset_version: '0.1'
+  reviewer: 'Codex（内部自检；非独立审阅）'
+  date: '2026-12-03'
+  purpose_and_scope: '审查分组散点与非对称 y 方向区间模板、模拟输入和本机输出；不审查实验数据或统计结论。'
+  target_standard_and_version: '未指定目标期刊或机构；默认画布及字号只是工作站参数。'
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: '模板说明、脚本、示例输入、色板、SVG/PDF/PNG 与 provenance 的 SHA-256 映射见 04_Toolkit/evidence_hashes.yaml。'
+  hashes:
+    readme_sha256: 373c0f4da7d4cb739c4cdb3898e552c865da7228a5121ec991af1c45a627dd34
+    script_sha256: 6afc89d831e834eccc04897b70574a42da96f77ca718030235b74db674ab6775
+    input_sha256: 4093b8a3175c19a2e0178b275cc14cd33ce5faab90a7a1ac040bed586a7047d8
+    palette_sha256: 3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da
+    svg_sha256: b327522683393254a8b83eb632e42bbea327deccd5efeca5a9d1fb7cfbc98445
+    pdf_sha256: 83b56277dccd9b03b711049d7c34394adade0f22c88d68c4fbec121128a67e3e
+    preview_sha256: cda606192351cd738c5ebcdfe8f3d7e880ae59d6086735a09f61250aa1da36fe
+    provenance_sha256: fb128dcac6fdc129cddb74c0406c08a22104381a78cf6d913a7a1930e3bf8799
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '输入 x、y 和非负 yerr 幅值直接绘制；脚本不排序、连线、拟合、聚合或筛点。它不推断 SD、SEM、置信区间或区间概率解释。此审查仅覆盖模板行为与人工模拟示例，不验证具体科研结论。'
+    academic_compliance:
+      status: needs_revision
+      evidence: '没有指定期刊或机构；默认尺寸、字号、字体与色板不是官方投稿规范。'
+    visual_communication:
+      status: pass
+      evidence: '本机 Matplotlib PNG 目视检查：两组点、非对称竖直区间、轴标签与图例完整可辨；示例明确标为合成占位值。结论限本机输出。'
+    editability:
+      status: needs_revision
+      evidence: '已输出 SVG 矢量图；尚未在用户指定的矢量编辑器逐对象修改、保存并重开，也未检查外部应用的 PDF/PNG 导出。'
+    reproducibility:
+      status: needs_revision
+      evidence: '输出保留 CSV、脚本、色板、运行来源摘要及摘要值；未在第二台设备或不同操作系统从干净环境重新生成。'
+    research_integrity:
+      status: pass
+      evidence: '示例标题、README 与来源摘要均将数值标为人工模拟；脚本要求使用者显式说明误差含义和来源，不据输入图形推断统计定义，不声称模拟结果是实验发现。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '目标期刊和机构规范、正式图宽及字体尚未指定。'
+    - '目标编辑器、跨软件、打印和跨平台重建尚未核验。'
+    - '真实科研应用须由研究者核对数据来源、单位、区间算法与样本定义，并由独立学科审阅。'
+    - '素材未声明开放许可；再分发前按组织政策核验。'
+  corrective_actions:
+    - '用于真实数据时，记录并核对区间定义、计算方法、样本量和源数据定位。'
+    - '按目标官方要求核验尺寸、字体、图注与导出格式。'
+    - '在目标编辑器修改、保存、重开 SVG，并核对导出。'
+  evidence_paths:
+    - '02_Templates/figures/scatter_uncertainty/README.md'
+    - '02_Templates/figures/scatter_uncertainty/scatter_uncertainty.py'
+    - '02_Templates/figures/scatter_uncertainty/example_observations.csv'
+    - '02_Templates/figures/scatter_uncertainty/example_output/provenance.json'
+    - '02_Templates/figures/scatter_uncertainty/example_output/figure.svg'
+    - '02_Templates/figures/scatter_uncertainty/example_output/figure.pdf'
+    - '02_Templates/figures/scatter_uncertainty/example_output/figure.png'
+    - '06_Deliverables/阶段03进度报告_v0.3.md'

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence-linked mechanism diagram template</title>
+  <desc id="desc">Blank editable framework with four neutral nodes and three relation connectors; all wording and scientific meaning are placeholders.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#425466" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #18212b; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #44515f; }
+      .node { fill: #f7f9fb; stroke: #526777; stroke-width: 2; }
+      .node-id { font: 700 16px Arial, sans-serif; fill: #526777; }
+      .node-label { font: 600 20px Arial, sans-serif; fill: #18212b; }
+      .node-note { font: 15px Arial, sans-serif; fill: #44515f; }
+      .connector { fill: none; stroke: #425466; stroke-width: 2.4; marker-end: url(#arrow); }
+      .relation { font: 600 15px Arial, sans-serif; fill: #18212b; text-anchor: middle; }
+      .footer { font: 15px Arial, sans-serif; fill: #273849; }
+      .warning { fill: #fff7e8; stroke: #b77716; stroke-width: 1.5; }
+      .warning-text { font: 600 16px Arial, sans-serif; fill: #694400; }
+    </style>
+  </defs>
+  <rect width="1600" height="820" fill="#ffffff"/>
+  <text x="72" y="70" class="title">机制关系图｜可编辑骨架</text>
+  <text x="72" y="104" class="subtitle">占位图，不含科学内容。替换节点与关系前，请先填写对应证据台账。</text>
+
+  <rect x="72" y="160" width="310" height="190" rx="14" class="node"/>
+  <text x="96" y="196" class="node-id">N-01</text>
+  <text x="227" y="245" class="node-label" text-anchor="middle">对象 / 状态 A</text>
+  <text x="227" y="282" class="node-note" text-anchor="middle">定义及边界待填写</text>
+
+  <rect x="472" y="160" width="310" height="190" rx="14" class="node"/>
+  <text x="496" y="196" class="node-id">N-02</text>
+  <text x="627" y="245" class="node-label" text-anchor="middle">条件 / 相互作用</text>
+  <text x="627" y="282" class="node-note" text-anchor="middle">名称及适用条件待填写</text>
+
+  <rect x="872" y="160" width="310" height="190" rx="14" class="node"/>
+  <text x="896" y="196" class="node-id">N-03</text>
+  <text x="1027" y="245" class="node-label" text-anchor="middle">中间状态 / 过程</text>
+  <text x="1027" y="282" class="node-note" text-anchor="middle">模型或观测定义待填写</text>
+
+  <rect x="1272" y="160" width="256" height="190" rx="14" class="node"/>
+  <text x="1296" y="196" class="node-id">N-04</text>
+  <text x="1400" y="245" class="node-label" text-anchor="middle">对象 / 状态 B</text>
+  <text x="1400" y="282" class="node-note" text-anchor="middle">定义及边界待填写</text>
+
+  <path d="M390 252 H454" class="connector"/>
+  <text x="422" y="222" class="relation">R-01</text>
+  <path d="M790 252 H854" class="connector"/>
+  <text x="822" y="222" class="relation">R-02</text>
+  <path d="M1190 252 H1254" class="connector"/>
+  <text x="1222" y="222" class="relation">R-03</text>
+
+  <rect x="72" y="418" width="1456" height="120" rx="12" class="warning"/>
+  <text x="100" y="462" class="warning-text">填图规则</text>
+  <text x="100" y="496" class="footer">箭头方向按来源定义；本模板不默认表示因果、物质流、能量流、粒子运动或时间先后。</text>
+  <text x="100" y="520" class="footer">图中 N-01…N-04 与 R-01…R-03 必须逐项对应 mechanism_evidence_ledger.yaml 的节点和关系记录。</text>
+
+  <text x="72" y="600" class="footer">研究问题 / 画面范围：</text>
+  <line x1="250" y1="596" x2="1528" y2="596" stroke="#aab4be" stroke-width="1.2"/>
+  <text x="72" y="654" class="footer">条件、尺度与限制：</text>
+  <line x1="250" y1="650" x2="1528" y2="650" stroke="#aab4be" stroke-width="1.2"/>
+  <text x="72" y="760" class="subtitle">尺寸、字号、字体和配色均为工作站原型，不代表期刊或机构规范。</text>
+</svg>

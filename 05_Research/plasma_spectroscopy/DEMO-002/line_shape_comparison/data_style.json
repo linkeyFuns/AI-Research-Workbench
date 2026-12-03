@@ -1,0 +1,11 @@
+{
+  "id": "research-data-line-profile-color",
+  "source": "科研绘图工具使用交接清单 2026-10-29，3.1.2 数据图配色",
+  "fonts": {"zh": "Microsoft YaHei", "en": "Arial"},
+  "font_sizes_pt": [8, 7, 6],
+  "series": [
+    {"model": "gaussian", "color": "#0F4D92", "linestyle": "-"},
+    {"model": "lorentzian", "color": "#B64342", "linestyle": "--"},
+    {"model": "voigt", "color": "#9A4D8E", "linestyle": "-."}
+  ]
+}

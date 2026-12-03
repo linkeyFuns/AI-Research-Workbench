@@ -1,0 +1,41 @@
+{
+  "manifest_sha256": "b8ad4cf25c358e135a07ec7c1fc26fa6725ec520ae478334364aa7baa9165f9c",
+  "runner_sha256": "86ba51098d33667cb3704cf8e64a728c69d8dd4706de9cc14035d4953c980d52",
+  "journal_profiles": {
+    "PST": {
+      "sha256": "dade227c602f01679bc0b6bfee4b16e6f106e76c6091a2267ab2dc0b9aaf1e48",
+      "source_url": "https://publishingsupport.iopscience.iop.org/journals/plasma-science-and-technology/",
+      "verified_date": "2026-12-02",
+      "snapshot": "journal_sources/PST.yaml"
+    },
+    "PSST": {
+      "sha256": "10bb59b8597f8a568ee53bf7a0b916c72775b3abf08fa60635435c98aa9d4c9f",
+      "source_url": "https://publishingsupport.iopscience.iop.org/journals/plasma-sources-science-and-technology/",
+      "verified_date": "2026-12-02",
+      "snapshot": "journal_sources/PSST.yaml"
+    }
+  },
+  "state": "completed",
+  "jobs": [
+    {
+      "id": "pst_single",
+      "status": "success",
+      "input": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\theoretical_gaussian.csv",
+      "journal": "PST",
+      "column": "single",
+      "selected_width_mm": 85,
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "id": "psst_double",
+      "status": "success",
+      "input": "C:\\Users\\15418\\OneDrive\\文档\\ChatGPT\\AI科研工作站\\AI-Research-Workbench\\05_Research\\plasma_spectroscopy\\DEMO-002\\theoretical_gaussian.csv",
+      "journal": "PSST",
+      "column": "double",
+      "selected_width_mm": 150,
+      "exit_code": 0,
+      "error": ""
+    }
+  ]
+}

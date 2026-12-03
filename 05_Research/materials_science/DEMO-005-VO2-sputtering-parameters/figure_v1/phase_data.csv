@@ -1,0 +1,8 @@
+temperature_C,phase,origin,marker,color_id,table_note
+350,V2O5,current_study,square,orange,Table 1
+400,V2O5,current_study,square,orange,Table 1
+450,V2O5,current_study,square,orange,Table 1
+500,VO2,current_study,circle,blue,Table 1
+550,VO2,current_study,circle,blue,Table 1
+600,VO2,current_study,circle,blue,Table 1
+650,VO2,cited_comparison,open_square,blue,Table 1 row marked [17]; exclude from current six-point set

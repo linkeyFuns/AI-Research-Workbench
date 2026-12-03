@@ -1,0 +1,55 @@
+review:
+  asset_id: DEMO-006-OI-transition-map
+  asset_version: '0.1'
+  reviewer: Codex（内部自检；非独立审阅）
+  date: '2026-12-03'
+  purpose_and_scope: 核对 DEMO-006 中 NIST O I 777 nm 三条精细结构跃迁图示、证据台账、生成源码及预览；不审查真实实验结论或拟合权重映射。
+  target_standard_and_version: 目标期刊与机构未指定；不声明符合投稿或学校规范。
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: 证据文件 SHA-256 见本记录与 04_Toolkit/evidence_hashes.yaml。
+  hashes:
+    case_readme_sha256: 2aa85aef2f3244308039d9828581f31fb315d460ca3707aeb57f8609ea5e10a1
+    sources_sha256: 2d0f3c8532e9de4baa453523a5525a8329d634da2e3aac39dc0931cbb9e79657
+    evidence_ledger_sha256: c7ba92fa842f1434df28f0a783baec060ad85513286a26fdd60e96c32e16c368
+    generator_sha256: 03944ddd7aec098aec36c1f3f84d90a714fd3cac97cc90e20b14e19d2acd635b
+    svg_sha256: ded2f03e4fdece20b37e4cc861267e064c0537b882036e5932e94aeb5bd5dcca
+    preview_sha256: b91cfe13e90f6aa38f9bfa09f89b49b9667ce7672cf525c7055b1b73d54af344
+    stage_report_sha256: 566148af2bd72571b55eb3094d620e22542f149e52980aefa5d12af81c977daf
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: 图中三条 NIST ASD O I 777 nm 空气观测线分别连接上能级 J=3、2、1 与共同下能级 3s 5S° J=2；能级数值和记录定位见来源 YAML。图只表达数据库中的跃迁，不声称实验分辨率，不把
+        j1/j2 映射到跃迁。
+    academic_compliance:
+      status: needs_revision
+      evidence: NIST ASD v5.12 官方查询来源、链接和 2026-12-02 核验日期已登记；目标期刊未指定，不能判定投稿格式、字号及图件要求。
+    visual_communication:
+      status: pass
+      evidence: SVG 导出 1600×900 PNG 并完成本机目视检查；三条跃迁与共同下能级清晰，证据边界及未知项在图中明示。未做独立文字碰撞软件审查。
+    editability:
+      status: needs_revision
+      evidence: 主交付为 SVG 矢量源，元素直接可编辑；目标编辑器兼容性与跨软件保存尚未核验。
+    reproducibility:
+      status: needs_revision
+      evidence: Python 生成脚本只使用标准库，可由工作站目录定位 SVG 输出；PNG 使用本机 Inkscape CLI 导出。其他操作系统、编辑器和字体替换未验证。
+    research_integrity:
+      status: pass
+      evidence: 图内明确排除无证据的碰撞激发/粒子输运因果链，并显式保留 j1/j2 映射与拟合 center 未决状态；没有伪造来源、波长不确定度或分辨能力。
+  overall: needs_revision
+  internal_release: approved_for_internal_evidence_demo
+  veto_reason: null
+  unresolved:
+  - 未取得原作者 j1/j2 到三条跃迁的映射、center 数学定义或完整拟合设置。
+  - 图件仍需独立学科审阅、目标编辑器与目标期刊规格核验；PNG 仅由本机 Windows/Inkscape 检查。
+  corrective_actions:
+  - 取得原拟合定义或来源方确认前，禁止将 j1/j2 分配至特定谱线。
+  - 后续若扩展为激发机制图，每个关系需另有来源支持并写入证据台账。
+  - 目标投稿与编辑器确定后再核验尺寸、字体和矢量编辑。
+  evidence_paths:
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/README.md
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/sources.yaml
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/evidence_ledger_atomic_transitions.yaml
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/scripts/build_atomic_transition_map.py
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/oi_777_transition_map.svg
+  - 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/oi_777_transition_map.png
+  - 06_Deliverables/阶段03进度报告_v0.5.md

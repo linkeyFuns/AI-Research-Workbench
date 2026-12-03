@@ -1,0 +1,38 @@
+{
+  "template": "multipanel-lines-v0.1",
+  "created": "2026-12-03",
+  "source_kind": "simulation",
+  "source_reference": "DEMO-002 theoretical line-shape simulation",
+  "source_note": "Existing data copied unchanged; no recalculation",
+  "input_file": "example_profiles.csv",
+  "input_sha256": "7782d93371abf1ffd2ee66ac2d8349263d7009384dbf7a2e1f083f680bc1015c",
+  "script_sha256": "e0f265aeb9f6c2a6630e0eea461c27fbd65222e05478596ac648453a792e408c",
+  "palette_file": "series_palette_6.json",
+  "palette_sha256": "3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da",
+  "x_header": "wavelength_offset_nm",
+  "x_label": "Offset from center (nm)",
+  "y_label": "Normalized intensity (a.u.)",
+  "series_headers": [
+    "gaussian",
+    "lorentzian",
+    "voigt"
+  ],
+  "panel_titles": [
+    "Gaussian",
+    "Lorentzian",
+    "Voigt"
+  ],
+  "rows": 1601,
+  "transformation": "none; input values plotted in original row order",
+  "shared_axes": {
+    "x": true,
+    "y": true
+  },
+  "size_mm": {
+    "width": 150.0,
+    "height": 136.0,
+    "panel_height": 38.0
+  },
+  "text_size_pt": 8.0,
+  "matplotlib_version": "3.11.1"
+}

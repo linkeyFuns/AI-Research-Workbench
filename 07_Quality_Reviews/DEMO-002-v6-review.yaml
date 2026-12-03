@@ -1,0 +1,51 @@
+review:
+  asset_id: DEMO-002
+  asset_version: output_v6
+  reviewer: Codex
+  date: '2026-12-01'
+  purpose_and_scope: '无噪声高斯模拟绘图试运行，不代表实测或投稿验收'
+  target_standard_and_version: '未指定目标期刊；正式规范待核验'
+  hashes:
+    input_sha256: 914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7
+    script_sha256: 3d8c7a010bc1cde3122982692ca34d807e465b4933b7359cf97ff0cc5400b750
+    palette_sha256: 61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd
+    pdf_sha256: 2ef653c2300ad407005b46c16d630ebb353e9d5f81effe6037bfd238a599712d
+    svg_sha256: d78e2331f0cc8645ea1517a5ec75f9bf255240444089445fb3d20f3ff7f9ca33
+    png_sha256: 86297fbd838bef7c0dea46f70bfdb66011105476fe85c426c1f851d7a263e476
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '仅限案例数学模型：输入与 v5 使用同一 SHA-256；v5 模型校验为 101 行、峰值 500 nm 和 1、公式最大绝对差 4.78e-13。未验证实际测量。'
+    academic_compliance:
+      status: pending
+      evidence: '未指定目标期刊或正式投稿规范。'
+    visual_communication:
+      status: needs_revision
+      evidence: 'PNG 已目视检查；PDF 碰撞检查 0 fail、0 warn，页面实测 150 × 85 mm。数据图与现有样式检查器的适用关系未解决，v6 未运行 style_guard。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 有 13 个 text 元素，但未在目标编辑软件验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '输入、脚本和色板副本及哈希随输出保存；同一环境用归档副本重运行，PNG 像素一致。其他机器、依赖版本和字体尚未验证。'
+    research_integrity:
+      status: pass
+      evidence: '案例明确标注为数学模拟，不声称真实谱线或实验数据。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '目标期刊、适用规范及最终尺寸未确定。'
+    - '样式检查器对数据图的适用范围与兼容性待解决，不能称样式通过。'
+    - '目标软件编辑效果及跨机器复现未验证。'
+    - '实际光谱任务须依据数据来源确认波长介质。'
+  corrective_actions:
+    - '确定目标和投稿阶段后核验官方要求并复审。'
+    - '明确数据图样式检查规则并验证图形编辑效果。'
+    - '在目标环境重运行并记录软件及字体。'
+  re_review: null
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v6/provenance.txt'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v6/spectrum_plot.py'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v6/data_plot_palette.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/collision_report_v6.json'

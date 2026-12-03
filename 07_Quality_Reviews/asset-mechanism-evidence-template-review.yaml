@@ -1,0 +1,49 @@
+review:
+  asset_id: ASSET-MECHANISM-EVIDENCE-TEMPLATE
+  asset_version: "0.1"
+  reviewer: "Codex（内部模板审查；非独立审阅）"
+  date: "2026-12-03"
+  purpose_and_scope: "审查空白机制图骨架、关系证据台账、制作工作流及本机预览；不审查任何具体科研机制。"
+  target_standard_and_version: "未指定目标期刊或机构；尺寸和样式不是官方规定。"
+  hash_baseline_date: "2026-12-03"
+  hashes:
+    svg_sha256: f521105923c5e40b3c9eef2c16d9090d310c8e4c916ccbc833ba0970f49c64cd
+    workflow_sha256: 0afff4d16a1294910ad0ba68fecc1f9f1d2dd0b997bb2e7cbf8e8c67fda1130e
+    ledger_sha256: 7626af0e60a51c261e216d33f64f13bde3175a13a6e1334826c36784ba3976b5
+    preview_sha256: b2801c40b0629b6e3a4f90d3f10a129a63753c0cffa156df1b5c40d939eb02fd
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: "当前模板只含明确标识的占位节点和关系，不含科学断言。工作流要求每条关系绑定证据及边界；箭头不自动表示因果。"
+    academic_compliance:
+      status: needs_revision
+      evidence: "未指定投稿目标、尺寸、字号或图注规范；本机画布仅为模板预览。"
+    visual_communication:
+      status: pass
+      evidence: "Inkscape 本机渲染 1600 px PNG 并目视检查；四节点与三关系可辨，缩短标签以避免狭窄间距内拥挤。结论仅限当前本机渲染。"
+    editability:
+      status: needs_revision
+      evidence: "SVG 使用可单独选择的文本、矩形和路径对象；尚未在用户指定目标编辑器中逐对象修改、保存并重开。"
+    reproducibility:
+      status: needs_revision
+      evidence: "已记录 SVG、工作流、台账与 PNG 摘要；未在第二台设备或不同 SVG 软件环境重复渲染。"
+    research_integrity:
+      status: pass
+      evidence: "模板不预填机制；要求关系来源、证据类型、定位、条件与限制，缺少证据时保留占位或标为假设，不可将示意箭头当作因果证据。"
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - "目标期刊或机构格式未指定。"
+    - "真实研究案例的科学关系尚未独立审阅。"
+    - "目标编辑器逐对象编辑和跨平台渲染尚未验证。"
+    - "模板未声明开放许可；再分发前按组织政策核对。"
+  corrective_actions:
+    - "在填入科学内容后，逐关系复核来源定位、模型定义、适用条件与限制。"
+    - "按目标规范设置尺寸、字号、图注与导出格式。"
+    - "在目标编辑器中修改、保存、重开并核查对象。"
+  evidence_paths:
+    - "02_Templates/figures/mechanism_evidence/mechanism_diagram_template.svg"
+    - "02_Templates/figures/mechanism_evidence/MECHANISM_DIAGRAM_WORKFLOW.md"
+    - "02_Templates/figures/mechanism_evidence/mechanism_evidence_ledger.yaml"
+    - "02_Templates/figures/mechanism_evidence/mechanism_diagram_template_preview.png"
+    - "06_Deliverables/阶段03进度报告_v0.2.md"

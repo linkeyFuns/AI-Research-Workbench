@@ -1,0 +1,52 @@
+review:
+  asset_id: ASSET-PALETTE-SERIES-6-CVD-PREVIEW
+  asset_version: "0.1"
+  reviewer: "Codex（内部自检；非独立审阅）"
+  date: "2026-12-03"
+  purpose_and_scope: "检查六色离散色板的 Machado et al. (2009) severity=100 模型预览、参数来源、可复现脚本和复用边界；不审查任何具体科研数据或图件。"
+  target_standard_and_version: "未指定投稿或机构目标；不作无障碍合规认证或印刷结论。"
+  hash_baseline_date: "2026-12-03"
+  hash_baseline_note: "映射色板源 JSON、模型矩阵、生成脚本、模拟参数记录及 PNG 预览的 SHA-256；README 由版本控制和清单追踪。"
+  hashes:
+    palette_sha256: 3c31a212ab6e517982e9594e9400d5772efaa419e27663b0a93078d314a8d2da
+    matrix_sha256: 3863b82c63157ee9d414cffbc462bb02d8d7675f3780d079a594ef787fab4f75
+    script_sha256: b04e2d6156de90bcdabb841f40327f837271854faabc5b025c890f185b89d2eb
+    metadata_sha256: 38e1a044f123c027c70756875723266c8ab62ce5378d7842f0aee23801065893
+    preview_sha256: c05f34eb3fc89178635aa5d71adb1c6a1bc33a20e9e896685ae75f8c3d52b8fd
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: "只对类别色值作模型变换；未引入数据、科学结果或类别语义断言。模型适用性与具体研究图仍须分别判断。"
+    academic_compliance:
+      status: needs_revision
+      evidence: "未指定目标期刊、机构或无障碍标准；预览并非正式合规证明。"
+    visual_communication:
+      status: pass
+      evidence: "四列原色/模型预览使用同一六行类别、线型和标记；PNG 已本机目视检查，名称、色值和图内内容未见裁切。"
+    editability:
+      status: needs_revision
+      evidence: "颜色表、模型矩阵和 Matplotlib 脚本可编辑；尚未在用户指定的第二款软件中检查。"
+    reproducibility:
+      status: needs_revision
+      evidence: "已记录来源、参数、输入/输出路径和 SHA-256；仅当前 Windows 环境生成，尚未跨机器重建。"
+    research_integrity:
+      status: pass
+      evidence: "明确声明这是模型辅助预览，不代表个体感知、诊断或无障碍认证；原始色值不因模拟而改动。"
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - "目标期刊/机构规定及无障碍标准未指定。"
+    - "印刷打样、第二显示环境、目标编辑器和独立审阅尚未完成。"
+    - "tritanomaly 类型模型细节及发生率存在不确定性，预览不用于其人群代表性推断。"
+  corrective_actions:
+    - "指定具体投稿/输出环境后，按官方材料核验尺寸、色值、对比度和输出方式。"
+    - "在目标软件、第二显示环境及打印样张上检查最终图件。"
+    - "使用该色板制作实际图件时，结合线型、标记、直接标签及数据语义重新审阅。"
+  evidence_paths:
+    - "01_Design_System/series_palette_6.json"
+    - "03_Assets/palette_series_6_cvd/cvd_matrices_severity_100.json"
+    - "03_Assets/palette_series_6_cvd/render_cvd_preview.py"
+    - "03_Assets/palette_series_6_cvd/cvd_simulation.json"
+    - "03_Assets/palette_series_6_cvd/preview_cvd.png"
+    - "03_Assets/palette_series_6_cvd/README.md"
+    - "06_Deliverables/阶段05进度报告_v0.2.md"

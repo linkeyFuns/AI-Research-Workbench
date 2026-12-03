@@ -1,0 +1,118 @@
+case_id: DEMO-006
+schema_version: '1.0'
+status: literature_dataset_analysis_pending_review
+updated: '2026-12-03'
+scope: CC BY 4.0 公开 CO2 纳秒放电 OES 数据的 O I 777 nm 候选峰归属演示
+dataset:
+  citation: 'Salden, Antoine; Martini, Luca Matteo; Dilecce, Giorgio; Tosi, Paolo; Ceppelli, Matteo (2022): Data underlying the publication: Time-resolved optical emission spectroscopy in CO2 nanosecond pulsed discharges. 4TU.ResearchData. Dataset. https://doi.org/10.4121/20254665.v1'
+  doi: 10.4121/20254665.v1
+  url: https://data.4tu.nl/v2/articles/20254665
+  publisher: Eindhoven University of Technology / 4TU.ResearchData
+  version: 1
+  status: public
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  downloaded_on: '2026-12-02'
+  source_archive: source/PSST_Ceppelli_2021_Data.7z
+  source_file_size_bytes: 17641571
+  source_md5: 4f7ddaa0adca62c311dd48d42573371d
+article:
+  title: Time-resolved optical emission spectroscopy in CO2 nanosecond pulsed discharges
+  authors: Ceppelli, M.; Salden, T. P. W.; Martini, L. M.; Dilecce, G.; Tosi, P.
+  journal: Plasma Sources Science and Technology
+  year: 2021
+  volume: 30
+  article_number: 115010
+  doi: 10.1088/1361-6595/ac2411
+  url: https://pure.tue.nl/ws/portalfiles/portal/308218444/Ceppelli_2021_Plasma_Sources_Sci._Technol._30_115010.pdf
+  license_note: The accessed TU/e repository page labels the publisher-layout PDF TAVERNE and states use limits; the PDF is not redistributed here. Dataset CC BY 4.0 applies to the dataset record only and is recorded separately.
+  checked_on: '2026-12-02'
+references:
+  - id: ceppelli-doctoral-thesis-2022
+    title: 'Time-resolved optical diagnostics for plasma dissociation of CO2'
+    author: Matteo Ceppelli
+    defended_on: '2022-04-04'
+    publisher: University of Trento institutional repository (IRIS)
+    doi: 10.15168/11572_336722
+    url: https://hdl.handle.net/11572/336722
+    checked_on: '2026-12-03'
+    consulted_sections: 'Chapter 4, section 4.5.1, printed pages 129-130'
+    verified_facts: 'Reports per-component convolution fitting and free relative line strengths for the O I triplet; does not specify how the dataset j1/j2 columns map to individual components or provide original fit code.'
+    license_note: 'Repository record says all rights reserved; consulted for analysis only. PDF is not redistributed.'
+  - id: NIST-O-I-777
+    title: NIST Atomic Spectra Database, version 5.12, Lines Data for O I
+    url: https://physics.nist.gov/cgi-bin/ASD/lines1.pl?A_out=0&I_scale_type=1&J_out=on&allowed_out=1&bibrefs=1&conf_out=on&de=0&en_unit=0&enrg_out=on&forbid_out=1&format=0&intens_out=on&line_out=0&low_w=7700&max_low_enrg=&max_str=&max_upp_enrg=&min_accur=&min_intens=&min_str=&order_out=0&output=0&output_type=0&page_size=15&plot_out=0&show_av=2&show_calc_wl=1&show_obs_wl=1&spectra=O+I&submit=Retrieve+Data&term_out=on&tsb_value=0&unc_out=1&unit=0&upp_w=7800
+    observed_air_wavelength_nm: [777.194, 777.417, 777.539]
+    transition: '2s2 2p3(4S°)3s 5S°2 – 2s2 2p3(4S°)3p 5P_J'
+    transition_details:
+      - observed_air_wavelength_nm: 777.1944
+        lower_level: '3s 5S° J=2; 73768.200 cm-1'
+        upper_level: '3p 5P J=3; 86631.454 cm-1'
+      - observed_air_wavelength_nm: 777.4166
+        lower_level: '3s 5S° J=2; 73768.200 cm-1'
+        upper_level: '3p 5P J=2; 86627.778 cm-1'
+      - observed_air_wavelength_nm: 777.5388
+        lower_level: '3s 5S° J=2; 73768.200 cm-1'
+        upper_level: '3p 5P J=1; 86625.757 cm-1'
+    depiction: 'The energy-level diagram is a term-transition reference only. It does not imply excitation or particle-population pathways, nor assign dataset j1/j2 weights.'
+    database_version: 5.12
+    query_accessed_on: '2026-12-02'
+    limits: 'NIST page reports that no explicit uncertainty information is available for the selected observed or Ritz wavelengths.'
+dataset_selection:
+  directory: Stark
+  spectrum_file: Stark_E72_1st_pulse_oxygen_corrected_[20201125].txt
+  fit_file: Stark_E72_1st_pulse_oxygen_corrected_fits_[20201125].txt
+  energy_setting_percent: 72
+  pulse: first
+  delay_ns: 105
+  window_nm: [776.4, 779.2]
+  source_fit_center_nm: 777.8462599798828
+  source_fit_stark_fwhm_nm: 0.6332433185705639
+instrument_context:
+  paper_reported_instrumental_triplet_fwhm_nm: 0.29
+  paper_reported_instrumental_triplet_fwhm_uncertainty_nm: 0.01
+  method: 'Instrumental O I triplet response determined from a Stark-free O2 afterglow fit; paper reports a Voigt profile.'
+known_limits:
+  - 'No background subtraction or smoothing is applied in this demonstration.'
+  - 'The highest raw sample at 777.697 nm has a sampling-grid half-prominence approximation (<0.053962 nm) based on linearly interpolated adjacent baseline and the sum of both wavelength gaps; it is not a measured physical width and does not classify its cause. It is flagged for manual review and not automatically rejected.'
+  - 'Figure intensity is normalized inside the selected wavelength window and is not an absolute radiometric quantity.'
+  - 'The source-fit blend center is not treated as an individual-transition wavelength.'
+  - 'The archived Spectra/*_calib.txt files include a Calibrated intensity column (arbitrary units) per the dataset README; no reference wavelength standards, axis-correction coefficients, or wavelength-axis residuals are specified there. Wavelength-axis residual and line-shift attribution therefore remain unresolved.'
+  - 'The article and author thesis document the weighted triplet convolution structure, but exact j1/j2-to-component and center conventions, fit objective, range, bounds, and source implementation remain unspecified; any local fit must be labeled an assumption-based independent reconstruction.'
+  - 'The narrow raw sample cause (noise, detector artifact, or other) cannot be determined without raw acquisition context.'
+
+source_files:
+  fit_table_readme:
+    path: source/PSST_Ceppelli_2021_Data/Stark/README.md
+    verified_definition: 'center is the fitted centre wavelength of the triplet; j1 and j2 are relative triplet intensity weighting factors.'
+    checked_on: '2026-12-02'
+  spectra_calibration_readme:
+    path: source/PSST_Ceppelli_2021_Data/Spectra/README.md
+    verified_definition: 'Calibrated is calibrated spectrometer intensity in arbitrary units; the README does not define the *_calib.txt files as wavelength-reference measurements or provide wavelength-axis residuals.'
+    checked_on: '2026-12-03'
+analysis_implementation:
+  style_profile: ../../../01_Design_System/figure_style_profile_v1.json
+  local_helper: ../../../04_Toolkit/figure_support.py
+  requirements: requirements-demo-006.txt
+  environment_record: environment-demo-006.yaml
+  external_user_directory_dependency: false
+  dependencies: [Python, NumPy, Matplotlib, Pillow]
+  tested_runtime: CPython 3.13.14 / Windows 11 x64
+  tested_package_versions: requirements-demo-006.txt
+  reproducibility_evidence: 'Two consecutive runs in a fresh virtual environment on the same host produced byte-identical hashes for all 12 outputs; other hosts and operating systems not tested.'
+  alignment_check_scope: 'Shared left and right panel edges only; 1.5 pt tolerance; no text-collision audit.'
+license_verification:
+  dataset: '4TU repository metadata: CC BY 4.0; applies to dataset only.'
+  article_pdf: 'Accessed via TU/e repository; repository page marks TAVERNE. Do not infer CC BY from the dataset license.'
+  checked_on: '2026-12-02'
+
+model_reconstruction_audit: model_reconstruction_audit.md
+
+code_discovery_audit:
+  checked_on: '2026-12-03'
+  official_portal: https://research.tue.nl/en/datasets/data-underlying-the-publication-time-resolved-optical-emission-sp/
+  record_scope: 'TU/e portal describes four data folders, line-profile and fit-parameter outputs, and adjacent README files; it does not list a separate fitting-software repository.'
+  local_payload_inventory: 'The supplied extracted dataset contains 40 visible files: 35 TXT and 5 Markdown; no Python, MATLAB, Jupyter notebook, or executable source files.'
+  public_search_scope: 'Searched the paper title, distinctive Stark fit filenames, and author/topic GitHub queries on 2026-12-03; no verifiable source-fit repository located in those queries.'
+  limitation: 'This bounded search does not prove that source code was never released elsewhere. Author confirmation would be needed to close the mapping and implementation questions.'
+technical_report: technical_report_v1.md

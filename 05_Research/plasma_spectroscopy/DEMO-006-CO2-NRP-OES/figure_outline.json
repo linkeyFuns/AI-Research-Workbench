@@ -1,0 +1,33 @@
+{
+  "figure_id": "DEMO-006-OI-triplet-v1",
+  "fig_label": "Figure 1",
+  "width_mm": 150.5,
+  "ncol": 12,
+  "row_heights_mm": [
+    46,
+    36
+  ],
+  "panels": [
+    {
+      "letter": "a",
+      "role": "Measured profile",
+      "message": "Show one measured 105 ns profile with candidate O I triplet components and the dataset-reported fitted blend centre.",
+      "chart_family": "measured spectrum",
+      "row": 0,
+      "col": 0,
+      "colspan": 12,
+      "ask": "Does the profile support a blended O I triplet assignment while preserving the fit-centre discrepancy?"
+    },
+    {
+      "letter": "b",
+      "role": "Resolution boundary",
+      "message": "Compare the NIST component separations with the paper-reported instrumental FWHM and the source fit centre.",
+      "chart_family": "spectral resolution diagram",
+      "row": 1,
+      "col": 0,
+      "colspan": 12,
+      "ask": "Which components can this setup resolve, and what must not be interpreted as a single-line wavelength?"
+    }
+  ],
+  "claim": "公开 CO2 纳秒脉冲放电 OES 数据支持 O I 777 nm 三重线带的候选归属，但现有分辨率和未解决拟合中心偏移不支持逐条线确认。"
+}

@@ -1,0 +1,57 @@
+review:
+  asset_id: TEMPLATE-CELL-MAP-EXPLICIT-BOUNDS
+  asset_version: '0.1'
+  reviewer: 'Codex（内部自检；非独立审阅）'
+  date: '2026-12-03'
+  purpose_and_scope: '审查显式单元边界二维色彩图的输入规则、模拟示例和导出产物；不审查真实测量或模型结论。'
+  target_standard_and_version: '未指定目标期刊或机构；画布、字号和色图不是官方规范。'
+  hash_baseline_date: '2026-12-03'
+  hash_baseline_note: '说明、脚本、模拟 CSV、SVG/PDF/PNG 和 provenance 的 SHA-256 映射见 04_Toolkit/evidence_hashes.yaml。'
+  hashes:
+    readme_sha256: 4f6deb11d4a5d732cc74c4af2d80a4531d7df8b1cc8973c93df2bf95e9524cc6
+    script_sha256: 55c48dfb740df794c60960c0e7b19adf1f0575d3c418e78812e1707fe9651d60
+    input_sha256: f562542dc09e35c96168a9c428c7c4867f5f13c72eae55f2f0314fb431e27512
+    svg_sha256: 1e42985843637bd7d13fbec0a722ca1690af6aecd4deebfb16389bc9f27a9721
+    pdf_sha256: 8f7fecc8472f52e1b4cd378313033a742b12e3da72560bc5250a6d9225259202
+    preview_sha256: 0cc15e1b5cfdf2503216908fc7607e8519d8148efd3a485b484e3559fa0397dd
+    provenance_sha256: 61560ede6c76ed3c50baef80b48c7053d9d70ac08441f185b4eaf23d6d70193c
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '脚本使用 CSV 明示的 x/y 矩形边界和单元值；要求完整笛卡尔网格、显式颜色上下界且范围包住所有值。未从中心推边界、插值、裁剪、汇总或改写输入值。本项只审模板与人工模拟示例，不判断真实实验科学性。'
+    academic_compliance:
+      status: needs_revision
+      evidence: '未指定期刊或机构；色图、画布与文字设置仅为工作站原型参数。'
+    visual_communication:
+      status: pass
+      evidence: '本机 PNG 目视检查：2×3 单元和颜色条清楚、坐标范围完整、没有图面裁切。检查限本机 Matplotlib 渲染。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 矢量输出已生成；尚未在指定目标编辑器修改对象、保存并重开，也未独立验证其他软件 PDF 导出。'
+    reproducibility:
+      status: needs_revision
+      evidence: '保留 CSV、脚本和 provenance 摘要；同一机器与当前 Python 环境成功运行；未在第二设备、系统或干净跨平台环境验证。'
+    research_integrity:
+      status: pass
+      evidence: '示例数据与来源明确标为人工模拟占位内容。模板要求记录来源和物理含义，不对缺失网格补值、不插值、不裁剪超范围值。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '目标投稿/机构规范与图注尚未指定。'
+    - '真实数据需由研究者解释每格数值统计含义、空间覆盖及测量边界。'
+    - '跨软件、编辑器保存/重开、打印和跨平台复现未完成。'
+    - '独立学科复核与再分发许可待核验。'
+  corrective_actions:
+    - '真实研究应用前核验每个单元范围、统计定义、单位、来源和缺失区域。'
+    - '依据目标官方规范选定色图、色阶、坐标比例和导出参数。'
+    - '在目标矢量编辑器编辑、保存、重开并检查 PDF/PNG 导出。'
+  evidence_paths:
+    - '02_Templates/figures/cell_map/README.md'
+    - '02_Templates/figures/cell_map/cell_map.py'
+    - '02_Templates/figures/cell_map/example_cells.csv'
+    - '02_Templates/figures/cell_map/example_output/provenance.json'
+    - '02_Templates/figures/cell_map/example_output/figure.svg'
+    - '02_Templates/figures/cell_map/example_output/figure.pdf'
+    - '02_Templates/figures/cell_map/example_output/figure.png'
+    - '06_Deliverables/阶段03进度报告_v0.4.md'

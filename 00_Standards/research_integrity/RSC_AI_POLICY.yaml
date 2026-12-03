@@ -1,0 +1,46 @@
+profile:
+  id: rsc_publishing_ai_policy
+  publisher: Royal Society of Chemistry (RSC)
+  scope: Authors and peer reviewers for RSC journals; journal-specific instructions may add requirements
+  source_version: null
+  source_url: https://www.rsc.org/publishing/journals/processes-and-policies/author-responsibilities
+  verified_date: '2026-12-03'
+  verification_method: official_author_and_reviewer_policy_pages_read
+  status: publisher_policy_verified_journal_specific_review_required
+  limitations:
+    - The author and reviewer policy pages do not state a publication or revision date; recheck before submission or review.
+    - The general profile does not replace a target journal's author guidelines or article-type instructions.
+policy:
+  authors:
+    authorship: AI tools cannot be listed as authors; human authors remain accountable for the full article.
+    prohibited_representation: AI-generated material may not be presented as original research data or results from non-machine sources.
+    disclosure:
+      trigger: Generative AI generates any part of a manuscript, including drafting, translation, data formatting, figure creation/editing, result visualization, code refinement, or reference compilation.
+      at_submission: Declare use in the cover letter.
+      methods: Describe how the tool was used, including prompts, in Experimental/Materials and Methods.
+      acknowledgements: Include tool name and specific model or version; if no Experimental/Materials and Methods section exists, include all use details in Acknowledgements.
+      copyediting_exception: AI-assisted copy editing does not require declaration.
+    figures:
+      generated_illustrative_or_aesthetic_graphics: Briefly explain creation in the figure caption and identify tool/model/version in Acknowledgements.
+      image_creation_rights: Tool must use licensed training data and output must be cleared for commercial reuse; authors must check accuracy and remain responsible.
+      identifiable_people: AI-generated images of identifiable people are unacceptable.
+      image_alteration: GenAI or AI-assisted tools may not add, remove, move, or obscure features in submitted images; basic brightness, contrast, or colour-balance changes are allowed only when original information is not hidden or removed.
+      research_method_exception: If AI is part of the research design or methods, explain use in Methods including tool, version, manufacturer, and attribution; original unaltered images or raw composites may be requested.
+  reviewers:
+    confidentiality: Do not submit manuscripts, supplementary information, or related material to LLMs or GenAI chatbots.
+    review_generation: Do not use AI to generate peer-review report content.
+    limited_copyediting: Language copy editing may use AI only if inputs are neither stored nor used for training; disclose purpose and that condition to the editor in Confidential Comments.
+    accountability: Reviewers remain responsible for and must fact-check AI-assisted output.
+  integrity_veto:
+    prohibited: [AI_listed_as_author, AI_generated_content_misrepresented_as_original_research_data, undisclosed_required_AI_use, undisclosed_AI_created_illustration, AI_editing_that_adds_removes_moves_or_obscures_research_image_features, uncleared_image_rights_or_commercial_use, identifiable_AI_generated_person, submission_of_confidential_review_material_to_general_AI, AI_generated_peer_review_report]
+official_sources:
+  - title: Author responsibilities — Royal Society of Chemistry
+    url: https://www.rsc.org/publishing/journals/processes-and-policies/author-responsibilities
+    verified_date: '2026-12-03'
+    page_read: true
+    sections_reviewed: [AI_authorship, disclosure_and_transparency, image_creation_and_editing]
+  - title: Reviewer responsibilities — Royal Society of Chemistry
+    url: https://www.rsc.org/publishing/journals/processes-and-policies/reviewer-responsibilities
+    verified_date: '2026-12-03'
+    page_read: true
+    sections_reviewed: [reviewer_confidentiality, AI_use_in_peer_review, limited_copyediting_exception]

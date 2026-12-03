@@ -1,0 +1,88 @@
+{
+  "artifacts": {
+    "zh": {
+      "pdf_mm": [
+        150.0,
+        78.0
+      ],
+      "png_px": [
+        1772,
+        921
+      ],
+      "pdf_minimum_text_pt": 7.972441,
+      "svg_live_text": 14,
+      "svg_warnings": {
+        "canvas.width": 1,
+        "text.large": 14
+      },
+      "raw_pdf_collision": {
+        "fail": 11,
+        "warn": 3,
+        "contained_fill_overlays": 7,
+        "contained_image_overlays": 0
+      },
+      "line_trace_pdf_collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 9,
+        "contained_image_overlays": 0
+      },
+      "svg_replay_bytes_equal": true,
+      "png_replay_pixels_equal": true
+    },
+    "en": {
+      "pdf_mm": [
+        150.0,
+        78.0
+      ],
+      "png_px": [
+        1772,
+        921
+      ],
+      "pdf_minimum_text_pt": 7.972441,
+      "svg_live_text": 14,
+      "svg_warnings": {
+        "canvas.width": 1,
+        "text.large": 14
+      },
+      "raw_pdf_collision": {
+        "fail": 14,
+        "warn": 4,
+        "contained_fill_overlays": 6,
+        "contained_image_overlays": 0
+      },
+      "line_trace_pdf_collision": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 9,
+        "contained_image_overlays": 0
+      },
+      "svg_replay_bytes_equal": true,
+      "png_replay_pixels_equal": true
+    }
+  },
+  "bilingual_geometry_equal": true,
+  "negative_control": {
+    "fail": 1,
+    "warn": 0,
+    "contained_fill_overlays": 0,
+    "contained_image_overlays": 0
+  },
+  "actual_text_contrast": {
+    "body/canvas": 16.29,
+    "emphasis/canvas": 16.29,
+    "secondary/canvas": 8.06,
+    "heading/canvas": 8.52,
+    "focal-heading/focal-node": 7.63
+  },
+  "sha256": {
+    "draw_sputtering.py": "8f0b85d60f3171acda3f39af2f24a55036f0b2ab24dc729bae963bf240377785",
+    "profile.json": "8476f266d43bfb5ddee1a79af4cb52bd9ed73af34748d0a28bf1f497ede7cafa",
+    "outputs/sputtering_en.pdf": "dd015c36c1ac13d92078e43052495b095455c9f0cf417ecc654aefc8746d7fd7",
+    "outputs/sputtering_en.png": "7306f855cf5d6786baddc828c7f59b51716e2a8f7fe0b515227688a9c0caba5b",
+    "outputs/sputtering_en.svg": "9af67f1c4415489da9b9ad817187a1e8dcb3f0435d80d9c4a2b9bd032365284d",
+    "outputs/sputtering_zh.pdf": "7d06806f72ae64d3d74532a819bc800e8724feab22f83670cb6217ab8400e1e6",
+    "outputs/sputtering_zh.png": "f07149d2e9a1f0bcff7462e074795b50abcd90f47a9b04de56db95876b009efd",
+    "outputs/sputtering_zh.svg": "9ce35a0b183253e7943de4f572fddf473db408df168fcdff321842b7c25b3295"
+  }
+}

@@ -1,0 +1,62 @@
+review:
+  asset_id: DEMO-002
+  asset_version: batch_journal_demo_v1
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: 'PST 与 PSST 典型宽度选择的模拟批次'
+  target_standard_and_version: '两刊官方作者指南，2026-12-02 核验；具体文章及投稿阶段待复核'
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '同一理论高斯输入，未执行数据处理；输出保留输入及来源。'
+    academic_compliance:
+      status: pending
+      evidence: '典型宽度来自两刊档案，字号和高度由任务选择。具体投稿要求尚未全部核验。'
+    visual_communication:
+      status: needs_revision
+      evidence: '两张 PNG 已目视检查，PDF 实测宽度正确、最小字号 8 pt、碰撞 0 fail 0 warn。完整数据图样式待审。'
+    editability:
+      status: needs_revision
+      evidence: '保留 SVG，目标编辑软件兼容性待验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '输入、代码、色板、期刊档案快照与哈希已保存，跨机器重跑待验证。'
+    research_integrity:
+      status: pass
+      evidence: '标明数学模拟及未指定波长介质，未声称实验结果。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '具体投稿目标、数据图完整样式和目标软件兼容性待复核。'
+  corrective_actions:
+    - '明确文章类型及提交阶段后检查官方要求并复审。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/batch_report.json'
+  baseline_date: '2026-12-02'
+  baseline_scope: '当日存档文件字节基线；不证明内容正确或历史未变。'
+  baseline_hashes:
+    batch_report_json: '5e3f86e507921b79085a2ed9236c8bf87e72eb8023c035c0939e1fdcc546a038'
+    batch_spectrum_py: '86ba51098d33667cb3704cf8e64a728c69d8dd4706de9cc14035d4953c980d52'
+    journal_sources__PSST_yaml: '10bb59b8597f8a568ee53bf7a0b916c72775b3abf08fa60635435c98aa9d4c9f'
+    journal_sources__PST_yaml: 'dade227c602f01679bc0b6bfee4b16e6f106e76c6091a2267ab2dc0b9aaf1e48'
+    manifest_json: 'b8ad4cf25c358e135a07ec7c1fc26fa6725ec520ae478334364aa7baa9165f9c'
+    psst_double__collisions_json: 'd379829b77eacb37ed5698aae3e385d653038e018ec5c570d31eaabd3beb2d60'
+    psst_double__data_plot_palette_json: '61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd'
+    psst_double__input_csv: '914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7'
+    psst_double__pdf_text_json: '3cd5e11e84155769d29d5c368df83d32dc714b3b0610d3a545de2c059e4a15ba'
+    psst_double__provenance_txt: '3124c234cac86615e0517906342cbacc97a56efe9b7c584cbfd99104dc8feab5'
+    psst_double__spectrum_pdf: '2fd89fa1ccb3abc59aca2320d4d3edd1055c42b53a30275a669ed361e425c225'
+    psst_double__spectrum_png: '19de41ea393db77583c98ef6f73f2ce43e1dd12a566fb4490c8efa2bdd296da0'
+    psst_double__spectrum_svg: '96af9cec4ecd9475adc346f2aeed00bc2dab607279a248fa4e6dfe31afb40a34'
+    psst_double__spectrum_plot_py: 'e1261d2daa963204aaa42df19e784bd47e638e614504c47af4e4639c053b0c10'
+    pst_single__collisions_json: '440b354939af1d6391291f7159852d2b782f36d870b954357d3e6b1fc1185784'
+    pst_single__data_plot_palette_json: '61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd'
+    pst_single__input_csv: '914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7'
+    pst_single__pdf_text_json: 'd2710a1d3103a9aa1efcd6d720f71378b3b8d707388e18ce474d9576fb6ea542'
+    pst_single__provenance_txt: '97422677814b6f1b15512eac55cb5e3ad10973a4c82db0216757ff6cae0a287c'
+    pst_single__spectrum_pdf: 'e75bd1b9c0e66cf828c97c6ba6cd6db5cc61032f8ca47aa833234e6c15bb6b98'
+    pst_single__spectrum_png: '8b5422937307260dc801adf33f172f51f034f67dc7a822e8345b6ad698a7a68a'
+    pst_single__spectrum_svg: '2f693d4e6c195bee8c214f696d05e299ef9f8a68fba675fa36120882aee4d494'
+    pst_single__spectrum_plot_py: 'e1261d2daa963204aaa42df19e784bd47e638e614504c47af4e4639c053b0c10'
+    README_md: 'ec80dd4b3b138fb0e6f0a864d047139131ee381ff577937727180eb9b3339eb3'

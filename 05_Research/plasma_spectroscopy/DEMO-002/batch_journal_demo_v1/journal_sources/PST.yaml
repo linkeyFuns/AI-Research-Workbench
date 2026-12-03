@@ -1,0 +1,36 @@
+profile:
+  id: pst_author_guidelines
+  journal: Plasma Science and Technology
+  publisher: IOP Publishing
+  source_url: https://publishingsupport.iopscience.iop.org/journals/plasma-science-and-technology/
+  verified_date: '2026-12-02'
+  source_version: null
+  verification_method: direct_page
+  applicability: 作者指南，须结合文章类型、审稿方式和投稿阶段再次核验
+  initial_submission:
+    rule: 单个完整 PDF 及适用补充材料，图表嵌入正文，按审稿模式检查匿名要求
+    source_section: Article format and templates
+    manuscript_readability: '建议正文使用至少 12 pt 字号及合理行距，投稿时自动添加行号。'
+    language: '正文包括参考文献使用罗马字符，中文、日文、韩文字符仅允许出现在作者列表。'
+  figure_guidance:
+    typical_single_column_width_mm: 85
+    typical_double_column_width_mm: 150
+    text_size_pt: [8, 12]
+    requirement_level: guidance
+    source_section: Figures
+    preferred_vector_formats: [EPS, PDF]
+    vector_font_families: [Times, Helvetica, Courier, Symbol]
+    multipart_labels: '多分图使用括号内小写字母，放在图内或靠近图形的位置。'
+    captions: '图注写入正文，复用图形需注明来源及必要授权声明。'
+    accessibility: '尽量同时使用线型、符号或标签，避免仅凭颜色区分。'
+  source_file_names:
+    rule: 使用英文字母、数字和下划线，图形文件名体现图号和扩展名
+    source_section: Preparing your source files for journal articles
+  dimensions:
+    single_column_mm: null
+    double_column_mm: null
+  raster_resolution_dpi: null
+  limitations:
+    - 图宽和图中文字是 Figures 节的典型值及目标值，正文的至少 12 pt 提示位于初投稿格式说明，两者适用对象不同。
+    - 未找到静态图片统一 DPI 数值；具体图像分辨率及 AI 政策待按适用条款核验。
+    - 接受后源文件要求和初次投稿材料分别核对。

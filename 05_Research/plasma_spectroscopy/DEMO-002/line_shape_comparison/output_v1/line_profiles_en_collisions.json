@@ -1,0 +1,72 @@
+{
+  "pdf": "output_v1\\line_profiles_en.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 33,
+  "text_trace_count": 39,
+  "stroke_path_count": 74,
+  "filled_region_count": 64,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 2,
+    "warn": 0,
+    "contained_fill_overlays": 0,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 1 stroked path(s)",
+      "text": "Wavelength offset (nm)",
+      "text_bbox": [
+        296.9267883300781,
+        167.41299438476562,
+        379.21270751953125,
+        175.41299438476562
+      ],
+      "other_text": null,
+      "other_bbox": [
+        293.6665344238281,
+        56.538330078125,
+        382.48394775390625,
+        190.9212646484375
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        69
+      ]
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 1 stroked path(s)",
+      "text": "-2",
+      "text_bbox": [
+        298.6795654296875,
+        157.9429168701172,
+        304.01641845703125,
+        163.9429168701172
+      ],
+      "other_text": null,
+      "other_bbox": [
+        293.6665344238281,
+        56.538330078125,
+        382.48394775390625,
+        190.9212646484375
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        69
+      ]
+    }
+  ]
+}

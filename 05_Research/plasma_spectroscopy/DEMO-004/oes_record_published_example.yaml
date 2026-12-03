@@ -1,0 +1,42 @@
+record:
+  record_id: DEMO-004-published-method-example
+  sample_or_run_id: null
+  source_kind: public_literature
+  source_reference: https://www.mdpi.com/2076-3417/15/8/4305
+  source_version_and_date: 'Kaziev et al., Applied Sciences 15, 4305 (2025), 方法段落；2026-12-02 核验'
+  instrument:
+    spectrometer_model: AvaSpec-ULS2048L
+    detector: null
+    spectral_channels:
+      - {wavelength_start_nm: 200, wavelength_end_nm: 365, wavelength_medium: null, resolution_nm: 0.12, resolution_definition: null}
+      - {wavelength_start_nm: 364, wavelength_end_nm: 603, wavelength_medium: null, resolution_nm: 0.18, resolution_definition: null}
+      - {wavelength_start_nm: 360, wavelength_end_nm: 810, wavelength_medium: null, resolution_nm: 0.15, resolution_definition: null}
+    integration_time_ms: null
+    averaged_acquisitions: 3
+    timestamp_and_trigger: null
+    acquisition_time_ms_reported: 100
+  collection:
+    viewport_material: quartz
+    optical_fiber: '文中说明光纤位于腔外，型号未在所查段落给出'
+    optical_elements: null
+    observation_position_and_geometry: null
+    collection_area_or_field_of_view: null
+    window_condition: '文中报告比较实验开始和结束时的光谱，认为其条件下未观察到明显失真'
+  calibration:
+    wavelength_reference_and_date: null
+    wavelength_residual_or_uncertainty: null
+    intensity_response_reference_and_date: null
+    intensity_unit_and_scope: null
+    instrument_line_shape: null
+  processing:
+    raw_data_path: null
+    raw_data_sha256: null
+    dark_background_method: null
+    corrections_and_order: null
+    normalization: null
+    analysis_code_and_version: null
+  unresolved:
+    - '原文所述 acquisition time 100 ms 的具体定义及其与积分时间的关系需核验。'
+    - '波长介质、分辨率定义、校准及背景处理未在所查方法段落明确，需进一步核查原文及附录。'
+    - '原始光谱文件、实际采样位置与光学视场未获提供。'
+  reviewer_and_date: 'Codex, 2026-12-02；仅依据所查方法段落'

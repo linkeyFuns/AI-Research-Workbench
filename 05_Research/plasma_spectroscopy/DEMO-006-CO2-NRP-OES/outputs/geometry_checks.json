@@ -1,0 +1,20 @@
+{
+  "zh": {
+    "width_mm": 150.5,
+    "height_mm": 91.0,
+    "pixel_size": [
+      1778,
+      1075
+    ],
+    "alignment_report": "alignment_render_zh.json"
+  },
+  "en": {
+    "width_mm": 150.5,
+    "height_mm": 91.0,
+    "pixel_size": [
+      1778,
+      1075
+    ],
+    "alignment_report": "alignment_render_en.json"
+  }
+}

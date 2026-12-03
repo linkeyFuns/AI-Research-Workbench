@@ -1,0 +1,46 @@
+template:
+  title: OES 采集与校准记录
+  version: '1.0'
+  updated: '2026-12-02'
+  scope: 低温等离子体光发射光谱采集及数据处理
+  instruction: '按原始记录填写。缺失值保留 null 并说明待核验事项。'
+record:
+  record_id: null
+  sample_or_run_id: null
+  source_kind: null
+  source_reference: null
+  source_version_and_date: null
+  instrument:
+    spectrometer_model: null
+    detector: null
+    spectral_channels:
+      - wavelength_start_nm: null
+        wavelength_end_nm: null
+        wavelength_medium: null
+        resolution_nm: null
+        resolution_definition: null
+    integration_time_ms: null
+    averaged_acquisitions: null
+    timestamp_and_trigger: null
+  collection:
+    viewport_material: null
+    optical_fiber: null
+    optical_elements: null
+    observation_position_and_geometry: null
+    collection_area_or_field_of_view: null
+    window_condition: null
+  calibration:
+    wavelength_reference_and_date: null
+    wavelength_residual_or_uncertainty: null
+    intensity_response_reference_and_date: null
+    intensity_unit_and_scope: null
+    instrument_line_shape: null
+  processing:
+    raw_data_path: null
+    raw_data_sha256: null
+    dark_background_method: null
+    corrections_and_order: null
+    normalization: null
+    analysis_code_and_version: null
+  unresolved: []
+  reviewer_and_date: null

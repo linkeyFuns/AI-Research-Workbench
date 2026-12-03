@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="title desc">
+<title id="title">通用科研图注与标注组件 v0.1</title><desc id="desc">七组独立可编辑的 SVG 标注结构示例，不包含实验数据或科研结论。</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#506984"/></marker></defs>
+<rect width="1200" height="1040" fill="#FFFFFF"/>
+<text x="44" y="58" font-family="Arial, SimHei, sans-serif" font-size="32" font-weight="700" fill="#2D4F70">通用科研图注与标注组件</text>
+<text x="44" y="92" font-family="Arial, SimHei, sans-serif" font-size="17" fill="#505050">空白矢量示例｜独立对象｜不表示任何实验结果或机构规范</text>
+<g id="panel-label" transform="translate(40,130)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">面板标识</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">panel-label</text>
+<rect x="132" y="76" width="64" height="54" rx="6" fill="#2D4F70"/><text x="164" y="113" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">A</text>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">用于区分组合图子图；</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">编号顺序按目标要求。</text></g>
+<g id="direction-arrow" transform="translate(420,130)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">方向 / 顺序箭头</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">direction-arrow</text>
+<line x1="94" y1="106" x2="255" y2="106" stroke="#506984" stroke-width="4" marker-end="url(#arrowhead)"/>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">方向/顺序须有方法依据；</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">不暗示未经证实的因果。</text></g>
+<g id="callout-leader" transform="translate(800,130)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">标注引线</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">callout-leader</text>
+<path d="M92 138 L145 84 L207 84" fill="none" stroke="#6B7785" stroke-width="2.5"/><circle cx="92" cy="138" r="5" fill="#2D4F70"/><rect x="207" y="73" width="98" height="23" rx="4" fill="#F3F6F8" stroke="#A8B4BF"/><text x="256" y="89" text-anchor="middle" font-size="13" fill="#505050">标注文字</text>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">引线应明确连接标注与对象；</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">检查是否指向唯一目标。</text></g>
+<g id="interval-glyph" transform="translate(40,405)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">区间 / 误差符号</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">interval-glyph</text>
+<line x1="93" y1="106" x2="255" y2="106" stroke="#2D4F70" stroke-width="3"/><line x1="93" y1="86" x2="93" y2="126" stroke="#2D4F70" stroke-width="3"/><line x1="255" y1="86" x2="255" y2="126" stroke="#2D4F70" stroke-width="3"/><circle cx="174" cy="106" r="7" fill="#FFFFFF" stroke="#2D4F70" stroke-width="3"/>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">图注须定义统计量、区间</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">或误差的计算含义。</text></g>
+<g id="line-style-key" transform="translate(420,405)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">线型区分</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">line-style-key</text>
+<line x1="100" y1="78" x2="244" y2="78" stroke="#2D4F70" stroke-width="3"/><line x1="100" y1="105" x2="244" y2="105" stroke="#2D4F70" stroke-width="3" stroke-dasharray="10 7"/><line x1="100" y1="132" x2="244" y2="132" stroke="#2D4F70" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">线型须与数据系列、</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">图例标签一一对应。</text></g>
+<g id="scale-bar" transform="translate(800,405)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">比例尺占位</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">scale-bar</text>
+<line x1="100" y1="100" x2="244" y2="100" stroke="#202020" stroke-width="5"/><line x1="100" y1="90" x2="100" y2="110" stroke="#202020" stroke-width="3"/><line x1="244" y1="90" x2="244" y2="110" stroke="#202020" stroke-width="3"/><text x="172" y="137" text-anchor="middle" font-size="15" fill="#505050">［数值］［单位］</text>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">仅在已校准图像上填写</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">真实长度与单位。</text></g>
+<g id="schematic-boundary" transform="translate(40,680)"><rect x="0" y="0" width="350" height="240" rx="12" fill="#FFFFFF" stroke="#A8B4BF" stroke-width="1.5"/>
+<rect x="0" y="0" width="350" height="42" rx="12" fill="#F3F6F8"/><rect x="0" y="30" width="350" height="12" fill="#F3F6F8"/>
+<text x="18" y="28" font-family="Arial, SimHei, sans-serif" font-size="20" font-weight="700" fill="#2D4F70">示意范围边界</text>
+<text x="332" y="27" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#505050">schematic-boundary</text>
+<rect x="95" y="72" width="154" height="78" rx="4" fill="#F8FAFB" stroke="#6B7785" stroke-width="2.5" stroke-dasharray="8 6"/><text x="172" y="116" text-anchor="middle" font-size="16" fill="#505050">示意范围</text>
+<text x="18" y="190" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">使用前需说明边界语义；</text>
+<text x="18" y="211" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#202020">不代表置信区间或设备外壳。</text></g>
+<rect x="40" y="965" width="1120" height="52" rx="8" fill="#F3F6F8"/>
+<text x="58" y="988" font-family="Arial, SimHei, sans-serif" font-size="14" fill="#505050">用途和限制详见同目录 README.md。按目标软件检查字体与对象；使用前补足所有来源、数值和含义说明。</text>
+<text x="58" y="1008" font-family="Arial, SimHei, sans-serif" font-size="13" fill="#505050">箭头、区间符号、比例尺及示意边界仅为可编辑形状；其科学语义必须由项目数据、方法和图注明确支持。</text></svg>

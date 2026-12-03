@@ -1,0 +1,45 @@
+review:
+  asset_id: DEMO-003
+  asset_version: '1.0'
+  reviewer: Codex
+  date: '2026-12-01'
+  purpose_and_scope: 'Ar/O₂ 直流反应磁控溅射通用装置示意，供内部教学及装置图模板验证'
+  target_standard_and_version: '目标期刊和具体机台要求待核验。工作站结构图配置 academic-compact-color。'
+  hashes:
+    source_sha256: 8f0b85d60f3171acda3f39af2f24a55036f0b2ab24dc729bae963bf240377785
+    zh_svg_sha256: 9ce35a0b183253e7943de4f572fddf473db408df168fcdff321842b7c25b3295
+    en_pdf_sha256: dd015c36c1ac13d92078e43052495b095455c9f0cf417ecc654aefc8746d7fd7
+  hash_source: '2026-12-01 案例 verification.json，2026-12-02 映射到本记录'
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '对照公开实验方法与厂商技术说明，确认气体、质量流量控制器、真空抽气、磁控阴极及电源连接关系。膜层位置与通量箭头为示意。'
+    academic_compliance:
+      status: pending
+      evidence: '来源链接、使用范围及核验日期已记入 sources.yaml。正式投稿格式与机台要求待核验。'
+    visual_communication:
+      status: pass
+      evidence: '仅限内部示意。双语 PNG 目视检查；工作站结构图 style_guard 通过。原始碰撞中文 11 fail、3 warn，英文 14 fail、4 warn。按文字基线复查均为 0 fail、0 warn，负对照仍检出 1 fail。SVG 保留图宽和字号提示，实际最低文字对比度 7.63。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 各含 14 个文字对象，PDF 可提取全部标签。目标矢量编辑软件的跨平台兼容性未验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '同机重建 SVG 字节一致，PNG 重导像素一致。生成脚本、版式和哈希已保存，其他环境未验证。'
+    research_integrity:
+      status: pass
+      evidence: '通用装置图按公开资料的连接关系重新绘制。没有标注未知实验参数，也没有声称为某台设备的实测或工程图。'
+  overall: needs_revision
+  internal_release: approved
+  veto_reason: null
+  unresolved:
+    - '具体设备、操作参数及适用投稿要求待核验。'
+    - '目标编辑软件与跨平台字体、输出复现待核验。'
+  corrective_actions:
+    - '用于具体机台或投稿时，依据该设备与目标来源复核再发布。'
+  evidence_paths:
+    - '05_Research/materials_science/DEMO-003/sources.yaml'
+    - '05_Research/materials_science/DEMO-003/verification.json'
+    - '05_Research/materials_science/DEMO-003/negative_control.json'
+    - '05_Research/materials_science/DEMO-003/qa_zh/pdf_collisions_line_traces.json'
+    - '05_Research/materials_science/DEMO-003/qa_en/pdf_collisions_line_traces.json'

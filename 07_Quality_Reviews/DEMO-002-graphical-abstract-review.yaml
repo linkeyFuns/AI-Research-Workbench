@@ -1,0 +1,42 @@
+review:
+  asset_id: DEMO-002
+  asset_version: graphical_abstract_v0.1
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: '理论线形图文摘要的内部教学示例'
+  target_standard_and_version: '目标期刊及图文摘要规范待核验'
+  hash_baseline_date: '2026-12-02'
+  hash_baseline_note: '基于当日文件建立基线，用于后续变化检测。'
+  hashes:
+    zh_svg_sha256: d4ec599385c6b9b053678b28e832ee105dee2fc1476f7708fa7101cb6c011106
+    en_svg_sha256: ce060d156d42880544e2b1b7895ff5db2fc94a778f06a33c0491cba1f5d10f83
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '沿用已归档的数学模拟与原图。嵌入 SVG 元素与原图一致，模型参数和半高全宽记录可追溯。'
+    academic_compliance:
+      status: pending
+      evidence: '具体目标期刊和其图文摘要规格待确定及核验。'
+    visual_communication:
+      status: needs_revision
+      evidence: '双语 PNG 已目视检查，原始碰撞报告中文 5 fail、英文 6 fail，按基线拆分后均 0 fail、0 warn，负对照检出。投稿尺寸和数据图完整样式待核验。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 保留文字与矢量曲线，目标编辑软件未验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '组合脚本、源图和哈希已记录。其他机器、字体和目标软件未验证。'
+    research_integrity:
+      status: pass
+      evidence: '图中明确数学模拟与半高全宽，未声称实测结果。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '投稿目标、数据图完整样式与目标编辑软件兼容性待核验。'
+  corrective_actions:
+    - '明确投稿目标后依据适用官方规范重新审查。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/graphical_abstract/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/graphical_abstract/verification.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/graphical_abstract/collisions_zh.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/graphical_abstract/collisions_lines_zh.json'

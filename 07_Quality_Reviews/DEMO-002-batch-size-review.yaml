@@ -1,0 +1,62 @@
+review:
+  asset_id: DEMO-002
+  asset_version: batch_size_demo_v1
+  reviewer: Codex
+  date: '2026-12-02'
+  purpose_and_scope: '批量绘图逐任务尺寸与字号的内部模拟验证'
+  target_standard_and_version: 'PST 和 PSST Figures 建议用于试运行，具体投稿阶段待复核'
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '两项均使用同一已归档的理论高斯 CSV，未进行数据处理。'
+    academic_compliance:
+      status: pending
+      evidence: '典型宽度与图中文字建议已查官方页面，具体文章和投稿阶段待核验。'
+    visual_communication:
+      status: needs_revision
+      evidence: '两张 PNG 已目视检查，PDF 碰撞检查 0 fail、0 warn，最小字号 8 pt。数据图完整样式审查待完成。'
+    editability:
+      status: needs_revision
+      evidence: '提供 SVG，目标编辑软件的兼容性未验证。'
+    reproducibility:
+      status: needs_revision
+      evidence: '批次保留清单、脚本、输入、配置及哈希，其他机器重跑待验证。'
+    research_integrity:
+      status: pass
+      evidence: '输入明确为数学模拟，未声称实际测量。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '目标投稿适配、数据图完整样式及跨环境复现待核验。'
+  corrective_actions:
+    - '根据具体期刊和目标软件复审。'
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/batch_report.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/collisions.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/collisions.json'
+  baseline_date: '2026-12-02'
+  baseline_scope: '当日存档文件字节基线；不证明内容正确或历史未变。'
+  baseline_hashes:
+    batch_report_json: '3c8877f4bbc30bc8288d5c34477c36a3dcd7429ca2da2e39ae289f0017ead1f6'
+    batch_spectrum_py: '2be0c498029e1cbfc08a27aca401f4bd5bd77efca0136b7a12986ba457b91ebd'
+    large__collisions_json: '2d2b1d5b3fb5e62a1ea1b9f865d2fff0dfc413720b8e6daaf27c3a485b5f2b4e'
+    large__data_plot_palette_json: '61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd'
+    large__input_csv: '914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7'
+    large__pdf_text_json: 'a0a06c469a6e7422a539c0075e11247ba6f81eba1372c2e90b5b3dc679fe3d13'
+    large__provenance_txt: '3124c234cac86615e0517906342cbacc97a56efe9b7c584cbfd99104dc8feab5'
+    large__spectrum_pdf: '5f673e4c1200da0ae651588ed99d12bafd75e59dca459097d7cadfd9fa95478c'
+    large__spectrum_png: '19de41ea393db77583c98ef6f73f2ce43e1dd12a566fb4490c8efa2bdd296da0'
+    large__spectrum_svg: '1fa848be4d428639f5d3690cb3fe5f24fe1ba6eb5da61857936a3ac3140637d8'
+    large__spectrum_plot_py: 'e1261d2daa963204aaa42df19e784bd47e638e614504c47af4e4639c053b0c10'
+    manifest_json: '41c329dfc6491124d2a5bb04365c08d3c081fda65420e0557ae031e44729d73d'
+    README_md: '6152a777e49b673a5705f63673f7872889ed465005354a5926295ba666681086'
+    small__collisions_json: '0083b371678a83a60eaabea94b9301271118af5eb062eeb11ca3dd523fafe6e2'
+    small__data_plot_palette_json: '61926f1eea7f5ba0755f0e69340ddf6c72c5c4ae27bea40d5e500f75bb9e93bd'
+    small__input_csv: '914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7'
+    small__pdf_text_json: 'ba2c10450afb491dcec582301676895a7a553f5a230131286c59f31cabf2304f'
+    small__provenance_txt: '97422677814b6f1b15512eac55cb5e3ad10973a4c82db0216757ff6cae0a287c'
+    small__spectrum_pdf: '62810762f4df70d71a946f6f0e4ce4d6626de817b854b49453da55e1bf4b0e5b'
+    small__spectrum_png: '8b5422937307260dc801adf33f172f51f034f67dc7a822e8345b6ad698a7a68a'
+    small__spectrum_svg: 'ddd069ebb6fba63acef3903736b60dd641fe60669dec0328bb5fcca444dbddf5'
+    small__spectrum_plot_py: 'e1261d2daa963204aaa42df19e784bd47e638e614504c47af4e4639c053b0c10'

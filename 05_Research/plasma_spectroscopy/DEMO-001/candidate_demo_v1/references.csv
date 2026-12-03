@@ -1,0 +1,5 @@
+species,observed_air_nm,observed_uncertainty_nm,ritz_air_nm,ritz_uncertainty_nm,lower_energy_cm-1,upper_energy_cm-1,line_reference,transition_probability_reference
+Ar I,696.5431,,696.54300,,93143.7600,107496.4166,L2634,T5223
+Ar I,706.7218,,706.72175,,93143.7600,107289.7001,L2634,T5223
+Ar I,750.3869,,750.38680,,95399.8276,108722.6194,L2634,T5223
+Ar I,763.5106,,763.51054,,93143.7600,106237.5518,L2634,T5223

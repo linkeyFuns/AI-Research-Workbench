@@ -1,0 +1,92 @@
+{
+  "id": "workbench-series-6",
+  "version": "0.2",
+  "status": "prototype_reviewed_for_encoding",
+  "scope": "多系列科研数据图中的离散类别编码；不用于连续色标或表示物理量大小",
+  "created": "2026-12-02",
+  "source": "工作站原创建议色值；以现有 research-data-color 主蓝为起点扩展，不引用为官方或期刊标准",
+  "colors": [
+    {
+      "id": "blue",
+      "hex": "#0F4D92",
+      "line_style": "solid",
+      "matplotlib_linestyle": "solid",
+      "marker": "circle",
+      "matplotlib_marker": "o",
+      "suggested_role": "reference_or_primary"
+    },
+    {
+      "id": "orange",
+      "hex": "#C65300",
+      "line_style": "dashed",
+      "matplotlib_linestyle": "dashed",
+      "marker": "square",
+      "matplotlib_marker": "s",
+      "suggested_role": "comparison_1"
+    },
+    {
+      "id": "teal",
+      "hex": "#007F68",
+      "line_style": "dotted",
+      "matplotlib_linestyle": "dotted",
+      "marker": "diamond",
+      "matplotlib_marker": "D",
+      "suggested_role": "comparison_2"
+    },
+    {
+      "id": "purple",
+      "hex": "#8B5A9E",
+      "line_style": "dashdot",
+      "matplotlib_linestyle": "dashdot",
+      "marker": "triangle_up",
+      "matplotlib_marker": "^",
+      "suggested_role": "comparison_3"
+    },
+    {
+      "id": "gold",
+      "hex": "#A66F00",
+      "line_style": "long_dash_dot",
+      "matplotlib_linestyle": [
+        0,
+        [
+          7,
+          2,
+          1,
+          2
+        ]
+      ],
+      "marker": "filled_plus",
+      "matplotlib_marker": "P",
+      "suggested_role": "comparison_4"
+    },
+    {
+      "id": "slate",
+      "hex": "#526777",
+      "line_style": "short_dashed",
+      "matplotlib_linestyle": [
+        0,
+        [
+          2,
+          1
+        ]
+      ],
+      "marker": "triangle_down",
+      "matplotlib_marker": "v",
+      "suggested_role": "comparison_5"
+    }
+  ],
+  "usage_rules": [
+    "颜色只表示离散类别，不代表数值大小、误差或结论强弱。",
+    "多系列图同时用线型、标记或直接标签区分类别；不得只靠颜色区分。",
+    "正式使用前检查目标尺寸、背景、打印灰度、色觉差异和目标期刊规则。",
+    "所有颜色均为待复审建议值；未经指定期刊官方指南核验，不得称为期刊规范。"
+  ],
+  "validation": {
+    "encoding_uniqueness": "6/6 entries have unique line styles and markers; checked 2026-12-02",
+    "render_preview": "SVG and PNG preview generated in isolated Matplotlib 3.11.1 environment; 2026-12-02",
+    "grayscale_preview": "basic RGB-to-luminance preview generated and visually inspected 2026-12-02; line-style and marker patterns remain distinguishable in the displayed preview; not a print proof",
+    "color_vision_simulation": "待复核",
+    "cross_software_review": "待复核",
+    "journal_or_institution_requirements": "待目标投稿或机构明确后核验"
+  }
+}

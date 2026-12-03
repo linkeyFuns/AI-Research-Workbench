@@ -1,0 +1,48 @@
+review:
+  asset_id: DEMO-002
+  asset_version: output_v5
+  reviewer: Codex
+  date: '2026-12-01'
+  purpose_and_scope: '模拟高斯谱线模板试运行；不代表实测数据或投稿验收'
+  target_standard_and_version: '未选择目标期刊；投稿规范待核验'
+  input_sha256: 914641a77c0beef3d6aaa51e1ad7f457180273b3e0484b0eef3eac5e9cd445e7
+  script_sha256: c4dc92910a943869ddc5e5873eec0a35cef2b7dc256592cc80492d5ce5faf0bd
+  pdf_sha256: ac87d0b11f197b6eba937004886396216fa61466820d6d71c2783f4f6b8e2a87
+  svg_sha256: a8e45c9f3fb07fbf4486959b4ccbdb950d52d8538357a1917ccfbc005fc529ac
+  dimensions:
+    scientific_correctness:
+      status: pass
+      evidence: '限于数学模型：101 行数据与 README 中高斯公式最大绝对差 4.78e-13，峰值为 (500 nm, 1)。未验证真实实验。'
+    academic_compliance:
+      status: pending
+      evidence: '尚无目标期刊或正式投稿标准，不能判定合规。'
+    visual_communication:
+      status: needs_revision
+      evidence: 'v5 PNG 已目视检查；PDF 碰撞审计 0 fail、0 warn。数据图配色与版式检查器的适用范围尚未协调，不能认定样式通过。'
+    editability:
+      status: needs_revision
+      evidence: 'SVG 含 13 个 text 元素；未在目标编辑软件中打开验证编辑效果。'
+    reproducibility:
+      status: needs_revision
+      evidence: '输入副本与来源记录随输出保存，脚本、输入和导出文件哈希记录于本文件；依赖本机外部 style kernel，尚未在独立环境重运行。'
+    research_integrity:
+      status: pass
+      evidence: '案例明确标识为数学模拟，未作物种归属或实测声明；结论仅针对该示例。'
+  overall: needs_revision
+  veto_reason: null
+  unresolved:
+    - '目标期刊及正式规范未确定。'
+    - '数据图专用配色与现有版式检查器的适用范围及兼容性待解决；v5 未运行该检查器。'
+    - '尚未验证目标软件内的可编辑性和独立环境复现。'
+    - '波长介质未指定；用于实际光谱时必须依据来源明确。'
+  corrective_actions:
+    - '确定目标期刊后核验官方要求并重新检查实际尺寸与格式。'
+    - '明确数据图与结构图的适用检查规则，保留真实失败结果并复审。'
+    - '在目标编辑软件及独立环境验证；记录软件版本和证据。'
+  re_review: null
+  evidence_paths:
+    - '05_Research/plasma_spectroscopy/DEMO-002/README.md'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v5/provenance.txt'
+    - '05_Research/plasma_spectroscopy/DEMO-002/collision_report_v5.json'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v5/spectrum.svg'
+    - '05_Research/plasma_spectroscopy/DEMO-002/output_v5/spectrum.pdf'

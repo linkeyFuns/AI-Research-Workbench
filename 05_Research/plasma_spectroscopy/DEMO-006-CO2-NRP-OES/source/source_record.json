@@ -1,0 +1,16 @@
+{
+  "dataset_title": "Data underlying the publication: Time-resolved optical emission spectroscopy in CO2 nanosecond pulsed discharges",
+  "authors": ["Matteo Salden", "Francesco Ceppelli", "Emanuele Martines", "Daan A. Beckers", "Annemie Bogaerts", "Eddy M. van Veldhuizen", "Sander Nijdam", "Osman Y. G. Yilmaz"],
+  "publication_date": "2022-10-18",
+  "version": "1",
+  "doi": "10.4121/20254665.v1",
+  "landing_page": "https://doi.org/10.4121/20254665.v1",
+  "license": "CC BY 4.0",
+  "archive_file": "PSST_Ceppelli_2021_Data.7z",
+  "archive_bytes": 17641571,
+  "archive_md5_expected_from_repository_api": "4f7ddaa0adca62c311dd48d42573371d",
+  "archive_md5_verified_local": "4f7ddaa0adca62c311dd48d42573371d",
+  "repository_readme": "source/README_source.md",
+  "record_created": "2026-12-02",
+  "notes": "Archive stored unchanged; selected analysis uses the Stark E72 first-pulse oxygen-corrected spectrum and paired fit table."
+}

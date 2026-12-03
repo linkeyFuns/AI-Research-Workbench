@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="75mm" viewBox="0 0 800 400" font-family="'Times New Roman', SimSun, serif" data-style-profile="academic-compact-color">
+  <title>OES setup schematic</title>
+  <rect width="800" height="400" data-style-role="canvas" fill="#ffffff" />
+  <rect x="45" y="85" width="270" height="230" rx="12" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <ellipse cx="178" cy="196" rx="68" ry="45" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <rect x="307" y="172" width="16" height="48" data-style-role="focal-node" fill="#eef3f8" stroke="#2d4f70" stroke-width="1" />
+  <path d="M246 196 H307" data-style-role="secondary-edge" fill="none" stroke="#506984" stroke-width="1.1" stroke-dasharray="4 3" />
+  <path d="M323 196 H395 V265 H474" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="474" y="232" width="135" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <path d="M609 265 H648" data-style-role="edge" fill="none" stroke="#506984" stroke-width="1.1" />
+  <rect x="648" y="232" width="120" height="66" data-style-role="node" fill="#ffffff" stroke="#6b7785" stroke-width="1" />
+  <text x="180" y="115" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Vacuum chamber</text>
+  <text x="178" y="201" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Plasma</text>
+  <text x="360" y="143" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Viewport</text>
+  <text x="395" y="176" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Optical fiber</text>
+  <text x="541" y="259" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Spectrometer</text>
+  <text x="708" y="277" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Acquisition</text>
+  <text x="277" y="182" text-anchor="middle" data-style-role="body" fill="#202020" font-size="15" font-weight="400" font-style="normal">Emission</text>
+</svg>

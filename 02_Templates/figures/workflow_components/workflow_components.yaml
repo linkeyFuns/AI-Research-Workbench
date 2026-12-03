@@ -1,0 +1,53 @@
+version: '0.1'
+title: 科研流程图组件登记模板
+status: blank_template
+scope: 每个项目复制后填写；所有节点与连线都需逐项登记
+source_policy: 仅登记直接支持当前图中具体步骤或关系的来源；来源列表本身不等于证据
+integrity:
+  preserve_original_records: true
+  distinguish_observation_method_hypothesis: true
+  unsupported_relations: omit_or_label_pending
+  arrow_semantics: author_defined_and_source_checked
+figure:
+  title: null
+  purpose: null
+  system_boundary: null
+  applicability: null
+  caption: null
+  target_journal_or_institution: null
+  target_editor: null
+  version: null
+nodes:
+  - id: N-01
+    label: null
+    kind: start_end|process|decision|input_output|boundary|note
+    statement_type: method|observation|model|hypothesis|placeholder
+    source_id: null
+    source_locator: null
+    supported_scope: null
+    limitations: null
+edges:
+  - id: E-01
+    from_node: N-01
+    to_node: null
+    label_or_condition: null
+    semantics: sequence|control|data_transfer|causal|other|pending
+    source_id: null
+    source_locator: null
+    supported_scope: null
+    limitations: null
+sources:
+  - id: S-01
+    reference: null
+    url_or_doi: null
+    version_or_date: null
+    accessed_date: null
+    relevance_to_claim: null
+review:
+  scientific_correctness: pending
+  academic_compliance: pending
+  visual_communication: pending
+  editability: pending
+  reproducibility: pending
+  research_integrity: pending
+  veto_reason: null

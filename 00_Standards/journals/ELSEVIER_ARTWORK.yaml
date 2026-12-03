@@ -1,0 +1,35 @@
+profile:
+  id: elsevier_artwork
+  publisher: Elsevier
+  scope: 出版社图片制作政策入口，目标期刊要求优先并须逐项核对
+  source_url: https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing
+  verified_date: '2026-12-03'
+  verification_method: directly_accessed_official_page
+  access_limit: null
+  status: publisher_guidance_verified_journal_specific_requirements_pending
+  target_journal: null
+  dimensions: null
+  raster_resolution_dpi: null
+  notes:
+    - 具体期刊与投稿阶段要求待核验，不能将出版社一般说明当作所有期刊的统一参数。
+    - 旧的 2026-12-01 访问受阻记录已由 2026-12-03 对当前官方尺寸页面直接核验取代。
+  supplementary_source:
+    title: Elsevier Artwork sizing
+    url: https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing
+    verified_date: '2026-12-03'
+    verification_method: directly_accessed_official_page
+    source_version: null
+    scope: 出版社通用图像尺寸说明；具体期刊可能另有要求
+    typography:
+      normal_text_pt: 7
+      subscript_superscript_min_pt: 6
+      requirement_level: rule_of_thumb_not_strict
+    bitmap_resolution_dpi:
+      halftone: 300
+      combination_art: 500
+      line_art: 1000
+    sizing_table_mm: {single_column: 90, one_and_half_column: 140, double_column: 190}
+    caveats:
+      - 页面明确要求查看目标期刊作者指南；尺寸表及通用建议不得直接当作目标期刊的强制规定。
+      - 分辨率与最终印刷尺寸和图像类别有关，不应通过插值虚增质量。
+      - 页面未显示版本号；目标期刊说明可能覆盖出版社通用建议。

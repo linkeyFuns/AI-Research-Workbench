@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "version": "1.1",
+  "family": "academic-compact",
+  "typography": {
+    "font_family": "'Times New Roman', SimSun, serif",
+    "font_names": [
+      "Times New Roman",
+      "SimSun",
+      "SimHei"
+    ],
+    "heading_size": 16,
+    "body_size": 15,
+    "weight": 400,
+    "font_style": "normal"
+  },
+  "layout": {
+    "width_mm": 150,
+    "height_mm": 54,
+    "grid": 4,
+    "corner_radius": 0
+  },
+  "roles": {
+    "canvas": {
+      "fill": "#ffffff"
+    },
+    "heading": {
+      "fill": "#2d4f70",
+      "font-size": 16,
+      "font-weight": 700,
+      "font-style": "normal",
+      "font-family": "'Times New Roman', SimHei, serif"
+    },
+    "body": {
+      "fill": "#202020",
+      "font-size": 15,
+      "font-weight": 400,
+      "font-style": "normal"
+    },
+    "secondary": {
+      "fill": "#505050",
+      "font-size": 15,
+      "font-weight": 400,
+      "font-style": "normal"
+    },
+    "focal-heading": {
+      "fill": "#2d4f70",
+      "font-size": 16,
+      "font-weight": 700,
+      "font-style": "normal",
+      "font-family": "'Times New Roman', SimHei, serif"
+    },
+    "node": {
+      "fill": "#ffffff",
+      "stroke": "#6b7785",
+      "stroke-width": 1
+    },
+    "focal-node": {
+      "fill": "#eef3f8",
+      "stroke": "#2d4f70",
+      "stroke-width": 1
+    },
+    "edge": {
+      "fill": "none",
+      "stroke": "#506984",
+      "stroke-width": 1.1
+    },
+    "arrowhead": {
+      "fill": "#506984"
+    },
+    "math": {
+      "fill": "#202020",
+      "font-size": 15,
+      "font-weight": 400,
+      "font-style": "italic"
+    },
+    "emphasis": {
+      "fill": "#202020",
+      "font-family": "'Times New Roman', SimSun, serif",
+      "font-size": 15,
+      "font-weight": 700,
+      "font-style": "normal"
+    },
+    "math-emphasis": {
+      "fill": "#202020",
+      "font-family": "'Times New Roman', SimSun, serif",
+      "font-size": 15,
+      "font-weight": 700,
+      "font-style": "italic"
+    },
+    "note": {
+      "fill": "#505050",
+      "font-family": "'Times New Roman', SimSun, serif",
+      "font-size": 15,
+      "font-weight": 400,
+      "font-style": "normal"
+    },
+    "secondary-edge": {
+      "fill": "none",
+      "stroke": "#506984",
+      "stroke-width": 1.1,
+      "stroke-dasharray": "4 3"
+    }
+  },
+  "mode": "color",
+  "id": "academic-compact-color",
+  "policy": "Whole-profile switching only. Individual colors, fonts, weights and edge rules are not edited outside this profile."
+}

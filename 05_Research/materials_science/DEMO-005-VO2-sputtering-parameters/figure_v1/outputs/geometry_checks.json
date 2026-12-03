@@ -1,0 +1,34 @@
+{
+  "zh": {
+    "a": {
+      "visible_text_boxes": 13,
+      "text_text_overlaps": 0,
+      "text_clipped": 0
+    },
+    "b": {
+      "visible_text_boxes": 15,
+      "text_text_overlaps": 0,
+      "text_clipped": 0
+    },
+    "composite_pixels": [
+      1777,
+      1310
+    ]
+  },
+  "en": {
+    "a": {
+      "visible_text_boxes": 13,
+      "text_text_overlaps": 0,
+      "text_clipped": 0
+    },
+    "b": {
+      "visible_text_boxes": 15,
+      "text_text_overlaps": 0,
+      "text_clipped": 0
+    },
+    "composite_pixels": [
+      1777,
+      1310
+    ]
+  }
+}
