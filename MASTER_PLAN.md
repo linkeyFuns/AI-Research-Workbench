@@ -1,6 +1,6 @@
 ---
 title: 科研素材工作站建设总计划
-version: '1.77'
+version: '1.78'
 status: active
 updated: '2026-12-06'
 scope: 通用科研素材工作站，首批面向低温等离子体光谱与材料科学
@@ -25,6 +25,10 @@ source: '科研素材工作站计划，2026-12-01；阶段状态为本次实施�
 | 06 | 六维质量审查。结果、证据和科学性及诚信否决机制 | 已对模拟图、模板与公开参考数据留存六维审查，加入[证据摘要核验](04_Toolkit/EVIDENCE_HASH_VERIFICATION.md)和不适用/否决维度结构检查。现有24份审查记录结构通过、167项摘要映射一致；整体24份均为 needs_revision。新增[审查状态汇总](06_Deliverables/质量审查状态汇总_2026-12-03.md)与[可复用汇总工具](04_Toolkit/summarize_quality_reviews.py)：23/24份可编辑性需修改，24/24份可复现性需修改，24/24份科研诚信维度通过。汇总不重新评估证据或更改结论；独立学科审阅、目标规范和跨环境运行仍待推进 |
 | 07 | 真实案例验证。光谱、谱线模型、磁控溅射、实验系统、技术路线、参数表、汇报及组合图 | 已归档 NIST Ar I 公开参考线、[模拟峰与参考线候选筛选](04_Toolkit/CANDIDATE_LINES.md)、[三种理论线形](05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/README.md)、[磁控溅射装置示意](05_Research/materials_science/DEMO-003/README.md)、[OES 采集链及装置示意](05_Research/plasma_spectroscopy/DEMO-004/README.md)，并新增 [VO₂ 薄膜参数文献案例 DEMO-005](05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/README.md)及[双语参数/相组成组合图](05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/README.md)。组合图版面对齐与中文文字碰撞自动审查通过；目标期刊、独立复核和导出样式守卫兼容仍待处理。T5223 官方书目映射已核验；已建立[实验光谱峰归属复核流程](04_Toolkit/PEAK_ASSIGNMENT_WORKFLOW.md)，DEMO-006 核实三重线拟合中心与组分权重字段；论文和作者博士论文已核实卷积模型结构，但组分映射、中心约定和拟合设置未公开，详见 [模型复现审计](05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/model_reconstruction_audit.md)；六种权重排列的敏感性筛查显示最优映射随局部样本筛选变化，不能反推出作者映射，结果与脚本作为探索性附件归档。数据包 `Spectra/*_calib.txt` 的 `Calibrated` 列由数据说明定义为相对强度校准值（任意单位），不能据此宣称已取得 777 nm 波长轴残差。777.697 nm 最高原始样本的采样网格半突出度近似上界为 `<0.053962 nm`；此值不是物理线宽或成因证据，原始点保留并待人工复核。绘图支持、样式配置和面板边缘检查已移入工作站目录。DEMO-006 的 11 个 Python 依赖版本和 Windows x86_64 / CPython 3.13 wheel SHA-256 已锁定；锁定 wheel 本机离线安装通过 `pip check`，之后脚本退出码 0、输出目录 15 个文件哈希未变化。验证限于同一 Windows 主机；完整模型独立重拟合、波长轴残差、原始采集上下文、第二主机/操作系统复现、用户仪器波长校准、科学独立复核及其他案例仍待建设 |
 | 08 | 工程化。配置切换、批量绘图、多格式导出、检查与报告 | 批量单曲线、多面板模板和质量审查工具组已有记录；质量工具组在 CPython 3.9.10/3.13.15 及 WSL2 Ubuntu 24.04.5 / CPython 3.12.3 解压副本均通过；24 份审查结构通过，167 项摘要失败 0。五种 Matplotlib 通用模板已从 ZIP 解压副本分别在 Windows CPython 3.13.15、3.14.3 与 WSL2 Ubuntu 24.04.5 / CPython 3.12.3 运行，五种均退出码 0、PNG 可读。DEMO-002 在 Windows CPython 3.13.15/3.14.3 与 WSL2 复现，面板审计通过；Linux CSV 最大绝对差 1.11e-16。流程图 SVG 经 Inkscape 1.4.4 CLI 导出 PDF/PNG，中文文本可提取。v2.73 ZIP 已扫描199份 Markdown、4,252个本地相对链接，断链0。新增[可复现打包工具及说明](04_Toolkit/PACKAGE_BUILD.md)，按清单限制包成员，拒绝越界符号链接和根目录内输出，固定 ZIP 时间戳并检查 SHA-256、成员集合和 CRC；八项标准库回归检查在 WSL 全部通过。详见[运行环境索引 v1.5](04_Toolkit/RUNTIME_DEPENDENCIES.md)、[完整包 WSL 复现报告](04_Toolkit/WORKBENCH_FULL_REPLAY_WSL_v0.1.md)、[Markdown 链接审计报告](04_Toolkit/MARKDOWN_LINK_AUDIT_v0.1.md)及相关模板复现记录。证据限同一 Windows 主机及其 WSL 用户空间；第二实体设备、GUI 编辑保存重开、完整期刊配置和目标软件适配仍待建设 |
+
+### 通用工作站端到端演练（2026-12-06）
+
+工作站 CLI 已在 Windows CPython 3.15.2 / Inkscape 1.4.4 对仓库自带的材料科学与低温等离子体光谱任务分别完成一次实际生成：10/10 与 5/5 项均为 `generated`，结构化问题均为 0；对应文件数为 72 和 31，PPTX 为 10 页和 6 页。图件、流程图和海报的 CLI PDF/PNG 导出状态均为 `passed`。本次 PPT 版式扩展在材料科学演练中覆盖新增五种版式，整体两例覆盖 12 种中的 11 种；独立 `result` 布局仍待演练。最终 ZIP 包含清单登记的 821 个文件，CRC 与确定性重建通过；解压包质量检查保持 24 份审查 `needs_revision`、175 项证据摘要失败 0，本地链接扫描 5,741 项断链 0。输出本身仍待科学解释与目标编辑器视觉复核，证据详见[端到端演练报告](06_Deliverables/通用工作站端到端演练_v0.1.md)。
 
 
 ### 公开分支收尾验证（2026-12-06）
@@ -160,3 +164,5 @@ DEMO-001 Ar 发射光谱及谱线标注，DEMO-002 高斯、洛伦兹与 Voigt �
 
 - 2026-12-06 v1.77 补齐多面板模板单副本 GUI 往返证据：从公开分支脚本生成样例，在 Inkscape 1.4.4 改字、保存、关闭、重开；只更新该样例范围内的可编辑性维度，不提升总体审查结论。
 - 2026-12-06 v1.76 完成公开分支证据哈希收尾：为 Windows 下明确登记的 LF/CRLF 差异加入受限等价核验，更新 7 条旧文件哈希引用并保持原审查结论；在干净解压包中质量检查、链接检查和 ZIP 确定性重建均通过。具体范围与数字见阶段 08 交接分支复核 v2.4。
+
+- 2026-12-06 v1.78 对通用工作站的材料科学与低温等离子体光谱示例分别执行 Windows CLI 端到端生成，10/10 与 5/5 成果项均生成；PPT 正文新增目录、三栏卡片、时间线、指标卡片和结论要点五种版式。演练报告单列结果、文件数、已覆盖版式及仍需人工复核的边界。

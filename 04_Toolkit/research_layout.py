@@ -177,7 +177,8 @@ def svg_save(root, path):
 
 def resolve_slide_layout(name="auto", entry=None):
     entry = entry or {}
-    allowed = {"content", "section", "result", "figure_text", "comparison", "process", "summary"}
+    allowed = {"content", "section", "result", "figure_text", "comparison", "process", "summary",
+               "agenda", "three_column", "timeline", "metric", "takeaway"}
     if name not in (None, "", "auto"):
         if not isinstance(name, str):
             raise ValueError("Slide layout must be a string.")
@@ -625,6 +626,136 @@ def presentation(path, title, authors, slides, *, template, family, zh, theme=No
 
         slide.notes_slide.notes_text_frame.text = notes
         size = 21 * base
+        if layout == "agenda":
+            items = entry.get("items", entry.get("bullets", []))
+            if not 2 <= len(items) <= 8:
+                raise ValueError("Agenda slides need two to eight items.")
+            row_gap = 9 * base
+            row_height = min(61 * base, (limit - y - row_gap * (len(items) - 1)) / len(items))
+            for index, item in enumerate(items):
+                label = item if isinstance(item, str) else item.get("title", "")
+                detail = "" if isinstance(item, str) else item.get("detail", "")
+                top = y + index * (row_height + row_gap)
+                marker = slide.shapes.add_shape(MSO_SHAPE.OVAL, Pt(margin), Pt(top + 4 * base),
+                                                Pt(30 * base), Pt(30 * base))
+                marker.fill.solid()
+                marker.fill.fore_color.rgb = RGBColor.from_string(theme.palette[index % len(theme.palette)][1:])
+                marker.line.fill.background()
+                textbox(slide, f"{index + 1:02d}", margin + 6 * base, top + 10 * base,
+                        22 * base, 13 * base, bold=True, color="#FFFFFF")
+                text_y = textbox(slide, label, margin + 46 * base, top, wide - 46 * base,
+                                 19 * base, bold=True)
+                if detail:
+                    textbox(slide, detail, margin + 46 * base, text_y + 3 * base,
+                            wide - 46 * base, 13 * base, muted=True)
+            continue
+        if layout == "three_column":
+            cards = entry.get("columns", entry.get("cards", []))
+            if len(cards) != 3:
+                raise ValueError("Three-column slides need exactly three column objects.")
+            gap = 14 * base
+            card_width = (wide - 2 * gap) / 3
+            card_height = limit - y
+            for index, content in enumerate(cards):
+                if not isinstance(content, dict):
+                    raise ValueError("Each three-column item must be an object.")
+                x = margin + index * (card_width + gap)
+                box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(y),
+                                             Pt(card_width), Pt(card_height))
+                box.fill.solid()
+                box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+                box.line.color.rgb = RGBColor.from_string(theme.palette[index % len(theme.palette)][1:])
+                inner_x, inner_width = x + 13 * base, card_width - 26 * base
+                card_y = textbox(slide, content.get("heading", content.get("title", "")),
+                                 inner_x, y + 16 * base, inner_width, 19 * base, bold=True) + 10 * base
+                body = content.get("body", content.get("detail"))
+                if body:
+                    card_y = textbox(slide, body, inner_x, card_y, inner_width, 15 * base) + 9 * base
+                for bullet in content.get("bullets", []):
+                    card_y = textbox(slide, "• " + bullet, inner_x, card_y, inner_width,
+                                     14 * base) + 8 * base
+                if card_y > y + card_height - 8 * base:
+                    raise ValueError("Three-column content does not fit. Shorten the text.")
+            continue
+        if layout == "timeline":
+            events = entry.get("events", [])
+            if not 2 <= len(events) <= 8:
+                raise ValueError("Timeline slides need two to eight events.")
+            columns = min(4, len(events))
+            rows = ceil(len(events) / columns)
+            gap_x, gap_y = 14 * base, 22 * base
+            card_width = (wide - gap_x * (columns - 1)) / columns
+            card_height = min(132 * base, (limit - y - gap_y * (rows - 1)) / rows)
+            for index, event in enumerate(events):
+                if not isinstance(event, dict):
+                    raise ValueError("Each timeline event must be an object with date or title.")
+                row, col = divmod(index, columns)
+                x = margin + col * (card_width + gap_x)
+                top = y + row * (card_height + gap_y)
+                if top + card_height > limit:
+                    raise ValueError("Timeline content does not fit. Reduce text or split the slide.")
+                box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(top),
+                                             Pt(card_width), Pt(card_height))
+                box.fill.solid()
+                box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+                box.line.color.rgb = RGBColor.from_string(theme.palette[index % len(theme.palette)][1:])
+                inner_x, inner_width = x + 12 * base, card_width - 24 * base
+                date = event.get("date", event.get("time", ""))
+                event_y = textbox(slide, date, inner_x, top + 12 * base, inner_width,
+                                  13 * base, bold=True, color=theme.accent)
+                event_y = textbox(slide, event.get("title", ""), inner_x, event_y + 5 * base,
+                                  inner_width, 17 * base, bold=True)
+                if event.get("detail"):
+                    textbox(slide, event["detail"], inner_x, event_y + 5 * base,
+                            inner_width, 12 * base, muted=True)
+            continue
+        if layout == "metric":
+            metrics = entry.get("metrics", [])
+            if not 1 <= len(metrics) <= 4:
+                raise ValueError("Metric slides need one to four metric objects.")
+            columns, rows = (1, 1) if len(metrics) == 1 else (2, ceil(len(metrics) / 2))
+            gap_x, gap_y = 18 * base, 14 * base
+            card_width = (wide - gap_x * (columns - 1)) / columns
+            card_height = (limit - y - gap_y * (rows - 1)) / rows
+            for index, metric in enumerate(metrics):
+                if not isinstance(metric, dict) or "value" not in metric:
+                    raise ValueError("Each metric needs a value and may include label, unit and context.")
+                row, col = divmod(index, columns)
+                x, top = margin + col * (card_width + gap_x), y + row * (card_height + gap_y)
+                box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(top),
+                                             Pt(card_width), Pt(card_height))
+                box.fill.solid()
+                box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+                box.line.color.rgb = RGBColor.from_string(theme.secondary[1:])
+                inner_x, inner_width = x + 16 * base, card_width - 32 * base
+                metric_y = textbox(slide, metric.get("label", ""), inner_x, top + 11 * base,
+                                   inner_width, 13 * base, muted=True)
+                value = f"{metric['value']} {metric.get('unit', '')}".strip()
+                metric_y = textbox(slide, value, inner_x, metric_y + 5 * base, inner_width,
+                                   min(34 * base, card_height * 0.30), bold=True, color=theme.primary)
+                if metric.get("context"):
+                    textbox(slide, metric["context"], inner_x, metric_y + 4 * base,
+                            inner_width, 12 * base, muted=True)
+            continue
+        if layout == "takeaway":
+            statement = entry.get("key_result") or entry.get("takeaway")
+            if not statement:
+                raise ValueError("Takeaway slides need key_result or takeaway text.")
+            box_height = min(104 * base, (limit - y) * 0.48)
+            box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(margin), Pt(y),
+                                         Pt(wide), Pt(box_height))
+            box.fill.solid()
+            box.fill.fore_color.rgb = RGBColor.from_string(theme.primary[1:])
+            box.line.fill.background()
+            textbox(slide, statement, margin + 22 * base, y + 18 * base,
+                    wide - 44 * base, 25 * base, bold=True, color="#FFFFFF")
+            y += box_height + 18 * base
+            for bullet in entry.get("bullets", []):
+                y = textbox(slide, "• " + bullet, margin + 8 * base, y, wide - 16 * base,
+                            17 * base) + 9 * base
+                if y > limit:
+                    raise ValueError("Takeaway support points do not fit. Shorten or remove bullets.")
+            continue
         if layout == "result" and entry.get("key_result"):
             result_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(margin), Pt(y), Pt(wide), Pt(74 * base))
             result_box.fill.solid()

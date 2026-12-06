@@ -8,7 +8,7 @@
 
 AI 读取材料，把需求写入任务 JSON 并在本机运行。日常组会和内部展示使用通用学术版式。正式投稿、答辩或会议提交时，请说明目标期刊、学校或会议，AI 再核对当前官方要求。单位、误差含义、文献来源或设备连接关系缺失时，由 AI 集中确认会影响科学表达的问题。可先生成的版面或图件照常交付，未确认项目写入检查报告。
 
-工作站提供“简洁投稿”“现代汇报”“经典学术”三套视觉主题。AI 根据用途自动匹配，也可以在任务顶层写 `theme`，或在单个成果上覆盖主题。PPT 可选章节页、结果页、双栏比较、流程页和总结页；海报可选三栏研究展示、图文摘要和故事叙事版式。省略版式时按内容自动匹配。
+工作站提供“简洁投稿”“现代汇报”“经典学术”三套视觉主题。AI 根据用途自动匹配，也可以在任务顶层写 `theme`，或在单个成果上覆盖主题。PPT 自动生成封面，正文有 12 种版式：普通内容、章节过渡、结果强调、图文并列、双栏比较、流程步骤、总结、目录、三栏卡片、时间线、指标卡片和结论要点。海报有三栏研究展示、图文摘要和故事叙事版式。除普通内容外，PPT 正文版式用每页的 `layout` 明确指定；省略时仍根据内容自动匹配既有类型。
 
 ## 给执行任务的 AI
 
@@ -46,7 +46,7 @@ $python = '.\.local_validation\workbench-env\Scripts\python.exe'
 | `flow` / `roadmap` / `mechanism` / `device` | 提供 `title`、`nodes`、`edges` 和 `source_reference`。节点字段为 `id`、`label`，可指定从 0 起的 `row`、`column`。连线字段为 `from`、`to`，可给出 `label`，并用 `directed: false` 关闭箭头。装置、机制和路线按提供的节点及关系绘制。 |
 | `asset` | 用 `input` 引用 SVG、PNG、JPEG 或 TIFF，再用生成项的 ID 把已有图加入 PPT、海报或组合图。SVG 须自包含，保留 `viewBox`，可用内部 ID 引用。 |
 | `composite` | 用 `figures` 按顺序引用前述图件，`columns` 默认 2。面板标号、图注和来源随组合图导出。 |
-| `ppt` | `slides` 中每页提供 `title`，可给 `bullets`、`notes`、`figures`、`table`。`layout` 可设 `content`、`section`、`result`、`figure_text`、`comparison`、`process` 或 `summary`；省略时从内容判断。图文页在左侧放 1–4 张图、右侧放结论和要点；双栏对比页使用 `left` / `right` 对象，流程页使用 `steps`，结果页可给 `key_result`。默认 16:9，可提供空白 PPTX 母版。 |
+| `ppt` | `slides` 中每页提供 `title`，可给 `bullets`、`notes`、`figures`、`table`。正文 `layout` 可设 `content`、`section`、`result`、`figure_text`、`comparison`、`process`、`summary`、`agenda`、`three_column`、`timeline`、`metric` 或 `takeaway`；省略时从内容判断。目录页用 `items`（字符串或含 `title`/`detail` 的对象）；三栏卡片用恰好 3 个 `columns` 对象（可含 `heading`、`body`、`bullets`）；时间线用 2–8 个 `events`（`date`、`title`、`detail`）；指标卡片用 1–4 个 `metrics`（必须提供有来源的 `value`，可含 `label`、`unit`、`context`）；结论要点页用 `key_result` 或 `takeaway` 加 `bullets`。图文页在左侧放 1–4 张图、右侧放结论和要点；双栏对比页使用 `left` / `right` 对象，流程页使用 `steps`，结果页可给 `key_result`。封面自动生成。默认 16:9，可提供空白 PPTX 母版。 |
 | `poster` | `sections` 中每节有 `heading` 和 `paragraphs`，可用 `figures` 加图。`layout` 可设 `three_column`、`graphical_abstract` 或 `story`；省略时图文摘要标题自动选图文摘要布局，其余默认三栏。竖版故事型将图件纵向排布，横版图文摘要按多列并排。默认 A0 纵版，`size_mm: [420, 297]` 可生成 A3 横版。 |
 
 每个生成项有唯一 `id`。任务顶层 `theme` 可设 `auto`、`submission`、`modern` 或 `classic`；单个成果可覆盖。自动选择根据用途匹配投稿、汇报或经典学术主题。数据图使用 `experiment`、`public` 或 `simulation`，图件还可用 `diagram`、`literature`、`original`、`ai_concept`。无量纲填 `1`，未知单位留空。图件用 `caption` 写用户需要看到的图注。绘图和示意图可指定 `width_mm`。数据图可指定 `text_size_pt`，散点、直方图和热图可指定 `height_mm`，折线类可指定 `panel_height_mm`。
