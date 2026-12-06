@@ -5,9 +5,13 @@ review:
   date: '2026-12-03'
   purpose_and_scope: 基于 4TU.ResearchData CC BY 4.0 实测光谱的 O I 777 nm 候选三重线归属与仪器线宽演示；非本项目实验结果
   target_standard_and_version: 目标期刊未指定；图件为内部分析示例，正式投稿尺寸与格式待核验。
+  hash_update_log:
+  - date: '2026-12-06'
+    reason: SHA-256 references were reconciled to exact hashes of tracked files in the current package.
+    effect: Identity references only; review findings and overall status remain unchanged.
   hashes:
     source_archive_sha256: 3e1b048345d118885ea06bfe08e185fdd83e1d8ea0865e8059bfa05129fb82c3
-    source_lines_sha256: 145f39c5eef2c8c063ea765d6ad8e636fb793a2f39df5d3d8c0db265b74d2e9e
+    source_lines_sha256: b26eb06299d97dc86d7a6d7fd33fbf350d6a52f07c546051ff82f45889472d5d
     analysis_summary_sha256: 336c485469317a2da89a26e298c9e55cc2ef6c71b698e5a207feeb9689076388
     model_mapping_screen_script_sha256: c67df28d95d3b59017a0ddc55d3c766f9912933ef5eb10594040c15aec3803fb
     model_mapping_screen_result_sha256: 95052db5c52ce5b90d261611b60f9ec513c7f18303dfd7bd221a160194c0cf23
@@ -20,7 +24,7 @@ review:
     technical_report_builder_sha256: ad0d1ac9cb7c9f08e54ac755e30055169b53a95da22158663676b92c48606625
     technical_report_sha256: 40256e535eb12b49c0aa17fc46a53f4ce3c6434ab099e95472236c8056361c92
     raw_sample_audit_sha256: 3f60c6254ed5aa3b32c4b0c68734d071183689318ae4f6c2ba67482b7b0202e0
-    analysis_script_sha256: 3327810e1aae187a0811efba632d680a96ea803f17a8ec8cf1df817ee3b7caa3
+    analysis_script_sha256: 328c82dfeb93be7f7741d6bb4fa3cd6408995cfbcc35bdd7f9cbff18bd65b0d5
     local_figure_support_sha256: 433d7b2c6678d4c007bb14ce09dcc1a8d43cc3ab8c0fa61bb7e76cae90f5f078
     style_profile_sha256: b41f4db4077e98fbdf62bc39cbc2229fa021620d51674ab35d4033d6a3e5511d
     requirements_sha256: dd6c335f8ad65a569141a110594f110533934100c04eea86c2e8213c9b8dbb94

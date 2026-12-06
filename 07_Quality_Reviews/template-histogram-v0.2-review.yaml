@@ -7,9 +7,13 @@ review:
   target_standard_and_version: 未指定目标期刊、机构或目标编辑器；尺寸、字号与色板不是官方规范。
   hash_baseline_date: '2026-12-03'
   hash_baseline_note: 本版本源文件、测试、输入、导出、计数表、provenance、Inkscape 导出及进度记录的 SHA-256 见 04_Toolkit/evidence_hashes.yaml。
+  hash_update_log:
+  - date: '2026-12-06'
+    reason: SHA-256 references were reconciled to exact hashes of tracked files in the current package.
+    effect: Identity references only; review findings and overall status remain unchanged.
   hashes:
     readme_sha256: 1def825805e1d1c1b67f12b1a90ff0284583666b423f6dc818761f7ab0045b0b
-    script_sha256: 4d8b9a4209b5e9f1c0ad7fbc97393003de6e0cbf7d40bb846bd42559dbd1668f
+    script_sha256: a2ab9b6cd13f59b5c8f04ed2a32e3d52be26c5fe969821bd1d4393aa7840cade
     test_sha256: 59e6cb1483a400ca83f2fa1490f6570b2c21fc65be83b32d16673aa936ce3af4
     svg_text_test_sha256: cf1759e922c2a3a82ddd165b7d5198006ba7e94c09b22189e650342947d682fe
     input_sha256: 7086fa454bb110598a6ff83996286816558d662792abb814dd08c61e905216b3

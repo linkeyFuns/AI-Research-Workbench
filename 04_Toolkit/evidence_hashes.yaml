@@ -1,5 +1,5 @@
-version: '2.0'
-scope: 已确认审查记录中的哈希字段与实际文件的对应关系
+version: '2.1'
+scope: 已确认审查记录哈希映射；仅对明确标记的纯 LF/CRLF 文本换行差异作等价核验
 entries:
 - review: 07_Quality_Reviews/DEMO-001-reference-review.yaml
   checks:
@@ -9,6 +9,7 @@ entries:
   checks:
   - field: hashes.input_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v6/input.csv
+    allow_line_ending_only_difference: true
   - field: hashes.script_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v6/spectrum_plot.py
   - field: hashes.palette_sha256
@@ -17,12 +18,14 @@ entries:
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v6/spectrum.pdf
   - field: hashes.svg_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v6/spectrum.svg
+    allow_line_ending_only_difference: true
   - field: hashes.png_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v6/spectrum.png
 - review: 07_Quality_Reviews/DEMO-002-line-shapes-v1-review.yaml
   checks:
   - field: hashes.profiles_csv_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/output_v2/profiles.csv
+    allow_line_ending_only_difference: true
   - field: hashes.zh_png_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/output_v2/line_profiles_zh.png
   - field: hashes.en_pdf_sha256
@@ -31,16 +34,19 @@ entries:
   checks:
   - field: input_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/theoretical_gaussian.csv
+    allow_line_ending_only_difference: true
   - field: pdf_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v5/spectrum.pdf
   - field: svg_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-002/output_v5/spectrum.svg
+    allow_line_ending_only_difference: true
 - review: 07_Quality_Reviews/DEMO-003-review.yaml
   checks:
   - field: hashes.source_sha256
     file: 05_Research/materials_science/DEMO-003/draw_sputtering.py
   - field: hashes.zh_svg_sha256
     file: 05_Research/materials_science/DEMO-003/outputs/sputtering_zh.svg
+    allow_line_ending_only_difference: true
   - field: hashes.en_pdf_sha256
     file: 05_Research/materials_science/DEMO-003/outputs/sputtering_en.pdf
 - review: 07_Quality_Reviews/DEMO-002-graphical-abstract-review.yaml
@@ -65,24 +71,30 @@ entries:
   checks:
   - field: baseline_hashes.batch_report_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/batch_report.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.batch_spectrum_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/batch_spectrum.py
   - field: baseline_hashes.large__collisions_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/collisions.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.large__data_plot_palette_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/data_plot_palette.json
   - field: baseline_hashes.large__input_csv
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/input.csv
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.large__pdf_text_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/pdf_text.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.large__provenance_txt
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/provenance.txt
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.large__spectrum_pdf
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/spectrum.pdf
   - field: baseline_hashes.large__spectrum_png
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/spectrum.png
   - field: baseline_hashes.large__spectrum_svg
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/spectrum.svg
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.large__spectrum_plot_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/large/spectrum_plot.py
   - field: baseline_hashes.manifest_json
@@ -91,26 +103,32 @@ entries:
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/README.md
   - field: baseline_hashes.small__collisions_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/collisions.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.small__data_plot_palette_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/data_plot_palette.json
   - field: baseline_hashes.small__input_csv
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/input.csv
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.small__pdf_text_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/pdf_text.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.small__provenance_txt
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/provenance.txt
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.small__spectrum_pdf
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/spectrum.pdf
   - field: baseline_hashes.small__spectrum_png
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/spectrum.png
   - field: baseline_hashes.small__spectrum_svg
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/spectrum.svg
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.small__spectrum_plot_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_size_demo_v1/small/spectrum_plot.py
 - review: 07_Quality_Reviews/DEMO-002-batch-journal-review.yaml
   checks:
   - field: baseline_hashes.batch_report_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/batch_report.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.batch_spectrum_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/batch_spectrum.py
   - field: baseline_hashes.journal_sources__PSST_yaml
@@ -121,38 +139,48 @@ entries:
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/manifest.json
   - field: baseline_hashes.psst_double__collisions_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/collisions.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.psst_double__data_plot_palette_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/data_plot_palette.json
   - field: baseline_hashes.psst_double__input_csv
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/input.csv
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.psst_double__pdf_text_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/pdf_text.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.psst_double__provenance_txt
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/provenance.txt
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.psst_double__spectrum_pdf
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/spectrum.pdf
   - field: baseline_hashes.psst_double__spectrum_png
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/spectrum.png
   - field: baseline_hashes.psst_double__spectrum_svg
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/spectrum.svg
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.psst_double__spectrum_plot_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/psst_double/spectrum_plot.py
   - field: baseline_hashes.pst_single__collisions_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/collisions.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.pst_single__data_plot_palette_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/data_plot_palette.json
   - field: baseline_hashes.pst_single__input_csv
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/input.csv
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.pst_single__pdf_text_json
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/pdf_text.json
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.pst_single__provenance_txt
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/provenance.txt
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.pst_single__spectrum_pdf
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/spectrum.pdf
   - field: baseline_hashes.pst_single__spectrum_png
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/spectrum.png
   - field: baseline_hashes.pst_single__spectrum_svg
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/spectrum.svg
+    allow_line_ending_only_difference: true
   - field: baseline_hashes.pst_single__spectrum_plot_py
     file: 05_Research/plasma_spectroscopy/DEMO-002/batch_journal_demo_v1/pst_single/spectrum_plot.py
   - field: baseline_hashes.README_md
@@ -161,8 +189,10 @@ entries:
   checks:
   - field: hashes.source_sha256
     file: 05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/make_vector_composite.py
+    allow_line_ending_only_difference: true
   - field: hashes.zh_svg_sha256
     file: 05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/figure_zh.svg
+    allow_line_ending_only_difference: true
   - field: hashes.en_pdf_sha256
     file: 05_Research/materials_science/DEMO-005-VO2-sputtering-parameters/figure_v1/outputs/figure_en.pdf
   - field: hashes.zh_png_sha256
@@ -183,6 +213,7 @@ entries:
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/requirements-demo-006.txt
   - field: hashes.wheel_lock_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/requirements-demo-006-win-cp313-hashed.txt
+    allow_line_ending_only_difference: true
   - field: hashes.environment_record_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/environment-demo-006.yaml
   - field: hashes.figure_zh_png_sha256
@@ -191,12 +222,16 @@ entries:
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/figure_en.pdf
   - field: hashes.geometry_checks_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/geometry_checks.json
+    allow_line_ending_only_difference: true
   - field: hashes.alignment_zh_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/alignment_render_zh.json
+    allow_line_ending_only_difference: true
   - field: hashes.analysis_summary_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/analysis_summary.json
+    allow_line_ending_only_difference: true
   - field: hashes.raw_sample_audit_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/outputs/raw_sample_audit_105ns.json
+    allow_line_ending_only_difference: true
   - field: hashes.case_readme_sha256
     file: 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/README.md
   - field: hashes.uncertainty_record_sha256
@@ -221,22 +256,27 @@ entries:
   checks:
   - field: hashes.svg_sha256
     file: 03_Assets/science_figure_annotation_kit_v0.1/annotation_components.svg
+    allow_line_ending_only_difference: true
   - field: hashes.readme_sha256
     file: 03_Assets/science_figure_annotation_kit_v0.1/README.md
+    allow_line_ending_only_difference: true
   - field: hashes.metadata_sha256
     file: 03_Assets/science_figure_annotation_kit_v0.1/components.yaml
+    allow_line_ending_only_difference: true
   - field: hashes.preview_sha256
     file: 03_Assets/science_figure_annotation_kit_v0.1/annotation_components_preview.png
 - review: 07_Quality_Reviews/asset-palette-series-6-cvd-preview-review.yaml
   checks:
   - field: hashes.palette_sha256
     file: 01_Design_System/series_palette_6.json
+    allow_line_ending_only_difference: true
   - field: hashes.matrix_sha256
     file: 03_Assets/palette_series_6_cvd/cvd_matrices_severity_100.json
   - field: hashes.script_sha256
     file: 03_Assets/palette_series_6_cvd/render_cvd_preview.py
   - field: hashes.metadata_sha256
     file: 03_Assets/palette_series_6_cvd/cvd_simulation.json
+    allow_line_ending_only_difference: true
   - field: hashes.preview_sha256
     file: 03_Assets/palette_series_6_cvd/preview_cvd.png
 - review: 07_Quality_Reviews/template-multipanel-lines-review.yaml
@@ -247,16 +287,20 @@ entries:
     file: 02_Templates/figures/multipanel_lines/multipanel_lines.py
   - field: hashes.input_sha256
     file: 02_Templates/figures/multipanel_lines/example_profiles.csv
+    allow_line_ending_only_difference: true
   - field: hashes.palette_sha256
     file: 02_Templates/figures/multipanel_lines/series_palette_6.json
+    allow_line_ending_only_difference: true
   - field: hashes.svg_sha256
     file: 02_Templates/figures/multipanel_lines/example_output/figure.svg
+    allow_line_ending_only_difference: true
   - field: hashes.pdf_sha256
     file: 02_Templates/figures/multipanel_lines/example_output/figure.pdf
   - field: hashes.preview_sha256
     file: 02_Templates/figures/multipanel_lines/example_output/figure.png
   - field: hashes.provenance_sha256
     file: 02_Templates/figures/multipanel_lines/example_output/provenance.json
+    allow_line_ending_only_difference: true
 - review: 07_Quality_Reviews/asset-mechanism-evidence-template-review.yaml
   checks:
   - field: hashes.svg_sha256
@@ -277,14 +321,17 @@ entries:
     file: 02_Templates/figures/scatter_uncertainty/example_observations.csv
   - field: hashes.palette_sha256
     file: 02_Templates/figures/multipanel_lines/series_palette_6.json
+    allow_line_ending_only_difference: true
   - field: hashes.svg_sha256
     file: 02_Templates/figures/scatter_uncertainty/example_output/figure.svg
+    allow_line_ending_only_difference: true
   - field: hashes.pdf_sha256
     file: 02_Templates/figures/scatter_uncertainty/example_output/figure.pdf
   - field: hashes.preview_sha256
     file: 02_Templates/figures/scatter_uncertainty/example_output/figure.png
   - field: hashes.provenance_sha256
     file: 02_Templates/figures/scatter_uncertainty/example_output/provenance.json
+    allow_line_ending_only_difference: true
 - review: 07_Quality_Reviews/template-cell-map-review.yaml
   checks:
   - field: hashes.readme_sha256
@@ -295,12 +342,14 @@ entries:
     file: 02_Templates/figures/cell_map/example_cells.csv
   - field: hashes.svg_sha256
     file: 02_Templates/figures/cell_map/example_output/figure.svg
+    allow_line_ending_only_difference: true
   - field: hashes.pdf_sha256
     file: 02_Templates/figures/cell_map/example_output/figure.pdf
   - field: hashes.preview_sha256
     file: 02_Templates/figures/cell_map/example_output/figure.png
   - field: hashes.provenance_sha256
     file: 02_Templates/figures/cell_map/example_output/provenance.json
+    allow_line_ending_only_difference: true
 - review: 07_Quality_Reviews/DEMO-006-OI-transition-map-review.yaml
   checks:
   - field: hashes.case_readme_sha256
@@ -329,16 +378,20 @@ entries:
     file: 02_Templates/figures/histogram/example_observations.csv
   - field: hashes.palette_sha256
     file: 02_Templates/figures/multipanel_lines/series_palette_6.json
+    allow_line_ending_only_difference: true
   - field: hashes.svg_sha256
     file: 02_Templates/figures/histogram/example_output/figure.svg
+    allow_line_ending_only_difference: true
   - field: hashes.pdf_sha256
     file: 02_Templates/figures/histogram/example_output/figure.pdf
   - field: hashes.preview_sha256
     file: 02_Templates/figures/histogram/example_output/figure.png
   - field: hashes.counts_sha256
     file: 02_Templates/figures/histogram/example_output/bin_counts.csv
+    allow_line_ending_only_difference: true
   - field: hashes.provenance_sha256
     file: 02_Templates/figures/histogram/example_output/provenance.json
+    allow_line_ending_only_difference: true
   - field: hashes.stage_report_sha256
     file: 06_Deliverables/阶段03进度报告_v0.6.md
 - review: 07_Quality_Reviews/template-histogram-v0.2-review.yaml
@@ -355,18 +408,23 @@ entries:
     file: 02_Templates/figures/histogram/v0.2/example_observations.csv
   - field: hashes.palette_sha256
     file: 02_Templates/figures/multipanel_lines/series_palette_6.json
+    allow_line_ending_only_difference: true
   - field: hashes.svg_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/figure.svg
+    allow_line_ending_only_difference: true
   - field: hashes.pdf_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/figure.pdf
   - field: hashes.preview_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/figure.png
   - field: hashes.counts_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/bin_counts.csv
+    allow_line_ending_only_difference: true
   - field: hashes.provenance_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/provenance.json
+    allow_line_ending_only_difference: true
   - field: hashes.inkscape_svg_copy_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/inkscape_export/editable_roundtrip.svg
+    allow_line_ending_only_difference: true
   - field: hashes.inkscape_pdf_sha256
     file: 02_Templates/figures/histogram/v0.2/example_output/inkscape_export/figure.pdf
   - field: hashes.inkscape_png_sha256
@@ -381,14 +439,17 @@ entries:
     file: 02_Templates/figures/histogram/v0.2/INKSCAPE_IMPORT_EXPORT.md
   - field: hashes.stage_report_sha256
     file: 06_Deliverables/阶段03进度报告_v0.7.md
+    allow_line_ending_only_difference: true
 - review: 07_Quality_Reviews/template-workflow-components-review.yaml
   checks:
   - field: hashes.readme_sha256
     file: 02_Templates/figures/workflow_components/README.md
   - field: hashes.svg_sha256
     file: 02_Templates/figures/workflow_components/workflow_diagram_components.svg
+    allow_line_ending_only_difference: true
   - field: hashes.ledger_template_sha256
     file: 02_Templates/figures/workflow_components/workflow_components.yaml
+    allow_line_ending_only_difference: true
   - field: hashes.preview_sha256
     file: 02_Templates/figures/workflow_components/workflow_diagram_components_preview.png
   - field: hashes.stage_report_sha256

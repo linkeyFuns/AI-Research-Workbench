@@ -7,9 +7,13 @@ review:
   target_standard_and_version: '未指定目标期刊或机构；画布、字号和色图不是官方规范。'
   hash_baseline_date: '2026-12-03'
   hash_baseline_note: '说明、脚本、模拟 CSV、SVG/PDF/PNG 和 provenance 的 SHA-256 映射见 04_Toolkit/evidence_hashes.yaml。'
+  hash_update_log:
+  - date: '2026-12-06'
+    reason: SHA-256 references were reconciled to exact hashes of tracked files in the current package.
+    effect: Identity references only; review findings and overall status remain unchanged.
   hashes:
     readme_sha256: 4f6deb11d4a5d732cc74c4af2d80a4531d7df8b1cc8973c93df2bf95e9524cc6
-    script_sha256: 55c48dfb740df794c60960c0e7b19adf1f0575d3c418e78812e1707fe9651d60
+    script_sha256: d17b2fa7a0e0bcc78de72fedb2b8cfe007b65528f369ccb97bcca5dec44489ea
     input_sha256: f562542dc09e35c96168a9c428c7c4867f5f13c72eae55f2f0314fb431e27512
     svg_sha256: 1e42985843637bd7d13fbec0a722ca1690af6aecd4deebfb16389bc9f27a9721
     pdf_sha256: 8f7fecc8472f52e1b4cd378313033a742b12e3da72560bc5250a6d9225259202

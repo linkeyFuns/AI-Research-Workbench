@@ -25,6 +25,8 @@ def run_check(root, name, script):
         return {'name': name, 'status': 'error', 'exit_code': process.returncode,
                 'detail': process.stderr.strip() or process.stdout.strip() or '检查未输出 JSON'}
     status = {0: 'passed', 1: 'findings'}.get(process.returncode, 'error')
+    if process.returncode == 0 and output.get('line_ending_equivalent_count'):
+        status = 'passed_with_line_ending_variants'
     return {'name': name, 'status': status, 'exit_code': process.returncode,
             'report': output, 'stderr': process.stderr.strip()}
 
@@ -39,7 +41,7 @@ def summarize(root, results):
     counts = Counter(str(item.get('overall') or 'unknown') for item in reviews)
     unmapped = None
     hash_checks = hashes.get('report', {}).get('checks')
-    if hashes['status'] == 'passed' and isinstance(hash_checks, list):
+    if hashes['status'] in {'passed', 'passed_with_line_ending_variants'} and isinstance(hash_checks, list):
         mapped = {(root / item['review']).resolve() for item in hash_checks if isinstance(item.get('review'), str)}
         unmapped = []
         for item in reviews:
@@ -56,7 +58,7 @@ def main():
     root = args.root.resolve()
     results = [run_check(root, name, script) for name, script in CHECKS]
     statuses = {item['status'] for item in results}
-    report = {'scope': '审查记录结构及已映射证据摘要，不代替科学或投稿审查',
+    report = {'scope': '审查记录结构及已映射证据摘要；允许的 LF/CRLF 等价项单独报告，不代替科学或投稿审查',
               'summary': summarize(root, results), 'checks': results}
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if 'error' in statuses:
