@@ -47,7 +47,7 @@ $python = '.\.local_validation\workbench-env\Scripts\python.exe'
 | `asset` | 用 `input` 引用 SVG、PNG、JPEG 或 TIFF，再用生成项的 ID 把已有图加入 PPT、海报或组合图。SVG 须自包含，保留 `viewBox`，可用内部 ID 引用。 |
 | `composite` | 用 `figures` 按顺序引用前述图件，`columns` 默认 2。面板标号、图注和来源随组合图导出。 |
 | `ppt` | `slides` 中每页提供 `title`，可给 `bullets`、`notes`、`figures`、`table`。`layout` 可设 `content`、`section`、`result`、`figure_text`、`comparison`、`process` 或 `summary`；省略时从内容判断。图文页在左侧放 1–4 张图、右侧放结论和要点；双栏对比页使用 `left` / `right` 对象，流程页使用 `steps`，结果页可给 `key_result`。默认 16:9，可提供空白 PPTX 母版。 |
-| `poster` | `sections` 中每节有 `heading` 和 `paragraphs`，可用 `figures` 加图。`layout` 可设 `three_column`、`graphical_abstract` 或 `story`；省略时图文摘要标题自动选图文摘要布局，其余默认三栏。默认 A0 纵版，`size_mm: [420, 297]` 可生成 A3 横版。 |
+| `poster` | `sections` 中每节有 `heading` 和 `paragraphs`，可用 `figures` 加图。`layout` 可设 `three_column`、`graphical_abstract` 或 `story`；省略时图文摘要标题自动选图文摘要布局，其余默认三栏。竖版故事型将图件纵向排布，横版图文摘要按多列并排。默认 A0 纵版，`size_mm: [420, 297]` 可生成 A3 横版。 |
 
 每个生成项有唯一 `id`。任务顶层 `theme` 可设 `auto`、`submission`、`modern` 或 `classic`；单个成果可覆盖。自动选择根据用途匹配投稿、汇报或经典学术主题。数据图使用 `experiment`、`public` 或 `simulation`，图件还可用 `diagram`、`literature`、`original`、`ai_concept`。无量纲填 `1`，未知单位留空。图件用 `caption` 写用户需要看到的图注。绘图和示意图可指定 `width_mm`。数据图可指定 `text_size_pt`，散点、直方图和热图可指定 `height_mm`，折线类可指定 `panel_height_mm`。
 

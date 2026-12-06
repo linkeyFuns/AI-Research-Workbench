@@ -460,22 +460,44 @@ def poster(path, title, authors, sections, art, family, width_mm, height_mm, *,
     if art:
         band_gap = 16
         art_top = y + 12
-        art_width = (content_width - band_gap * (len(art) - 1)) / len(art)
+        columns = 1 if layout == "story" and height > width else min(3, len(art))
+        rows = ceil(len(art) / columns)
+        art_width = (content_width - band_gap * (columns - 1)) / columns
         credit_lines = [wrapped(asset.credit, art_width - 6, body_size * 0.79, family) for asset in art]
-        credit_height = sum(len(lines) * body_size * 0.79 * 1.35 + 24 for lines in credit_lines)
         natural_heights = [artwork_height(asset, art_width) for asset in art]
-        available = height - margin - art_top - credit_height
-        scale = min(1, available / sum(natural_heights)) if sum(natural_heights) else 0
-        if available < 45 * len(art) or scale < 0.22:
+        row_heights = [max(natural_heights[index] for index in range(row * columns,
+                                                                    min((row + 1) * columns, len(art))))
+                       for row in range(rows)]
+        credit_font_size = body_size * 0.79
+        row_credit_heights = [max((len(credit_lines[index]) * credit_font_size * 1.35
+                                   for index in range(row * columns,
+                                                      min((row + 1) * columns, len(art)))), default=0)
+                              for row in range(rows)]
+        row_gap = 18
+        available = height - margin - art_top
+        available_images = available - sum(row_credit_heights) - row_gap * rows
+        natural_image_height = sum(row_heights)
+        scale = min(1, available_images / natural_image_height) if natural_image_height else 0
+        if available < 45 * rows or scale < 0.22:
             raise ValueError("Poster figures do not fit. Reduce text or figures, or use a larger page.")
         art_y = art_top
-        for index, asset in enumerate(art):
-            x = margin + index * (art_width + band_gap)
-            row_height = natural_heights[index] * scale
-            artwork_on_svg(root, asset, f"poster{index}-", x, art_y, art_width, row_height)
-            art_y += row_height + 5
-            art_y += svg_lines(root, credit_lines[index], x + 3, art_y, body_size * 0.79,
-                               family, color=theme.muted) + 18
+        for row in range(rows):
+            row_first = row * columns
+            row_last = min(row_first + columns, len(art))
+            rendered_row_height = row_heights[row] * scale
+            for index in range(row_first, row_last):
+                column = index - row_first
+                asset = art[index]
+                asset_width = art_width * scale
+                asset_height = natural_heights[index] * scale
+                x = margin + column * (art_width + band_gap) + (art_width - asset_width) / 2
+                image_y = art_y + (rendered_row_height - asset_height) / 2
+                artwork_on_svg(root, asset, f"poster{index}-", x, image_y,
+                               asset_width, asset_height)
+                svg_lines(root, credit_lines[index], margin + column * (art_width + band_gap) + 3,
+                          art_y + rendered_row_height + 5, credit_font_size,
+                          family, color=theme.muted)
+            art_y += rendered_row_height + row_credit_heights[row] + row_gap
         y = art_y
     if y > height - margin:
         raise ValueError("Poster copy does not fit. Shorten the sections or adjust the aspect ratio.")

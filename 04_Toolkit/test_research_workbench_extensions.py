@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import unittest
 
-from research_layout import (THEMES, poster, presentation, resolve_poster_layout,
+from research_layout import (SVG, THEMES, poster, presentation, resolve_poster_layout,
                              resolve_slide_layout, resolve_theme)
 from research_workbench import SCRIPTS
 from pathlib import Path
@@ -98,6 +98,37 @@ class ThemeSelectionTest(unittest.TestCase):
                 presentation(root / "too_many.pptx", "Too many figures", "Team", [
                     {"title": "Crowded", "layout": "figure_text", "art": [asset] * 5},
                 ], template=None, family="DejaVu Sans", zh=False)
+
+    def test_portrait_story_poster_stacks_figures_in_a_single_column(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            assets = []
+            for index in range(2):
+                path = root / f"figure-{index}.svg"
+                path.write_text(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60" '
+                    'viewBox="0 0 100 60" id="figure"><rect width="100" height="60" fill="#ddeeff"/></svg>',
+                    encoding="utf-8",
+                )
+                assets.append(SimpleNamespace(svg=path, png=None, credit=f"Figure {index + 1}"))
+            output = root / "story.svg"
+            poster(output, "Research story", "Team", [("Question", ["A question."])], assets,
+                   "DejaVu Sans", 841, 1189, layout="story")
+
+            svg = ET.parse(output).getroot()
+            figures = {node.get("id").split("-")[0]: node for node in svg.iter()
+                       if node.tag == f"{{{SVG}}}svg" and node.get("id", "").startswith("poster")}
+            self.assertEqual(set(figures), {"poster0", "poster1"})
+            self.assertEqual(figures["poster0"].get("x"), figures["poster1"].get("x"))
+            self.assertGreater(float(figures["poster1"].get("y")), float(figures["poster0"].get("y")))
+
+            landscape = root / "graphical-abstract.svg"
+            poster(landscape, "Research graphical abstract", "Team", [("Question", ["A question."])],
+                   assets, "DejaVu Sans", 420, 297, layout="graphical_abstract")
+            figures = {node.get("id").split("-")[0]: node for node in ET.parse(landscape).getroot().iter()
+                       if node.tag == f"{{{SVG}}}svg" and node.get("id", "").startswith("poster")}
+            self.assertNotEqual(figures["poster0"].get("x"), figures["poster1"].get("x"))
+            self.assertEqual(figures["poster0"].get("y"), figures["poster1"].get("y"))
 
 
 class ChartFamilyTest(unittest.TestCase):
