@@ -7,6 +7,10 @@ review:
   target_standard_and_version: 未指定目标期刊、机构或目标矢量编辑器；画布尺寸和形状不声称为正式规范。
   hash_baseline_date: '2026-12-03'
   hash_baseline_note: 模板源文件、渲染预览及阶段报告的 SHA-256 由 04_Toolkit/evidence_hashes.yaml 对应核验。
+  hash_update_log:
+  - date: '2026-12-06'
+    reason: Updated the editability status matrix hash after its inventory version advanced to v0.2.
+    effect: Identity reference only; workflow-components review findings and status are unchanged.
   hashes:
     readme_sha256: ecde553457cdce836d9509ab096612077fe53cb0eb55aa7944ec6101ab9cdadc
     svg_sha256: 7bfc7a3114965589a860541d313ec3e23f63800e463d0a7186c39321021a0d04
@@ -14,7 +18,7 @@ review:
     preview_sha256: b2edb7f94a49b35d2a68c2b141e1ac6f7f7cdeddf13656c6303f2f3ecf5a7065
     gui_roundtrip_copy_sha256: d8c1d2670605c853093fe95de48a4de080726a4fc0970e08d6f4c176eb1485d1
     gui_roundtrip_note_sha256: 4ae1e7344cee976e7344254c13389d4b6e3100f9575bdde00466f50cb77679ef
-    editability_status_matrix_sha256: 1bbaa3827c8314d132dbed11e9f0524457d2cea08fad72dc7497b496132ef832
+    editability_status_matrix_sha256: 2f2ef6bc2242f054143a71e8cd21634756490b9aa6ff02bdfc97aa3a389e6e5f
     stage_report_sha256: 309e923fd7c2292688486d41b614dd35aaf896f778426d329989cfae478f7e8b
   dimensions:
     scientific_correctness:

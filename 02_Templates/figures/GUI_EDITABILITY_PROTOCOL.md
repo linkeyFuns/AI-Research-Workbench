@@ -53,6 +53,7 @@ limitations:
 
 - [工作流组件库单副本](workflow_components/GUI_ROUNDTRIP_CHECK_v0.1.md)
 - [直方图 v0.2 模拟输出单副本](histogram/v0.2/GUI_ROUNDTRIP_CHECK_v0.1.md)
+- [多面板共享坐标折线图单副本](multipanel_lines/GUI_ROUNDTRIP_CHECK_v0.1.md)
 - [绘图模板 GUI 可编辑性状态登记](../../06_Deliverables/阶段03可编辑性状态登记_v0.1.md)
 
-多面板、散点、单元边界色图、海报及图文摘要仍按登记逐项执行；不得把已完成的两项结果推广到其他文件。
+散点、单元边界色图、海报及图文摘要仍按登记逐项执行；不得把单个样例的结果推广到其他文件。
