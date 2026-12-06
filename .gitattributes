@@ -1,2 +1,3 @@
+06_Deliverables/verified_artifacts/multipanel_svg_v0.7/*.svg -text
 *.7z filter=lfs diff=lfs merge=lfs -text
 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/source/PSST_Ceppelli_2021_Data/**/*.txt filter=lfs diff=lfs merge=lfs -text
