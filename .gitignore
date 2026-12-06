@@ -1,0 +1,26 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+
+# Common local Python tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local validation output and extracted package snapshots; not repository sources
+/.local_validation/
+/_AI_RWB_EXTRACT_V*/
+
+# Legacy local package-validation snapshots (extracted trees, rebuild ZIPs, and logs)
+/.x/
+/.y/
+
+# File-level exploratory outputs and editor temporaries not listed in the manifest
+/02_Templates/figures/histogram/v0.2/example_output/direct_lock_replay_2026-12-04/histogram.py
+/02_Templates/figures/histogram/v0.2/example_output/direct_lock_replay_2026-12-04/input.csv
+/02_Templates/figures/histogram/v0.2/example_output/direct_lock_replay_2026-12-04/series_palette_6.json
+/02_Templates/figures/multipanel_lines/GUI_VALIDATION_v0.2/generated/figure_gui_roundtrip_v0.3.svg
+/02_Templates/figures/multipanel_lines/GUI_VALIDATION_v0.5/generated/rendered/input.csv
+/02_Templates/figures/scatter_uncertainty/GUI_VALIDATION_v0.1/figure_gui_roundtrip_v0.1.svg.2026_12_03_23_11_47.0.svg
+/02_Templates/figures/scatter_uncertainty/GUI_VALIDATION_v0.2/figure_gui_roundtrip_v0.2.svg.2026_12_03_23_11_47.1.svg
+/02_Templates/tables/GUI_VALIDATION_v0.1/.~lock.EXPERIMENTAL_PARAMETERS_TEMPLATE_gui_roundtrip_v0.1.xlsx#

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "title": "等离子体光谱的理论线形对照",
+  "authors": "工作站演练 · DEMO-002",
+  "purpose": "组会汇报演练",
+  "audience": "等离子体光谱研究组",
+  "language": "zh-CN",
+  "inputs": [
+    {"id": "profiles", "path": "../../05_Research/plasma_spectroscopy/DEMO-002/line_shape_comparison/output_v2/profiles.csv", "source_kind": "simulation", "source_reference": "DEMO-002 理论线形对照，output_v2/profiles.csv"},
+    {"id": "gaussian", "path": "../../05_Research/plasma_spectroscopy/DEMO-002/theoretical_gaussian.csv", "source_kind": "simulation", "source_reference": "DEMO-002 theoretical_gaussian.csv"}
+  ],
+  "outputs": [
+    {"id": "profiles", "type": "multipanel", "input": "profiles", "x_label": "波长偏移 Δλ", "x_unit": "nm", "y_label": "归一化强度", "y_unit": "1", "titles": ["高斯", "洛伦兹", "Voigt"], "caption": "三种理论线形使用共享坐标轴。"},
+    {"id": "gaussian", "type": "line", "input": "gaussian", "x_label": "波长", "x_unit": "nm", "y_label": "归一化强度", "y_unit": "1", "titles": ["理论高斯线形"], "caption": "模拟高斯曲线。"},
+    {
+      "id": "workflow", "type": "flow", "title": "理论曲线比较流程", "source_reference": "DEMO-002 线形对照的输入和方法",
+      "nodes": [{"id": "input", "label": "载入模拟曲线"}, {"id": "axis", "label": "统一坐标与单位"}, {"id": "plot", "label": "并列比较形状", "column": 2, "row": 0}],
+      "edges": [{"from": "input", "to": "axis"}, {"from": "axis", "to": "plot"}]
+    },
+    {
+      "id": "meeting", "type": "ppt", "slides": [
+        {"title": "对照的目的", "bullets": ["在统一坐标轴上查看三种理论线形。", "本例不含实验观测，也不尝试识别物种。"], "notes": "先说明所有曲线均为演练用理论模拟。"},
+        {"title": "共享坐标轴上的线形", "figures": ["profiles"], "notes": "请区分波长偏移与绝对波长。"},
+        {"title": "从输入到对照图", "figures": ["workflow"]}
+      ]
+    },
+    {
+      "id": "poster", "type": "poster", "figures": ["profiles", "workflow"],
+      "sections": [
+        {"heading": "研究问题", "paragraphs": ["在相同坐标轴下，高斯、洛伦兹和 Voigt 理论线形如何呈现？"]},
+        {"heading": "方法", "paragraphs": ["读取 DEMO-002 的归档模拟曲线，保留数值，用共享坐标轴绘图。"]},
+        {"heading": "结果与适用范围", "paragraphs": ["图中可直接比较峰形与翼部。本演练不含测量数据，不能据此判断实验中各展宽机制的贡献。"]},
+        {"heading": "来源", "paragraphs": ["项目 DEMO-002 理论线形对照案例。"]}
+      ]
+    }
+  ]
+}
