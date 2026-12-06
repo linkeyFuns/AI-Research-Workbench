@@ -1,6 +1,6 @@
 ---
 title: SVG 使用 Inkscape CLI 导出工作流
-version: '0.10'
+version: '0.11'
 updated: '2026-12-06'
 status: documented_cli_protocol_batch_script_modified_unverified
 scope: 将已完成的 SVG 直接导出为 PDF 与 PNG；不覆盖源 SVG，不替代工作站样式审计或 GUI 往返
@@ -73,9 +73,9 @@ python -X utf8 04_Toolkit/export_svgs_with_inkscape.py `
 
 JSON 为每个输入记录源文件摘要、PDF/PNG 各自的命令、退出码、输出摘要、标准输出/错误、状态与错误详情，并记录 Inkscape 版本及 Python/平台信息。每个格式独立导出；一种失败不会抹去另一种成功的结果。单文件状态为 `passed`、`partial` 或 `failed`；进程以非零码退出时仍会保留 JSON 报告并返回错误码。`passed` 仅表示命令返回 0、输出文件存在且摘要已计算，不表示页面框、图面或科学内容通过。
 
-2026-12-05 已用固定多面板 v0.6 样本实际运行批量脚本，记录及结果见[批量导出检查记录](../02_Templates/figures/multipanel_lines/GUI_VALIDATION_v0.6/cli_batch_export_v0.2/BATCH_EXPORT_VALIDATION_v0.1.md)和[机器报告](../02_Templates/figures/multipanel_lines/GUI_VALIDATION_v0.6/cli_batch_export_v0.2/batch_export_report.json)。第一轮将 Inkscape 放在含中文的路径下，虽生成文件但 stderr 出现 Fontconfig 路径乱码及 GTK 最近文件写入警告；该轮保留在 `cli_batch_export_v0.1/`，不作为无警告运行。第二轮使用 ASCII 临时路径中的同一官方 Inkscape 1.4.4 x64 归档及隔离配置目录，2 个 SVG 的 PDF/PNG 命令均退出码 0，stderr 为空。两份 PDF 均为单页、页面框 425.197×385.512 pt，提取文本逐字节一致（181 字符）；两份 PNG 均为 1772×1606 px、约 300 dpi，摘要相同，已目视检查完整图面。PDF 文件摘要不同且创建时间元数据相差数秒，不宣称字节相同。以上只验证该输入目录的两张 SVG；不替代字体跨设备兼容、科学内容审查、样式审计或 GUI 往返验证。 v0.10 新增的输出文件名碰撞预检尚未执行样例验证；此前两张图的导出结果不覆盖这一新增分支。
+2026-12-05 本机曾用固定多面板 v0.6 样本运行批量导出，具体报告及输出副本未纳入当前公开仓库和交付清单，故本包不将该历史结果作为可复核证据。复现时应按上方命令在新的输出目录运行，并将输入、报告和输出一并纳入对应案例记录。v0.10 新增的输出文件名碰撞预检尚无本包内可复核的执行记录；此前两张图的导出结果不覆盖这一分支。
 
-2026-12-05 另对 GUI 保存后的 `figure_gui_roundtrip_v0.6.svg` 复跑同一批量脚本，记录见[当前 GUI 副本复核 v0.2](../02_Templates/figures/multipanel_lines/GUI_VALIDATION_v0.6/cli_batch_export_v0.3/BATCH_EXPORT_VALIDATION_v0.2.md)。源图和 GUI 副本的 PDF/PNG 均导出成功，但本轮 stderr 保留 Fontconfig 与 GTK 用户目录警告；PDF 文本差异限于预期的 `[GUI]` 标记，PNG RGB 差异限于标题区域。v0.8 段落所述“PDF 文本相同、PNG 摘要相同、stderr 为空”是 GUI 保存前历史输入的结果，不代表当前 GUI 副本。
+2026-12-05 本机另有 GUI 保存副本的批量导出记录；对应文件未纳入当前公开仓库和交付清单。GUI 编辑、保存、关闭、重开及导出结果只对实际验证的具体副本有效；本段不将本机历史记录外推到本包文件或其他编辑器。
 
 ## 结果判定边界
 
@@ -85,9 +85,6 @@ JSON 为每个输入记录源文件摘要、PDF/PNG 各自的命令、退出码�
 - CLI 导出也不证明 SVG 已在图形界面编辑、保存、关闭并重新打开；GUI 往返按[可编辑性验收流程](../02_Templates/figures/GUI_EDITABILITY_PROTOCOL.md)单独记录。
 - Inkscape 运行时的字体、Fontconfig、用户配置目录或 GTK 警告应保留在复现记录中。警告存在时，不外推字体保真或跨设备兼容性。
 
-## 已有本机实例
+## 本机验证记录范围
 
-- [DEMO-003 双语装置图](../06_Deliverables/阶段08DEMO003_Inkscape_CLI导出回放_v0.1.md)：中英文 SVG 与归档基线逐字节相同；PNG 像素相同；PDF 页面框和提取文字相同但字节不同。
-- [DEMO-003 案例核验器复核](../06_Deliverables/阶段08DEMO003_Inkscape_CLI核验器复核_v0.1.md)：CLI PNG 送入案例现有核验器后通过；该核验器读取归档 QA JSON，没有重新运行外部样式审计。
-- [多面板样本](../06_Deliverables/阶段03多面板Inkscape_CLI导出复核_v0.1.md)：PDF/PNG 导出命令成功；字体与用户配置目录警告仍待跨环境核验。
-- [多面板便携版 CLI 样本](../06_Deliverables/阶段03多面板Inkscape_CLI便携版导出复核_v0.1.md)：从 Inkscape 官方 1.4.4 x64 7z 归档解压，在 Store CLI 返回拒绝访问的本机使用其中 `inkscape.com` 导出 PDF/PNG 成功；PDF 页框、32 个源文本节点及 PNG 尺寸经过检查。Fontconfig 与 GTK 警告仍在，范围仅为此主机和单一样本。
+此前 DEMO-003 和多面板样本的 CLI 导出及 GUI 副本检查记录保存在本机工作区；对应报告和部分输出未纳入当前公开仓库与交付清单。它们不是本包可访问的证据。需要复核时，请按本流程在目标设备上重跑，并把新记录与对应输入、源摘要和输出一并纳入该版本的交付清单。
