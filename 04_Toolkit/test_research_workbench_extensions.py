@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from types import SimpleNamespace
 
 
 class ThemeSelectionTest(unittest.TestCase):
@@ -58,10 +59,45 @@ class ThemeSelectionTest(unittest.TestCase):
     def test_auto_layouts_match_content_and_poster_titles(self):
         self.assertEqual(resolve_slide_layout("auto", {"steps": ["A", "B"]}), "process")
         self.assertEqual(resolve_slide_layout("auto", {"left": {}, "right": {}}), "comparison")
+        self.assertEqual(resolve_slide_layout("auto", {"figures": ["plot"], "bullets": ["Finding"]}), "figure_text")
         self.assertEqual(resolve_slide_layout("auto", {"key_result": "2.4"}), "result")
         self.assertEqual(resolve_slide_layout("auto", {"title": "研究结论"}), "summary")
         self.assertEqual(resolve_poster_layout("auto", "研究图文摘要"), "graphical_abstract")
         self.assertEqual(resolve_poster_layout("auto", "材料科学海报"), "three_column")
+
+    def test_figure_text_layout_keeps_figure_and_takeaways_editable(self):
+        from pptx.enum.shapes import MSO_SHAPE_TYPE
+        from pptx import Presentation as OpenPresentation
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            image_path = root / "figure.png"
+            Image.new("RGB", (900, 600), "#dceef2").save(image_path)
+            asset = SimpleNamespace(credit="Source: simulated", png=image_path)
+            output = root / "figure_text.pptx"
+            presentation(output, "Figure with interpretation", "Research group", [
+                {"title": "Shared-axis comparison", "layout": "figure_text",
+                 "key_result": "Three profiles share one coordinate range.",
+                 "bullets": ["Compare peak width", "Compare wing shape"],
+                 "art": [asset]},
+            ], template=None, family="DejaVu Sans", zh=False)
+
+            deck = OpenPresentation(output)
+            slide = deck.slides[1]
+            texts = " ".join(shape.text.replace("\n", " ") for shape in slide.shapes if shape.has_text_frame)
+            self.assertIn("Three profiles share one coordinate range.", texts)
+            self.assertIn("Compare peak width", texts)
+            self.assertTrue(any(shape.shape_type == MSO_SHAPE_TYPE.PICTURE for shape in slide.shapes))
+            for shape in slide.shapes:
+                self.assertGreaterEqual(shape.left, 0)
+                self.assertGreaterEqual(shape.top, 0)
+                self.assertLessEqual(shape.left + shape.width, deck.slide_width + 1)
+                self.assertLessEqual(shape.top + shape.height, deck.slide_height + 1)
+            with self.assertRaisesRegex(ValueError, "at most four figures"):
+                presentation(root / "too_many.pptx", "Too many figures", "Team", [
+                    {"title": "Crowded", "layout": "figure_text", "art": [asset] * 5},
+                ], template=None, family="DejaVu Sans", zh=False)
 
 
 class ChartFamilyTest(unittest.TestCase):

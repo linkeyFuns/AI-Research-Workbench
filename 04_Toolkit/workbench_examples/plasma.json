@@ -21,7 +21,7 @@
     {
       "id": "meeting", "type": "ppt", "slides": [
         {"title": "研究问题", "layout": "section", "number": "01", "subtitle": "理论线形的共享坐标比较", "notes": "先说明所有曲线均为演练用理论模拟。"},
-        {"title": "共享坐标轴上的线形", "layout": "result", "key_result": "三种理论线形可在同一横纵坐标范围内比较。", "figures": ["profiles"], "notes": "请区分波长偏移与绝对波长。"},
+        {"title": "共享坐标轴上的线形", "layout": "figure_text", "key_result": "三种理论线形可在同一横纵坐标范围内比较。", "bullets": ["比较峰部宽度", "比较两侧翼部形状", "理论曲线不代表实验展宽贡献"], "figures": ["profiles"], "notes": "请区分波长偏移与绝对波长。"},
         {"title": "制作流程", "layout": "process", "steps": ["载入理论曲线", "统一坐标与单位", "并列比较曲线"], "figures": ["workflow"]},
         {"title": "结果边界", "layout": "comparison", "left": {"heading": "可以比较", "bullets": ["曲线形状", "峰部与翼部的相对差别"]}, "right": {"heading": "不能据此判断", "bullets": ["实验物种", "实际展宽机制贡献"]}},
         {"title": "总结", "layout": "summary", "bullets": ["本例展示理论线形的可视化对照。", "后续实验解释需要真实测量数据和独立分析。"]}

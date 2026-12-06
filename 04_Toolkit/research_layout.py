@@ -177,7 +177,7 @@ def svg_save(root, path):
 
 def resolve_slide_layout(name="auto", entry=None):
     entry = entry or {}
-    allowed = {"content", "section", "result", "comparison", "process", "summary"}
+    allowed = {"content", "section", "result", "figure_text", "comparison", "process", "summary"}
     if name not in (None, "", "auto"):
         if not isinstance(name, str):
             raise ValueError("Slide layout must be a string.")
@@ -188,6 +188,8 @@ def resolve_slide_layout(name="auto", entry=None):
         return "process"
     if entry.get("left") is not None and entry.get("right") is not None:
         return "comparison"
+    if entry.get("figures") and (entry.get("bullets") or entry.get("key_result")):
+        return "figure_text"
     if entry.get("key_result"):
         return "result"
     title = str(entry.get("title", ""))
@@ -665,6 +667,70 @@ def presentation(path, title, authors, slides, *, template, family, zh, theme=No
                     arrow.fill.solid()
                     arrow.fill.fore_color.rgb = RGBColor.from_string(theme.accent[1:])
                     arrow.line.fill.background()
+            continue
+        if layout == "figure_text":
+            assets = entry.get("art", [])
+            if not assets:
+                raise ValueError("Figure and text slides need at least one figure.")
+            if len(assets) > 4:
+                raise ValueError("Figure and text slides support at most four figures.")
+            panel_height = limit - y
+            if panel_height < height * 0.36:
+                raise ValueError("Figure and text panels do not fit below the slide title.")
+            gap = 18 * base
+            figure_width = wide * 0.59
+            text_x = margin + figure_width + gap
+            text_width = wide - figure_width - gap
+
+            panel = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(margin), Pt(y),
+                                           Pt(figure_width), Pt(panel_height))
+            panel.fill.solid()
+            panel.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+            panel.line.color.rgb = RGBColor.from_string(theme.secondary[1:])
+            panel_pad = 13 * base
+            columns = min(2, len(assets))
+            rows = ceil(len(assets) / columns)
+            cell_gap = 8 * base
+            cell_width = (figure_width - panel_pad * 2 - cell_gap * (columns - 1)) / columns
+            cell_height = (panel_height - panel_pad * 2 - cell_gap * (rows - 1)) / rows
+            for index, asset in enumerate(assets):
+                if not asset.png:
+                    raise ValueError("Figure and text slides need PNG previews for each figure.")
+                row, column = divmod(index, columns)
+                cell_x = margin + panel_pad + column * (cell_width + cell_gap)
+                cell_y = y + panel_pad + row * (cell_height + cell_gap)
+                with Image.open(asset.png) as image:
+                    scale = min(cell_width / image.width, cell_height / image.height)
+                    image_width, image_height = image.width * scale, image.height * scale
+                slide.shapes.add_picture(str(asset.png),
+                                         Pt(cell_x + (cell_width - image_width) / 2),
+                                         Pt(cell_y + (cell_height - image_height) / 2),
+                                         width=Pt(image_width), height=Pt(image_height))
+
+            text_panel = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(text_x), Pt(y),
+                                                Pt(text_width), Pt(panel_height))
+            text_panel.fill.solid()
+            text_panel.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+            text_panel.line.color.rgb = RGBColor.from_string(theme.secondary[1:])
+            inner_x = text_x + 16 * base
+            inner_width = text_width - 32 * base
+            text_y = y + 18 * base
+            label = "核心结论" if zh else "Key finding"
+            text_y = textbox(slide, label, inner_x, text_y, inner_width, 14 * base,
+                             bold=True, color=theme.accent) + 10 * base
+            if entry.get("key_result"):
+                text_y = textbox(slide, entry["key_result"], inner_x, text_y,
+                                 inner_width, 20 * base, bold=True) + 12 * base
+            for bullet in entry.get("bullets", []):
+                text_y = textbox(slide, "• " + bullet, inner_x, text_y,
+                                 inner_width, 16 * base) + 10 * base
+            for asset in assets:
+                if asset.credit:
+                    credit = wrapped(asset.credit, inner_width, 10 * base, family)
+                    text_y = textbox(slide, "\n".join(credit), inner_x, text_y,
+                                     inner_width, 10 * base, muted=True) + 6 * base
+            if text_y > y + panel_height - 8 * base:
+                raise ValueError("Figure and text content does not fit. Shorten the key result or bullets.")
             continue
         if layout == "summary" and entry.get("bullets"):
             for bullet in entry["bullets"]:
