@@ -81,6 +81,7 @@ def main():
     parser.add_argument("--width-mm", type=float, default=120.0)
     parser.add_argument("--height-mm", type=float, default=92.0)
     parser.add_argument("--text-size-pt", type=float, default=8.0)
+    parser.add_argument("--font-family", help="Optional installed font family for figure labels")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -106,8 +107,9 @@ def main():
         parser.error("color limits must enclose every input value; clipping is not performed")
 
     matplotlib.rcParams.update({
+        "svg.fonttype": "none",
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans"],
+        "font.sans-serif": [args.font_family or "Arial", "DejaVu Sans"],
         "font.size": args.text_size_pt,
         "axes.labelsize": args.text_size_pt,
         "axes.titlesize": args.text_size_pt,
@@ -149,7 +151,8 @@ def main():
         (stage / "input.csv").write_bytes(input_data)
         (stage / "cell_map.py").write_bytes(script_data)
         provenance = {
-            "template": "cell-map-v0.1",
+            "template": "cell-map-v0.2",
+            "svg_text_policy": "svg.fonttype=none; Matplotlib text labels are emitted as editable SVG text elements.",
             "created": date.today().isoformat(),
             "source_kind": args.source_kind,
             "source_reference": args.source_reference,

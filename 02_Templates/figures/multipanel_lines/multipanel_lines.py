@@ -64,6 +64,9 @@ def main():
     parser.add_argument("--width-mm", type=float, default=150.0)
     parser.add_argument("--panel-height-mm", type=float, default=38.0)
     parser.add_argument("--text-size-pt", type=float, default=8.0)
+    parser.add_argument("--font-family", help="Optional installed font family for figure labels")
+    parser.add_argument("--palette-file", type=Path, default=PALETTE_PATH,
+                        help="Optional JSON series palette; defaults to the bundled palette")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -80,7 +83,7 @@ def main():
     try:
         input_data = input_path.read_bytes()
         headers, rows = parse_csv(input_data)
-        palette_data = PALETTE_PATH.read_bytes()
+        palette_data = args.palette_file.read_bytes()
         palette = json.loads(palette_data)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
         parser.error(str(error))
@@ -96,7 +99,7 @@ def main():
     height_mm = 22 + series_count * args.panel_height_mm
     matplotlib.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans"],
+        "font.sans-serif": [args.font_family or "Arial", "DejaVu Sans"],
         "font.size": args.text_size_pt,
         "axes.labelsize": args.text_size_pt,
         "axes.titlesize": args.text_size_pt,

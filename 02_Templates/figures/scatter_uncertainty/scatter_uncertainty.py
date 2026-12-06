@@ -86,6 +86,9 @@ def main():
     parser.add_argument("--width-mm", type=float, default=120.0)
     parser.add_argument("--height-mm", type=float, default=82.0)
     parser.add_argument("--text-size-pt", type=float, default=8.0)
+    parser.add_argument("--font-family", help="Optional installed font family for figure labels")
+    parser.add_argument("--palette-file", type=Path, default=PALETTE_PATH,
+                        help="Optional JSON series palette; defaults to the bundled palette")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -102,7 +105,7 @@ def main():
     try:
         input_data = input_path.read_bytes()
         headers, rows, series_names, has_yerr = parse_csv(input_data)
-        palette_data = PALETTE_PATH.read_bytes()
+        palette_data = args.palette_file.read_bytes()
         palette = json.loads(palette_data)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
         parser.error(str(error))
@@ -115,7 +118,7 @@ def main():
 
     matplotlib.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans"],
+        "font.sans-serif": [args.font_family or "Arial", "DejaVu Sans"],
         "font.size": args.text_size_pt,
         "axes.labelsize": args.text_size_pt,
         "axes.titlesize": args.text_size_pt,
@@ -128,6 +131,7 @@ def main():
         "ytick.direction": "out",
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
+        "svg.fonttype": "none",
     })
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -164,7 +168,7 @@ def main():
         (stage / "scatter_uncertainty.py").write_bytes(script_data)
         (stage / "series_palette_6.json").write_bytes(palette_data)
         provenance = {
-            "template": "scatter-uncertainty-v0.1",
+            "template": "scatter-uncertainty-v0.2",
             "created": date.today().isoformat(),
             "source_kind": args.source_kind,
             "source_reference": args.source_reference,
@@ -188,6 +192,7 @@ def main():
             "transformation": "none; x, y, and supplied yerr magnitudes plotted without sorting, fitting, aggregation, or filtering",
             "size_mm": {"width": args.width_mm, "height": args.height_mm},
             "text_size_pt": args.text_size_pt,
+            "svg_text_policy": "svg.fonttype=none; Matplotlib text labels are emitted as editable SVG text elements.",
             "matplotlib_version": matplotlib.__version__,
         }
         (stage / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

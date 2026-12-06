@@ -2,18 +2,23 @@
   "schema_version": 1,
   "title": "材料科学案例的图件与报告",
   "authors": "工作站演练 · DEMO-003 / DEMO-005",
-  "purpose": "应用演练",
+  "purpose": "材料科学答辩汇报演练",
   "audience": "材料科学研究组",
   "language": "zh-CN",
+  "theme": "auto",
   "inputs": [
     {"id": "points", "path": "../../02_Templates/figures/scatter_uncertainty/example_observations.csv", "source_kind": "simulation", "source_reference": "散点模板示例数据，仅用于测试版式"},
     {"id": "counts", "path": "../../02_Templates/figures/histogram/v0.2/example_observations.csv", "source_kind": "simulation", "source_reference": "直方图模板示例数据，仅用于测试版式"},
-    {"id": "cells", "path": "../../02_Templates/figures/cell_map/example_cells.csv", "source_kind": "simulation", "source_reference": "单元边界色图示例数据，仅用于测试版式"}
+    {"id": "cells", "path": "../../02_Templates/figures/cell_map/example_cells.csv", "source_kind": "simulation", "source_reference": "单元边界色图示例数据，仅用于测试版式"},
+    {"id": "bars", "path": "materials_bar.csv", "source_kind": "simulation", "source_reference": "工作站版式演示数据"}
   ],
   "outputs": [
     {"id": "points", "type": "scatter", "input": "points", "x_label": "示例横轴", "x_unit": "1", "y_label": "示例纵轴", "y_unit": "1", "uncertainty_meaning": "示例输入指定的绘图误差幅度，无实验统计含义", "uncertainty_reference": "scatter_uncertainty/example_observations.csv 的 yerr 字段", "caption": "散点及输入给定的误差棒。"},
     {"id": "counts", "type": "histogram", "input": "counts", "value_label": "示例观测", "value_unit": "1", "bin_edges": [0, 1, 2, 3, 4, 5], "caption": "按等宽区间统计原始计数。"},
     {"id": "cells", "type": "heatmap", "input": "cells", "x_label": "水平位置", "x_unit": "1", "y_label": "竖直位置", "y_unit": "1", "color_label": "模拟值", "color_unit": "1", "color_min": 0, "color_max": 7, "caption": "按给定单元边界绘制色图。"},
+    {"id": "bars", "type": "bar", "input": "bars", "category_label": "处理条件", "category_unit": "1", "value_label": "相对响应", "value_unit": "1", "bar_mode": "grouped", "caption": "分组柱形图版式演示；数据为模拟值。"},
+    {"id": "distribution", "type": "boxplot", "input": "counts", "value_label": "示例观测", "value_unit": "1", "caption": "原始模拟观测的分布摘要。"},
+    {"id": "density", "type": "violin", "input": "counts", "value_label": "示例观测", "value_unit": "1", "caption": "原始模拟观测的分布密度版式。"},
     {
       "id": "device", "type": "device", "title": "磁控溅射气路简图", "source_reference": "DEMO-003 装置示意，仅展示部分部件",
       "nodes": [{"id": "gas", "label": "气体供应"}, {"id": "control", "label": "气体流量控制"}, {"id": "chamber", "label": "溅射腔体", "column": 2, "row": 0}],
@@ -23,11 +28,14 @@
     {
       "id": "meeting", "type": "ppt", "slides": [
         {"title": "公开案例的参数摘录", "table": [["参数", "数值", "来源位置"], ["氩气流量", "100 sccm", "DEMO-005 parameters.csv，Methods"], ["氧气流量", "1.3 sccm", "DEMO-005 parameters.csv，Methods and Table 1"]], "notes": "这些参数来自 DEMO-005 转录的公开文献，和后面的模板模拟数据相互独立。"},
-        {"title": "装置与图件", "figures": ["device", "panels"], "notes": "装置简图不按比例，组合图全部使用模板模拟数据。"}
+        {"title": "装置与图件", "layout": "result", "key_result": "多种图件与装置示意可在同一演示中组合。", "figures": ["device", "panels"], "notes": "装置简图不按比例，组合图全部使用模板模拟数据。"},
+        {"title": "条件对照", "layout": "comparison", "left": {"heading": "公开参数摘录", "bullets": ["气体流量记录有来源位置。", "按表格保留原始记录。"]}, "right": {"heading": "版式模拟数据", "bullets": ["图表使用明确标注的模拟输入。", "不表示薄膜实验结果。"]}},
+        {"title": "成果制作流程", "layout": "process", "steps": [{"title": "整理输入", "detail": "保留来源和单位"}, {"title": "生成图件", "detail": "复用同一任务设置"}, {"title": "组合交付", "detail": "检查版面与可编辑性"}]},
+        {"title": "总结", "layout": "summary", "bullets": ["工作站能把图件复用于 PPT 和海报。", "科学解释仍按原始数据与来源逐项核对。"]}
       ]
     },
     {
-      "id": "poster", "type": "poster", "size_mm": [420, 297], "figures": ["device", "points"],
+      "id": "poster", "type": "poster", "layout": "graphical_abstract", "size_mm": [420, 297], "figures": ["device", "points"],
       "sections": [
         {"heading": "用途", "paragraphs": ["用装置简图和可复用的数据图演示材料科学海报版式。"]},
         {"heading": "来源", "paragraphs": ["装置：项目 DEMO-003。散点：通用散点模板模拟数据。"]},

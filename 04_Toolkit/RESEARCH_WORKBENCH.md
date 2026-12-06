@@ -8,6 +8,8 @@
 
 AI 读取材料，把需求写入任务 JSON 并在本机运行。日常组会和内部展示使用通用学术版式。正式投稿、答辩或会议提交时，请说明目标期刊、学校或会议，AI 再核对当前官方要求。单位、误差含义、文献来源或设备连接关系缺失时，由 AI 集中确认会影响科学表达的问题。可先生成的版面或图件照常交付，未确认项目写入检查报告。
 
+工作站提供“简洁投稿”“现代汇报”“经典学术”三套视觉主题。AI 根据用途自动匹配，也可以在任务顶层写 `theme`，或在单个成果上覆盖主题。PPT 可选章节页、结果页、双栏比较、流程页和总结页；海报可选三栏研究展示、图文摘要和故事叙事版式。省略版式时按内容自动匹配。
+
 ## 给执行任务的 AI
 
 1. 用 [项目总指令](../PROJECT_INSTRUCTIONS.md) 和 [科研绘图规范](../SCIENTIFIC_FIGURE_STANDARD.md) 处理用户材料。需要整列重排或从 Excel 导出时，保留来源文件，另存准备给绘图器的 UTF-8 CSV，并将转换记录在 `source_note`。
@@ -39,21 +41,23 @@ $python = '.\.local_validation\workbench-env\Scripts\python.exe'
 | `scatter` | `input` 引用 `series,x,y[,yerr]` CSV。提供 x/y 的名字与单位。有误差列时提供 `uncertainty_meaning` 和 `uncertainty_reference`。 |
 | `histogram` | `input` 引用 `series,value` CSV。提供 `bin_edges` 等宽区间边界，以及 `value_label`、`value_unit`。 |
 | `heatmap` | `input` 引用 `x_left,x_right,y_bottom,y_top,value` CSV。提供 x/y/color 的名字和单位，以及 `color_min`、`color_max`。 |
+| `bar` | `input` 引用宽表 CSV：第一列为类别，其余一到六列为系列数值。提供 `category_label`、`category_unit`、`value_label`、`value_unit`；`bar_mode` 可设 `grouped` 或 `stacked`。原值直接绘制，不自动求均值或汇总。 |
+| `boxplot` / `violin` | `input` 引用 `series,value` 原始观测 CSV。提供 `value_label`、`value_unit`。箱线图显示中位数、四分位数和离群点；小提琴图显示核密度、中位数和输入观测点。 |
 | `flow` / `roadmap` / `mechanism` / `device` | 提供 `title`、`nodes`、`edges` 和 `source_reference`。节点字段为 `id`、`label`，可指定从 0 起的 `row`、`column`。连线字段为 `from`、`to`，可给出 `label`，并用 `directed: false` 关闭箭头。装置、机制和路线按提供的节点及关系绘制。 |
 | `asset` | 用 `input` 引用 SVG、PNG、JPEG 或 TIFF，再用生成项的 ID 把已有图加入 PPT、海报或组合图。SVG 须自包含，保留 `viewBox`，可用内部 ID 引用。 |
 | `composite` | 用 `figures` 按顺序引用前述图件，`columns` 默认 2。面板标号、图注和来源随组合图导出。 |
-| `ppt` | `slides` 中每页提供 `title`，可给 `bullets`、`notes`、`figures`、`table`。表格为字符串二维数组，首行列标题。默认 16:9，可提供 `template` 引用具有空白布局、未放置幻灯片的 PPTX。保留母版画布、主题和背景。 |
-| `poster` | `sections` 中每节有 `heading` 和 `paragraphs`，可用 `figures` 加图。默认 A0 纵版，`size_mm: [420, 297]` 可生成 A3 横版。PNG 预览默认 96 dpi，可设 `preview_dpi`。 |
+| `ppt` | `slides` 中每页提供 `title`，可给 `bullets`、`notes`、`figures`、`table`。`layout` 可设 `content`、`section`、`result`、`comparison`、`process` 或 `summary`；省略时从内容判断。双栏页使用 `left` / `right` 对象，流程页使用 `steps`，结果页可给 `key_result`。默认 16:9，可提供空白 PPTX 母版。 |
+| `poster` | `sections` 中每节有 `heading` 和 `paragraphs`，可用 `figures` 加图。`layout` 可设 `three_column`、`graphical_abstract` 或 `story`；省略时图文摘要标题自动选图文摘要布局，其余默认三栏。默认 A0 纵版，`size_mm: [420, 297]` 可生成 A3 横版。 |
 
-每个生成项有唯一 `id`。数据图使用 `experiment`、`public` 或 `simulation`，图件还可用 `diagram`、`literature`、`original`、`ai_concept`。无量纲填 `1`，未知单位留空。图件用 `caption` 写用户需要看到的图注。绘图和示意图可指定 `width_mm`。数据图可指定 `text_size_pt`，散点、直方图和热图可指定 `height_mm`，折线类可指定 `panel_height_mm`。
+每个生成项有唯一 `id`。任务顶层 `theme` 可设 `auto`、`submission`、`modern` 或 `classic`；单个成果可覆盖。自动选择根据用途匹配投稿、汇报或经典学术主题。数据图使用 `experiment`、`public` 或 `simulation`，图件还可用 `diagram`、`literature`、`original`、`ai_concept`。无量纲填 `1`，未知单位留空。图件用 `caption` 写用户需要看到的图注。绘图和示意图可指定 `width_mm`。数据图可指定 `text_size_pt`，散点、直方图和热图可指定 `height_mm`，折线类可指定 `panel_height_mm`。
 
 指定期刊、机构或会议时，`target` 填 `name`、`official_url`、`checked_on`（ISO 日期）、已核对的 `requirements`，以及适用的 `figure_width_mm`、`poster_size_mm`。程序会采用尺寸默认值并报告不一致。其他要求由 AI 按来源逐项检查。未查到适用规则时可只记录名称，交付记录保留待核验状态。
 
 ## 示例与输出
 
 - [光谱示例](workbench_examples/plasma.json)使用仓库中的理论线形，生成中文数据图、流程图、组会 PPT 和 A0 海报。
-- [材料示例](workbench_examples/materials.json)使用公开材料案例的装置简图和参数摘录，另用明确标明的模拟数据演示散点、直方图、热图和组合图。
+- [材料示例](workbench_examples/materials.json)使用公开材料案例的装置简图和参数摘录，另用明确标明的模拟数据演示散点、柱形图、直方图、箱线图、小提琴图、热图和组合图。
 
 每次生成保留 `task.json`、`inputs/` 输入副本和摘要、`outputs/` 可编辑源及导出文件，以及 `report.md` 和 `report.json`。状态 `generated` 表示文件已生成，`draft` 表示有待确认项，`partial` 表示部分成果或格式未生成，`failed` 表示生成失败。进入正式科研用途前，依据本次具体成果完成 [质量审查](../QUALITY_CONTROL.md)。
 
-端到端复核命令为 `python -m unittest discover -s 04_Toolkit -p test_research_workbench.py -v`。两个用例覆盖跨成果共用同一图件、替换数据、保留原版、缺失误差定义及来源时的部分交付。首轮本机检查还用 LibreOffice Impress 渲染了两份编辑后的 PPTX，并用 Inkscape 命令行保存和重新读取了一份海报编辑副本。PDF 实测海报尺寸分别为 841 × 1189 mm 和 420 × 297 mm。
+端到端复核命令为 `python -m unittest discover -s 04_Toolkit -p test_research_workbench.py -v`。测试覆盖跨成果共用图件、数据替换、缺失来源时的部分交付、图表家族、三套主题，以及 PPT 页面结构和 SVG 海报版式。

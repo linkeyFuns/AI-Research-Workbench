@@ -31,7 +31,11 @@ class WorkbenchTest(unittest.TestCase):
             raise unittest.SkipTest("python-pptx is required for end-to-end export.") from exc
 
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
+        # Keep generated artifacts inside the checkout so sandboxed Windows runs
+        # can exercise Inkscape and the staged output-directory rename.
+        validation_root = ROOT / ".local_validation"
+        validation_root.mkdir(exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(dir=validation_root)
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
 
@@ -51,8 +55,20 @@ class WorkbenchTest(unittest.TestCase):
         materials, materials_report = self.run_task(EXAMPLES / "materials.json", "materials")
         self.assertEqual(plasma_report["status"], "generated")
         self.assertEqual(materials_report["status"], "generated")
+        self.assertEqual(plasma_report["design"]["theme"], "modern")
+        self.assertEqual(materials_report["design"]["theme"], "modern")
+        plasma_outputs = {entry["id"]: entry for entry in plasma_report["outputs"]}
+        materials_outputs = {entry["id"]: entry for entry in materials_report["outputs"]}
+        self.assertEqual(plasma_outputs["poster"]["layout"], "story")
+        self.assertIn("process", plasma_outputs["meeting"]["layouts"])
+        self.assertEqual(materials_outputs["poster"]["layout"], "graphical_abstract")
+        self.assertIn("comparison", materials_outputs["meeting"]["layouts"])
+        for chart in ("bars", "distribution", "density"):
+            self.assertEqual(materials_outputs[chart]["status"], "generated")
+            self.assertTrue((materials / f"outputs/{chart}/figure.svg").is_file())
         for delivery, dimensions in ((plasma, (841, 1189)), (materials, (420, 297))):
             svg = ET.parse(delivery / "outputs/poster/poster.svg").getroot()
+            self.assertEqual(svg.get("data-theme"), "modern")
             self.assertEqual([svg.get("width"), svg.get("height")], [f"{value}mm" for value in dimensions])
             self.assertGreater(len(list(svg.iter(f"{{{SVG}}}text"))), 4)
             self.assertTrue((delivery / "outputs/poster/poster.pdf").is_file())
@@ -60,8 +76,18 @@ class WorkbenchTest(unittest.TestCase):
             self.assertGreaterEqual(len(deck.slides), 4)
             self.assertTrue(any(shape.has_text_frame and shape.text for slide in deck.slides for shape in slide.shapes))
             self.assertTrue(any(slide.has_notes_slide and slide.notes_slide.notes_text_frame.text for slide in deck.slides))
+            for slide in deck.slides:
+                for shape in slide.shapes:
+                    self.assertGreaterEqual(shape.left, 0)
+                    self.assertGreaterEqual(shape.top, 0)
+                    self.assertLessEqual(shape.left + shape.width, deck.slide_width + 1)
+                    self.assertLessEqual(shape.top + shape.height, deck.slide_height + 1)
             if delivery == materials:
                 self.assertTrue(any(shape.has_table for slide in deck.slides for shape in slide.shapes))
+        plasma_deck = Presentation(plasma / "outputs/meeting/presentation.pptx")
+        section_title = next(shape for shape in plasma_deck.slides[1].shapes
+                             if shape.has_text_frame and shape.text == "研究问题")
+        self.assertEqual(str(section_title.text_frame.paragraphs[0].font.color.rgb), "FFFFFF")
         old_plot = plasma / "outputs/profiles/figure.png"
         old_plot_hash = file_digest(old_plot)
         old_input = plasma / "inputs/profiles.csv"

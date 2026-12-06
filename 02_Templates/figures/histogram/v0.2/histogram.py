@@ -109,6 +109,9 @@ def main():
     parser.add_argument("--width-mm", type=float, default=120.0)
     parser.add_argument("--height-mm", type=float, default=82.0)
     parser.add_argument("--text-size-pt", type=float, default=8.0)
+    parser.add_argument("--font-family", help="Optional installed font family for figure labels")
+    parser.add_argument("--palette-file", type=Path, default=PALETTE_PATH,
+                        help="Optional JSON series palette; defaults to the bundled palette")
     args = parser.parse_args()
 
     input_path, output_path = args.input.resolve(), args.out.resolve()
@@ -127,7 +130,7 @@ def main():
         input_data = input_path.read_bytes()
         headers, rows, series_names = parse_csv(input_data)
         edges = parse_bin_edges(args.bin_edges)
-        palette_data = PALETTE_PATH.read_bytes()
+        palette_data = args.palette_file.read_bytes()
         palette = json.loads(palette_data)
         counts_by_series = {}
         for name in series_names:
@@ -138,7 +141,7 @@ def main():
 
     matplotlib.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans"],
+        "font.sans-serif": [args.font_family or "Arial", "DejaVu Sans"],
         "font.size": args.text_size_pt,
         "axes.labelsize": args.text_size_pt,
         "axes.titlesize": args.text_size_pt,

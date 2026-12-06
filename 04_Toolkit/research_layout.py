@@ -21,6 +21,62 @@ CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 
 @dataclass(frozen=True)
+class Theme:
+    name: str
+    label: str
+    primary: str
+    accent: str
+    secondary: str
+    ink: str
+    muted: str
+    surface: str
+    background: str
+    palette: tuple[str, ...]
+    cmap: str
+
+
+THEMES = {
+    "submission": Theme(
+        "submission", "简洁投稿", "#24476B", "#148A8A", "#71849A", "#202A35", "#596674",
+        "#F1F5F8", "#FFFFFF", ("#24476B", "#148A8A", "#B36B32", "#6F5A91", "#75823B", "#527C91"), "cividis",
+    ),
+    "modern": Theme(
+        "modern", "现代汇报", "#176B87", "#E76F51", "#2A9D8F", "#17313B", "#536A72",
+        "#EDF6F5", "#FFFFFF", ("#176B87", "#E76F51", "#2A9D8F", "#735DA8", "#D49A26", "#547A54"), "viridis",
+    ),
+    "classic": Theme(
+        "classic", "经典学术", "#2D4F70", "#B68D40", "#5B738A", "#202020", "#505050",
+        "#F0F4F7", "#FFFFFF", ("#204A70", "#B45F22", "#167A70", "#79568C", "#A47C18", "#526777"), "plasma",
+    ),
+}
+
+
+def resolve_theme(name="auto", purpose=""):
+    """Pick a reusable theme from the request purpose, unless one is explicit."""
+    aliases = {
+        "简洁投稿": "submission", "投稿": "submission", "journal": "submission", "submission": "submission",
+        "现代汇报": "modern", "汇报": "modern", "现代": "modern", "modern": "modern", "presentation": "modern",
+        "经典学术": "classic", "学术": "classic", "classic": "classic",
+    }
+    if name is None:
+        name = "auto"
+    if not isinstance(name, str):
+        raise ValueError("Theme must be a string: auto, submission, modern, or classic.")
+    name = name.strip().lower()
+    if name != "auto":
+        selected = aliases.get(name)
+        if selected is None:
+            raise ValueError(f"Unknown theme: {name}. Choose auto, submission, modern, or classic.")
+        return THEMES[selected]
+    text = str(purpose).lower()
+    if any(token in text for token in ("投稿", "期刊", "论文", "journal", "manuscript", "publication")):
+        return THEMES["submission"]
+    if any(token in text for token in ("组会", "汇报", "答辩", "会议", "presentation", "meeting", "defense", "conference")):
+        return THEMES["modern"]
+    return THEMES["classic"]
+
+
+@dataclass(frozen=True)
 class Artwork:
     svg: Path | None
     png: Path | None
@@ -94,13 +150,15 @@ def part(parent, tag, **attributes):
     return ET.SubElement(parent, f"{{{SVG}}}{tag}", {key.replace("_", "-"): str(value) for key, value in attributes.items()})
 
 
-def canvas(width, height, physical_width=None, physical_height=None):
+def canvas(width, height, physical_width=None, physical_height=None, *, theme=None):
+    theme = theme or THEMES["classic"]
     root = ET.Element(f"{{{SVG}}}svg", {
         "viewBox": f"0 0 {width} {height}",
         "width": f"{physical_width:g}mm" if physical_width else str(width),
         "height": f"{physical_height:g}mm" if physical_height else str(height),
+        "data-theme": theme.name,
     })
-    part(root, "rect", width=width, height=height, fill="white")
+    part(root, "rect", width=width, height=height, fill=theme.background)
     return root
 
 
@@ -115,6 +173,40 @@ def svg_lines(parent, lines, x, y, size, family, *, bold=False, color=INK, ancho
 
 def svg_save(root, path):
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def resolve_slide_layout(name="auto", entry=None):
+    entry = entry or {}
+    allowed = {"content", "section", "result", "comparison", "process", "summary"}
+    if name not in (None, "", "auto"):
+        if not isinstance(name, str):
+            raise ValueError("Slide layout must be a string.")
+        if name not in allowed:
+            raise ValueError(f"Unknown slide layout: {name}")
+        return name
+    if entry.get("steps"):
+        return "process"
+    if entry.get("left") is not None and entry.get("right") is not None:
+        return "comparison"
+    if entry.get("key_result"):
+        return "result"
+    title = str(entry.get("title", ""))
+    if any(token in title for token in ("总结", "结论", "Summary", "Conclusion")):
+        return "summary"
+    return "content"
+
+
+def resolve_poster_layout(name="auto", title=""):
+    aliases = {"classic_three_column": "three_column", "classic": "three_column"}
+    allowed = {"three_column", "graphical_abstract", "story"}
+    if name in (None, "", "auto"):
+        return "graphical_abstract" if any(token in str(title).lower() for token in ("图文摘要", "graphical abstract")) else "three_column"
+    if not isinstance(name, str):
+        raise ValueError("Poster layout must be a string.")
+    name = aliases.get(name, name)
+    if name not in allowed:
+        raise ValueError(f"Unknown poster layout: {name}")
+    return name
 
 
 def embed_svg(parent, source, prefix, x, y, width, height):
@@ -185,7 +277,8 @@ def artwork_height(asset, width):
     return 65
 
 
-def diagram(path, kind, title, nodes, edges, family, width_mm):
+def diagram(path, kind, title, nodes, edges, family, width_mm, *, theme=None):
+    theme = theme or THEMES["classic"]
     if not nodes or len({node["id"] for node in nodes}) != len(nodes):
         raise ValueError("Diagram nodes must have distinct IDs")
     columns = max(1, min(3, ceil(len(nodes) ** 0.5)))
@@ -210,12 +303,12 @@ def diagram(path, kind, title, nodes, edges, family, width_mm):
     box_height = max(62, 24 + max(map(len, labels.values())) * 24)
     spacing = box_height + 76
     height = top + max_row * spacing + box_height + 37
-    root = canvas(width, height, width_mm, width_mm * height / width)
+    root = canvas(width, height, width_mm, width_mm * height / width, theme=theme)
     part(root, "title").text = title
-    svg_lines(root, headings, 18, 9, 20, family, bold=True, color=BLUE)
+    svg_lines(root, headings, 18, 9, 20, family, bold=True, color=theme.primary)
     defs = part(root, "defs")
     arrow = part(defs, "marker", id="arrow", markerWidth=9, markerHeight=9, refX=7, refY=4.5, orient="auto")
-    part(arrow, "path", d="M0,0 L8,4.5 L0,9 z", fill=BLUE)
+    part(arrow, "path", d="M0,0 L8,4.5 L0,9 z", fill=theme.primary)
     points = {key: (137.5 + col * 290, top + box_height / 2 + row * spacing) for key, (col, row) in slots.items()}
     for edge in edges:
         x, y = points[edge["from"]]
@@ -224,26 +317,27 @@ def diagram(path, kind, title, nodes, edges, family, width_mm):
         fraction = min(106 / abs(dx) if dx else float("inf"), (box_height / 2) / abs(dy) if dy else float("inf"))
         attrs = {"marker_end": "url(#arrow)"} if edge.get("directed", True) else {}
         part(root, "line", x1=x + dx * fraction, y1=y + dy * fraction,
-             x2=tx - dx * fraction, y2=ty - dy * fraction, stroke=BLUE, stroke_width=1.5, **attrs)
+             x2=tx - dx * fraction, y2=ty - dy * fraction, stroke=theme.primary, stroke_width=1.5, **attrs)
         if edge.get("label"):
             lines = wrapped(edge["label"], 74 if y == ty else 150, 11, family)
             label_x = (x + tx) / 2 + (13 if x == tx else 0)
             label_y = (y + ty) / 2 - len(lines) * 15 - 3
             back_width = 80 if y == ty else 156
             part(root, "rect", x=label_x if x == tx else label_x - back_width / 2,
-                 y=label_y, width=back_width, height=len(lines) * 15, fill="white")
+                 y=label_y, width=back_width, height=len(lines) * 15, fill=theme.background)
             svg_lines(root, lines, label_x, label_y, 11, family, anchor="start" if x == tx else "middle")
     for node in nodes:
         x, y = points[node["id"]]
         radius = 0 if kind == "device" else 7
         part(root, "rect", x=x - 106, y=y - box_height / 2, width=212, height=box_height,
-             rx=radius, fill=PALE, stroke=BLUE, stroke_width=1.5)
+             rx=radius, fill=theme.surface, stroke=theme.primary, stroke_width=1.5)
         lines = labels[node["id"]]
         svg_lines(root, lines, x, y - len(lines) * 17 * 1.35 / 2, 17, family, anchor="middle")
     svg_save(root, path)
 
 
-def composite(path, assets, family, width_mm, columns):
+def composite(path, assets, family, width_mm, columns, *, theme=None):
+    theme = theme or THEMES["classic"]
     if not assets or type(columns) is not int or not 1 <= columns <= 3:
         raise ValueError("Combination figures need panel IDs and one to three columns")
     columns = min(columns, len(assets))
@@ -253,60 +347,140 @@ def composite(path, assets, family, width_mm, columns):
             for start in range(0, len(assets), columns)]
     row_heights = [panel_height + 49 + 17 * count for count in rows]
     height = sum(row_heights) + margin * 2
-    root = canvas(width, height, width_mm, width_mm * height / width)
+    root = canvas(width, height, width_mm, width_mm * height / width, theme=theme)
     for index, asset in enumerate(assets):
         row, col = divmod(index, columns)
         x, y = margin + col * cell, margin + sum(row_heights[:row])
         label = chr(ord("A") + index) if index < 26 else str(index + 1)
-        svg_lines(root, [label], x + 7, y, 18, family, bold=True, color=BLUE)
+        part(root, "rect", x=x, y=y + 21, width=cell - 6, height=panel_height + 10,
+             rx=8, fill=theme.surface, stroke=theme.secondary, stroke_width=1)
+        svg_lines(root, [label], x + 7, y, 18, family, bold=True, color=theme.accent)
         artwork_on_svg(root, asset, f"panel{index}-", x + 7, y + 28, cell - 18, panel_height)
         svg_lines(root, captions[index], x + 7, y + panel_height + 33, 12, family)
     svg_save(root, path)
 
 
-def poster(path, title, authors, sections, art, family, width_mm, height_mm, *, font_scale=1):
-    width, height, margin = 1000, round(height_mm / width_mm * 1000), 54
-    root = canvas(width, height, width_mm, height_mm)
+def poster(path, title, authors, sections, art, family, width_mm, height_mm, *,
+           font_scale=1, layout="auto", theme=None):
+    theme = theme or THEMES["classic"]
+    layout = resolve_poster_layout(layout, title)
+    width, height, margin = 1000, round(height_mm / width_mm * 1000), 48
+    root = canvas(width, height, width_mm, height_mm, theme=theme)
+    root.set("data-layout", layout)
     part(root, "title").text = title
     content_width = width - 2 * margin
     title_size, heading_size, body_size = (size * font_scale for size in (38, 22, 16))
+    title_lines = wrapped(title, content_width - 28, title_size, family, True)
+    title_height = len(title_lines) * title_size * 1.35
+    author_lines = wrapped(authors, content_width - 28, body_size * 0.92, family) if authors else []
+    author_height = len(author_lines) * body_size * 0.92 * 1.35
+    header_height = margin + title_height + author_height + 48
+    if theme.name == "modern":
+        part(root, "rect", x=0, y=0, width=width, height=header_height, fill=theme.primary)
+        title_color, author_color = "#FFFFFF", "#E4F0F2"
+    else:
+        part(root, "rect", x=margin, y=margin - 9, width=9, height=header_height - margin + 10,
+             rx=4, fill=theme.accent)
+        title_color, author_color = theme.primary, theme.muted
     y = margin
-    y += svg_lines(root, wrapped(title, content_width, title_size, family, True), margin, y, title_size, family, bold=True, color=BLUE) + 12
-    if authors:
-        y += svg_lines(root, wrapped(authors, content_width, body_size, family), margin, y, body_size, family, color=MUTED) + 12
-    part(root, "line", x1=margin, x2=width - margin, y1=y, y2=y, stroke=BLUE, stroke_width=3)
-    y += 26
-    content_top = y
-    step = 16
-    text_width = content_width if not art else content_width * 0.42
-    for heading, paragraphs in sections:
-        y += svg_lines(root, wrapped(heading, text_width, heading_size, family, True), margin, y, heading_size, family, bold=True, color=BLUE) + 5
-        for paragraph in paragraphs:
-            y += svg_lines(root, wrapped(paragraph, text_width, body_size, family), margin, y, body_size, family) + 6
-        y += step
+    y += svg_lines(root, title_lines, margin + (18 if theme.name != "modern" else 0), y,
+                   title_size, family, bold=True, color=title_color) + 7
+    if author_lines:
+        y += svg_lines(root, author_lines, margin + (18 if theme.name != "modern" else 0), y,
+                       body_size * 0.92, family, color=author_color) + 7
+    part(root, "line", x1=margin, x2=width - margin, y1=y, y2=y,
+         stroke=theme.accent if theme.name == "modern" else theme.primary, stroke_width=3)
+    content_top = y + 24
+
+    def section_card(x, top, card_width, heading, paragraphs, index, *, compact=False):
+        pad = 15 if compact else 19
+        hsize = heading_size * (0.94 if compact else 1)
+        psize = body_size * (0.91 if compact else 1)
+        head_lines = wrapped(heading, card_width - 2 * pad, hsize, family, True)
+        body = [line for paragraph in paragraphs
+                for line in wrapped(paragraph, card_width - 2 * pad, psize, family)]
+        card_height = pad * 2 + len(head_lines) * hsize * 1.35 + 8 + len(body) * psize * 1.35
+        part(root, "rect", x=x, y=top, width=card_width, height=card_height, rx=10,
+             fill=theme.surface, stroke=theme.secondary, stroke_width=1)
+        part(root, "rect", x=x, y=top, width=card_width, height=8, rx=4, fill=theme.palette[index % len(theme.palette)])
+        text_y = top + pad
+        text_y += svg_lines(root, head_lines, x + pad, text_y, hsize, family, bold=True, color=theme.primary) + 5
+        if body:
+            svg_lines(root, body, x + pad, text_y, psize, family, color=theme.ink)
+        return card_height
+
+    if layout == "graphical_abstract":
+        count = max(1, len(sections))
+        columns = min(4, count)
+        gap = 20
+        card_width = (content_width - (columns - 1) * gap) / columns
+        groups = [sections[index::columns] for index in range(columns)]
+        row_cards = []
+        for col, group in enumerate(groups):
+            x = margin + col * (card_width + gap)
+            col_y = content_top
+            for row, (heading, paragraphs) in enumerate(group):
+                card_height = section_card(x, col_y, card_width, heading, paragraphs, col + row, compact=True)
+                col_y += card_height + 15
+            row_cards.append(col_y - content_top)
+            if col < columns - 1:
+                svg_lines(root, ["→"], x + card_width + 2, content_top + 25, 18, family,
+                          bold=True, color=theme.accent, anchor="middle")
+        y = content_top + max(row_cards, default=0)
+    elif layout == "three_column":
+        gap = 18
+        card_width = (content_width - 2 * gap) / 3
+        groups = [sections[index::3] for index in range(3)]
+        bottoms = []
+        for col, group in enumerate(groups):
+            x = margin + col * (card_width + gap)
+            col_y = content_top
+            for index, (heading, paragraphs) in enumerate(group):
+                card_height = section_card(x, col_y, card_width, heading, paragraphs, col + index)
+                col_y += card_height + 16
+            bottoms.append(col_y)
+        y = max(bottoms, default=content_top)
+    else:  # narrative story layout
+        gap = 22
+        card_width = (content_width - gap) / 2
+        bottoms = [content_top, content_top]
+        for index, (heading, paragraphs) in enumerate(sections):
+            col = index % 2
+            x = margin + col * (card_width + gap)
+            top = bottoms[col]
+            card_height = section_card(x, top, card_width, heading, paragraphs, index)
+            bottoms[col] += card_height + 18
+            if index < len(sections) - 1:
+                center_x = margin + card_width + gap / 2
+                part(root, "circle", cx=center_x, cy=top + card_height + 9, r=5, fill=theme.accent)
+        y = max(bottoms)
+
     if art:
-        art_x = margin + text_width + 38
-        art_width = width - margin - art_x
-        art_y = content_top
-        credits = [wrapped(asset.credit, art_width, body_size * 0.84, family) for asset in art]
-        credit_height = sum(len(lines) * body_size * 0.84 * 1.35 + 28 for lines in credits)
-        natural = [artwork_height(asset, art_width) for asset in art]
-        remaining = height - margin - art_y - credit_height
-        scale = min(1, remaining / sum(natural))
-        if remaining < 60 * len(art) or scale < 0.35:
-            raise ValueError("Poster figures do not fit. Reduce the number of figures or use a larger aspect ratio.")
+        band_gap = 16
+        art_top = y + 12
+        art_width = (content_width - band_gap * (len(art) - 1)) / len(art)
+        credit_lines = [wrapped(asset.credit, art_width - 6, body_size * 0.79, family) for asset in art]
+        credit_height = sum(len(lines) * body_size * 0.79 * 1.35 + 24 for lines in credit_lines)
+        natural_heights = [artwork_height(asset, art_width) for asset in art]
+        available = height - margin - art_top - credit_height
+        scale = min(1, available / sum(natural_heights)) if sum(natural_heights) else 0
+        if available < 45 * len(art) or scale < 0.22:
+            raise ValueError("Poster figures do not fit. Reduce text or figures, or use a larger page.")
+        art_y = art_top
         for index, asset in enumerate(art):
-            row_height = natural[index] * scale
-            artwork_on_svg(root, asset, f"poster{index}-", art_x, art_y, art_width, row_height)
+            x = margin + index * (art_width + band_gap)
+            row_height = natural_heights[index] * scale
+            artwork_on_svg(root, asset, f"poster{index}-", x, art_y, art_width, row_height)
             art_y += row_height + 5
-            art_y += svg_lines(root, credits[index], art_x, art_y, body_size * 0.84, family, color=MUTED) + 23
-        y = max(y, art_y - 23)
+            art_y += svg_lines(root, credit_lines[index], x + 3, art_y, body_size * 0.79,
+                               family, color=theme.muted) + 18
+        y = art_y
     if y > height - margin:
         raise ValueError("Poster copy does not fit. Shorten the sections or adjust the aspect ratio.")
     svg_save(root, path)
 
 
-def presentation(path, title, authors, slides, *, template, family, zh):
+def presentation(path, title, authors, slides, *, template, family, zh, theme=None):
     from PIL import Image
     from pptx import Presentation
     from pptx.dml.color import RGBColor
@@ -315,6 +489,7 @@ def presentation(path, title, authors, slides, *, template, family, zh):
     from pptx.enum.shapes import MSO_SHAPE, PP_PLACEHOLDER
     from pptx.util import Pt
 
+    theme = theme or THEMES["classic"]
     try:
         deck = Presentation(template) if template else Presentation()
     except PackageNotFoundError as exc:
@@ -333,7 +508,7 @@ def presentation(path, title, authors, slides, *, template, family, zh):
     base = min(width / 960, height / 540)
     font = None if template else family
 
-    def style(paragraph, size, *, bold=False, muted=False):
+    def style(paragraph, size, *, bold=False, muted=False, color=None):
         paragraph.font.size = Pt(size)
         paragraph.font.bold = bold
         if font:
@@ -343,9 +518,10 @@ def presentation(path, title, authors, slides, *, template, family, zh):
             east_asian.set("typeface", font)
             props.append(east_asian)
         if not template:
-            paragraph.font.color.rgb = RGBColor.from_string((MUTED if muted else BLUE if bold else INK)[1:])
+            font_color = color or (theme.muted if muted else theme.primary if bold else theme.ink)
+            paragraph.font.color.rgb = RGBColor.from_string(font_color[1:])
 
-    def textbox(slide, text, x, y, w, size, *, bold=False, muted=False):
+    def textbox(slide, text, x, y, w, size, *, bold=False, muted=False, color=None):
         if not text:
             return y
         lines = wrapped(text, w * 0.98, size, family, bold)
@@ -359,7 +535,7 @@ def presentation(path, title, authors, slides, *, template, family, zh):
             p.text = line
             p.line_spacing = Pt(line_height)
             p.space_after = Pt(0)
-            style(p, size, bold=bold, muted=muted)
+            style(p, size, bold=bold, muted=muted, color=color)
         return y + line_height * len(lines) + 2
 
     def start(heading, continued=False):
@@ -370,19 +546,52 @@ def presentation(path, title, authors, slides, *, template, family, zh):
         if text_bottom > height * 0.36:
             raise ValueError("Slide title does not fit. Shorten the heading.")
         if not template:
-            line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(margin), Pt(text_bottom + 10 * base), Pt(84 * base), Pt(2 * base))
+            line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(0), Pt(0), Pt(width), Pt(5 * base))
             line.fill.solid()
-            line.fill.fore_color.rgb = RGBColor.from_string(BLUE[1:])
+            line.fill.fore_color.rgb = RGBColor.from_string(theme.accent[1:])
             line.line.fill.background()
+            marker = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(margin), Pt(text_bottom + 10 * base), Pt(84 * base), Pt(2 * base))
+            marker.fill.solid()
+            marker.fill.fore_color.rgb = RGBColor.from_string(theme.primary[1:])
+            marker.line.fill.background()
         return slide, text_bottom + 35 * base
 
     cover = deck.slides.add_slide(blank)
+    if not template:
+        band = cover.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(0), Pt(0), Pt(width), Pt(height * 0.16))
+        band.fill.solid()
+        band.fill.fore_color.rgb = RGBColor.from_string(theme.primary[1:])
+        band.line.fill.background()
+        accent = cover.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(margin), Pt(height * 0.16), Pt(width * 0.20), Pt(5 * base))
+        accent.fill.solid()
+        accent.fill.fore_color.rgb = RGBColor.from_string(theme.accent[1:])
+        accent.line.fill.background()
     y = textbox(cover, title, margin, height * 0.29, wide, 42 * base, bold=True)
     if textbox(cover, authors, margin, y + 23 * base, wide, 20 * base, muted=True) > height * 0.93:
         raise ValueError("Cover title and attribution do not fit.")
     limit = height * 0.91
     for entry in slides:
         heading, notes = entry["title"], entry.get("notes", "")
+        layout = resolve_slide_layout(entry.get("layout", "auto"), entry)
+        if layout == "section":
+            slide = deck.slides.add_slide(blank)
+            if not template:
+                bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Pt(width), Pt(height))
+                bg.fill.solid()
+                bg.fill.fore_color.rgb = RGBColor.from_string(theme.primary[1:])
+                bg.line.fill.background()
+                accent = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(margin), Pt(height * 0.24), Pt(96 * base), Pt(5 * base))
+                accent.fill.solid()
+                accent.fill.fore_color.rgb = RGBColor.from_string(theme.accent[1:])
+                accent.line.fill.background()
+            slide.notes_slide.notes_text_frame.text = notes
+            textbox(slide, entry.get("number", ""), margin, height * 0.29, wide, 20 * base,
+                    bold=True, muted=True, color="#E4F0F2")
+            textbox(slide, heading, margin, height * 0.39, wide, 42 * base, bold=True, color="#FFFFFF")
+            if entry.get("subtitle"):
+                textbox(slide, entry["subtitle"], margin, height * 0.56, wide, 20 * base,
+                        muted=True, color="#E4F0F2")
+            continue
         slide, y = start(heading)
 
         def new_page():
@@ -392,6 +601,75 @@ def presentation(path, title, authors, slides, *, template, family, zh):
 
         slide.notes_slide.notes_text_frame.text = notes
         size = 21 * base
+        if layout == "result" and entry.get("key_result"):
+            result_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(margin), Pt(y), Pt(wide), Pt(74 * base))
+            result_box.fill.solid()
+            result_box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+            result_box.line.color.rgb = RGBColor.from_string(theme.secondary[1:])
+            y = textbox(slide, entry["key_result"], margin + 16 * base, y + 14 * base,
+                        wide - 32 * base, 27 * base, bold=True)
+            y += 14 * base
+        if layout == "comparison":
+            left, right = entry.get("left"), entry.get("right")
+            if not isinstance(left, dict) or not isinstance(right, dict):
+                raise ValueError("Comparison slides need left and right objects with heading and bullets.")
+            gap = 18 * base
+            column_width = (wide - gap) / 2
+            for index, content in enumerate((left, right)):
+                x = margin + index * (column_width + gap)
+                box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(y), Pt(column_width), Pt(limit - y))
+                box.fill.solid()
+                box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+                box.line.color.rgb = RGBColor.from_string(theme.secondary[1:])
+                column_y = y + 16 * base
+                column_y = textbox(slide, content.get("heading", ""), x + 14 * base, column_y,
+                                   column_width - 28 * base, 23 * base, bold=True) + 10 * base
+                for bullet in content.get("bullets", []):
+                    column_y = textbox(slide, "• " + bullet, x + 14 * base, column_y,
+                                       column_width - 28 * base, 17 * base) + 8 * base
+                if column_y > limit - 10 * base:
+                    raise ValueError("Comparison content does not fit. Shorten the text.")
+            continue
+        if layout == "process":
+            steps = entry.get("steps", [])
+            if not steps:
+                raise ValueError("Process slides need a non-empty steps list.")
+            columns = min(5, len(steps))
+            gap = 12 * base
+            box_width = (wide - gap * (columns - 1)) / columns
+            box_height = min(150 * base, max(86 * base, (limit - y) * 0.62))
+            for index, step in enumerate(steps):
+                if not isinstance(step, (str, dict)):
+                    raise ValueError("Each process step must be text or an object with title and detail.")
+                label = step if isinstance(step, str) else step.get("title", "")
+                detail = "" if isinstance(step, str) else step.get("detail", "")
+                row, col = divmod(index, columns)
+                x = margin + col * (box_width + gap)
+                top = y + row * (box_height + 22 * base)
+                if top + box_height > limit:
+                    raise ValueError("Process steps do not fit. Reduce steps or split the slide.")
+                box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(top), Pt(box_width), Pt(box_height))
+                box.fill.solid()
+                box.fill.fore_color.rgb = RGBColor.from_string(theme.surface[1:])
+                box.line.color.rgb = RGBColor.from_string(theme.palette[index % len(theme.palette)][1:])
+                textbox(slide, f"{index + 1:02d}", x + 10 * base, top + 10 * base, box_width - 20 * base,
+                        14 * base, bold=True, muted=True)
+                text_y = textbox(slide, label, x + 10 * base, top + 34 * base, box_width - 20 * base,
+                                 18 * base, bold=True)
+                if detail:
+                    textbox(slide, detail, x + 10 * base, text_y + 5 * base, box_width - 20 * base,
+                            13 * base, muted=True)
+                if col < columns - 1 and index < len(steps) - 1:
+                    arrow = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Pt(x + box_width - 5 * base),
+                                                   Pt(top + box_height / 2 - 7 * base), Pt(16 * base), Pt(14 * base))
+                    arrow.fill.solid()
+                    arrow.fill.fore_color.rgb = RGBColor.from_string(theme.accent[1:])
+                    arrow.line.fill.background()
+            continue
+        if layout == "summary" and entry.get("bullets"):
+            for bullet in entry["bullets"]:
+                y = textbox(slide, "✓  " + bullet, margin, y, wide, size, bold=True) + 12 * base
+            continue
         for bullet in entry.get("bullets", []):
             lines = wrapped("• " + bullet, wide * 0.965, size, family)
             for line in lines:

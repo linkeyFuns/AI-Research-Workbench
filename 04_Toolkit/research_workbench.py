@@ -17,18 +17,23 @@ from zipfile import BadZipFile
 import xml.etree.ElementTree as ET
 
 from export_svgs_with_inkscape import export_one
-from research_layout import Artwork, composite, diagram, font_family, poster, presentation
+from research_layout import (Artwork, composite, diagram, font_family, poster, presentation, resolve_poster_layout,
+                             resolve_slide_layout, resolve_theme)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "02_Templates/figures"
-BEFORE_DOCS = {"line", "multipanel", "scatter", "histogram", "heatmap", "flow", "roadmap", "mechanism", "device", "asset"}
+BEFORE_DOCS = {"line", "multipanel", "scatter", "histogram", "heatmap", "bar", "boxplot", "violin",
+               "flow", "roadmap", "mechanism", "device", "asset"}
 SCRIPTS = {
     "line": "multipanel_lines/multipanel_lines.py",
     "multipanel": "multipanel_lines/multipanel_lines.py",
     "scatter": "scatter_uncertainty/scatter_uncertainty.py",
     "histogram": "histogram/v0.2/histogram.py",
     "heatmap": "cell_map/cell_map.py",
+    "bar": "comparison_plot.py",
+    "boxplot": "comparison_plot.py",
+    "violin": "comparison_plot.py",
 }
 COMMON_PLOT = ("width_mm", "text_size_pt", "source_note")
 PLOT_OPTIONS = {
@@ -37,6 +42,9 @@ PLOT_OPTIONS = {
     "scatter": ("height_mm", "title", "uncertainty_meaning", "uncertainty_reference"),
     "histogram": ("height_mm", "title", "bin_edges"),
     "heatmap": ("height_mm", "title", "color_min", "color_max", "cmap", "aspect"),
+    "bar": ("height_mm", "title", "bar_mode"),
+    "boxplot": ("height_mm", "title"),
+    "violin": ("height_mm", "title"),
 }
 SOURCE_KINDS = {
     "experiment": ("实验数据", "Experimental data"),
@@ -142,6 +150,12 @@ class Workbench:
         self.inkscape = inkscape
         self.zh = task.get("language", "zh-CN").lower().startswith("zh")
         self.standard = standard_for(task)
+        purpose = " ".join((str(task.get("purpose", "")), str(task.get("audience", ""))))
+        self.theme = resolve_theme(task.get("theme", "auto"), purpose)
+        self.output_themes = {
+            key: resolve_theme(item.get("theme", self.theme.name), " ".join((purpose, str(item.get("purpose", "")))))
+            for key, item in self.items.items()
+        }
         self.art = {}
         self.input_paths = {}
         self.results = {key: {"id": key, "type": item["type"], "status": "pending", "issues": [], "files": []}
@@ -149,6 +163,9 @@ class Workbench:
         self.report = {
             "title": task["title"], "purpose": task.get("purpose", ""),
             "audience": task.get("audience", ""), "standard": self.standard,
+            "design": {"theme": self.theme.name, "theme_label": self.theme.label,
+                       "selection": "automatic" if task.get("theme") in (None, "", "auto") else "explicit",
+                       "outputs": {}},
             "checks": ["input snapshots and SHA-256", "specified labels, provenance and native file generation",
                        "layout and physical dimensions when checked by the selected renderer"],
             "review_pending": ["scientific claims and source interpretation", "visual review in the target editor"],
@@ -177,6 +194,8 @@ class Workbench:
                  f"Profile: {self.standard['name']} ({self.standard['state']})", ""]
         for result in self.results.values():
             lines += [f"## {result['id']} ({result['type']})", "", f"Status: {result['status']}", ""]
+            if result.get("theme_label"):
+                lines += [f"- Design: {result['theme_label']} / {result.get('layout', ', '.join(result.get('layouts', [])))}"]
             lines += [f"- {path}" for path in result["files"]]
             lines += [f"- {issue}" for issue in result["issues"]]
             lines += [""]
@@ -209,6 +228,20 @@ class Workbench:
                 supplied = self.replacements.get(key, self.task_dir / item.get("path", "")) if isinstance(item.get("path", ""), str) else self.task_dir
                 item["path"] = str(supplied.resolve())
                 self.report["inputs"][key] = {"error": str(exc)}
+        source_palette = FIGURES / "multipanel_lines" / "series_palette_6.json"
+        for key, theme in self.output_themes.items():
+            if self.items[key]["type"] not in {"line", "multipanel", "scatter", "histogram", "bar", "boxplot", "violin"}:
+                continue
+            palette = json.loads(source_palette.read_text(encoding="utf-8"))
+            palette.update(id=f"workbench-{theme.name}", theme=theme.name, theme_label=theme.label,
+                           source="AI Research Workbench theme palette")
+            for entry, color in zip(palette["colors"], theme.palette):
+                entry["hex"] = color
+            palette_path = self.output / "inputs" / f"{key}-palette.json"
+            palette_path.parent.mkdir(exist_ok=True)
+            write_json(palette_path, palette)
+            self.report["design"]["outputs"][key] = {"theme": theme.name, "theme_label": theme.label,
+                                                        "palette": palette_path.relative_to(self.output).as_posix()}
         write_json(self.output / "task.json", self.task)
 
     def source(self, key, item, origin=None, default_kind=None):
@@ -270,7 +303,14 @@ class Workbench:
         if kind not in ("experiment", "public", "simulation"):
             raise ValueError("Confirm that plotted values are experimental, public, or simulated.")
         chart = item["type"]
-        axes = ("value",) if chart == "histogram" else ("x", "y", "color") if chart == "heatmap" else ("x", "y")
+        if chart in {"histogram", "boxplot", "violin"}:
+            axes = ("value",)
+        elif chart == "heatmap":
+            axes = ("x", "y", "color")
+        elif chart == "bar":
+            axes = ("category", "value")
+        else:
+            axes = ("x", "y")
         options = {axis + "_label": self.axis_label(key, item, axis) for axis in axes}
         options.update({name: item[name] for name in COMMON_PLOT + PLOT_OPTIONS[chart] if name in item})
         if "figure_width_mm" in self.standard:
@@ -284,6 +324,13 @@ class Workbench:
                 if len(next(csv.reader(file), [])) != 2:
                     raise ValueError("A line plot expects an x column and one series. Use multipanel for several series.")
         options["font_family"] = font_family(json.dumps([item, path.read_text(encoding="utf-8-sig")], ensure_ascii=False))
+        if chart in {"line", "multipanel", "scatter", "histogram", "bar", "boxplot", "violin"}:
+            options["palette_file"] = self.output / "inputs" / f"{key}-palette.json"
+        theme = self.output_themes[key]
+        if chart in {"bar", "boxplot", "violin"}:
+            options["chart_type"] = chart
+        if chart == "heatmap":
+            options.setdefault("cmap", theme.cmap)
         options.update(source_kind=kind, source_reference=reference)
         command = [sys.executable, str(FIGURES / SCRIPTS[chart]), str(path), "--out", str(folder)]
         for name, value in options.items():
@@ -345,6 +392,7 @@ class Workbench:
 
     def generate(self, key, item):
         chart = item["type"]
+        theme = self.output_themes[key]
         folder = self.output / "outputs" / key
         if chart in SCRIPTS:
             self.plot(key, item, folder)
@@ -358,12 +406,12 @@ class Workbench:
             _, _, credit = self.source(key, item, default_kind="diagram")
             svg = folder / "figure.svg"
             diagram(svg, chart, item["title"], item["nodes"], item.get("edges", []), family,
-                    mm(item.get("width_mm", 150)))
+                    mm(item.get("width_mm", 150)), theme=theme)
             self.export(key, svg, 300)
         elif chart == "composite":
             assets = self.asset_list(key, item["figures"])
             svg = folder / "figure.svg"
-            composite(svg, assets, family, mm(item.get("width_mm", 180)), item.get("columns", 2))
+            composite(svg, assets, family, mm(item.get("width_mm", 180)), item.get("columns", 2), theme=theme)
             credit = "各面板来源见图注" if self.zh else "Sources listed by panel"
             self.export(key, svg, 300)
         elif chart == "asset":
@@ -393,7 +441,9 @@ class Workbench:
             svg = folder / "poster.svg"
             poster(svg, item.get("title", self.task["title"]), item.get("authors", self.task.get("authors", "")),
                    [(entry["heading"], entry["paragraphs"]) for entry in item["sections"]],
-                   assets, family, width, height)
+                   assets, family, width, height, layout=item.get("layout", "auto"), theme=theme)
+            self.results[key]["layout"] = resolve_poster_layout(item.get("layout", "auto"),
+                                                                  item.get("title", self.task["title"]))
             dpi = item.get("preview_dpi", 96)
             if type(dpi) is not int or not 36 <= dpi <= 300:
                 raise ValueError("Poster preview DPI must be an integer between 36 and 300.")
@@ -408,7 +458,9 @@ class Workbench:
                       for slide in item["slides"]]
             presentation(folder / "presentation.pptx", item.get("title", self.task["title"]),
                          item.get("authors", self.task.get("authors", "")), slides,
-                         template=template, family=family, zh=self.zh)
+                         template=template, family=family, zh=self.zh, theme=theme)
+            self.results[key]["layouts"] = [resolve_slide_layout(slide.get("layout", "auto"), slide)
+                                              for slide in item["slides"]]
             return
         else:
             raise ValueError(f"Unknown output type: {chart}")
@@ -427,6 +479,14 @@ class Workbench:
             folder = self.output / "outputs" / key
             try:
                 self.generate(key, item)
+                self.results[key]["theme"] = self.output_themes[key].name
+                self.results[key]["theme_label"] = self.output_themes[key].label
+                self.report["design"]["outputs"].setdefault(key, {})
+                self.report["design"]["outputs"][key].update(
+                    theme=self.output_themes[key].name, theme_label=self.output_themes[key].label,
+                    **({"layout": self.results[key]["layout"]} if "layout" in self.results[key] else {}),
+                    **({"layouts": self.results[key]["layouts"]} if "layouts" in self.results[key] else {}),
+                )
                 if item["type"] != "ppt":
                     self.check_files(key, item, folder)
                 if key in self.art:

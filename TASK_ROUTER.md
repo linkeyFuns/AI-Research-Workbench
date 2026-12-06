@@ -1,15 +1,15 @@
 ---
 title: 科研任务识别与路由
-version: '1.2'
+version: '1.3'
 status: active
-updated: '2026-12-05'
+updated: '2026-12-06'
 scope: 从科研任务接收到归档的人工决策流程
 source: 科研素材工作站计划与项目总指令 v1.0
 ---
 
 # 科研任务识别与路由
 
-日常科研图件、PPT 和海报走[聊天生成入口](04_Toolkit/RESEARCH_WORKBENCH.md)。AI 从聊天整理任务，调用本机工具，把同一图件、图注及来源复用于多个成果。指定提交目标时，按下文核验当期要求。
+日常科研图件、PPT 和海报走[聊天生成入口](04_Toolkit/RESEARCH_WORKBENCH.md)。AI 从聊天整理任务，按用途选择主题和版式，调用本机工具，把同一图件、图注及来源复用于多个成果。指定提交目标时，按下文核验当期要求。
 
 ## 接收与选择
 
@@ -21,7 +21,7 @@ source: 科研素材工作站计划与项目总指令 v1.0
 
 | 任务 | 路由与输出 | 必要证据 |
 | --- | --- | --- |
-| 光谱、统计、拟合、热图 | Python/Matplotlib，按需 SciPy 或已有 Origin；数据、脚本、可编辑矢量图及所需位图 | 原始数据、单位、模型、处理与拟合假设 |
+| 光谱、统计、拟合、热图 | Python/Matplotlib；包括折线、多面板、散点误差棒、直方图、柱形图、箱线图、小提琴图和热图；按需 SciPy 或已有 Origin | 原始数据、单位、模型、处理与拟合假设 |
 | 已有 SVG 批量导出 PDF/PNG | 使用 [Inkscape CLI 导出工作流](04_Toolkit/INKSCAPE_CLI_EXPORT_WORKFLOW.md)；目录级任务可用 `04_Toolkit/export_svgs_with_inkscape.py` | Inkscape 版本、输入与输出映射、分格式状态/退出码/摘要、日志及抽样图形检查；流程不替代 GUI 往返验证 |
 | 物理机制和装置 | SVG/TikZ 或可编辑矢量编辑器 | 结构和方向依据、假设与不确定关系 |
 | 流程与系统架构 | Mermaid、Graphviz、SVG 或原生幻灯片对象 | 节点、方向、实际流程依据 |
