@@ -35,6 +35,7 @@
         {"title": "成果制作流程", "layout": "process", "steps": [{"title": "整理输入", "detail": "保留来源和单位"}, {"title": "生成图件", "detail": "复用同一任务设置"}, {"title": "组合交付", "detail": "检查版面与可编辑性"}]},
         {"title": "时间线版式", "layout": "timeline", "events": [{"date": "01 · 准备", "title": "整理材料", "detail": "登记文件、单位和来源"}, {"date": "02 · 生成", "title": "制作成果", "detail": "保存输入快照和可编辑源"}, {"date": "03 · 复核", "title": "检查交付", "detail": "记录待人工确认事项"}]},
         {"title": "任务规模（版式演示）", "layout": "metric", "metrics": [{"label": "输入数据文件", "value": "4", "unit": "份", "context": "本演练任务文件计数"}, {"label": "生成成果", "value": "10", "unit": "项", "context": "任务配置中的输出项计数"}], "notes": "这些数字仅描述演练任务规模，不是材料科学实验结果。"},
+        {"title": "结果强调版式", "layout": "result", "key_result": "生成状态只说明文件已产出，不代表科学结论已通过审查。", "bullets": ["图表模拟数据不代表薄膜实验结果。", "事实与解释仍须按来源逐项核对。"]},
         {"title": "总结", "layout": "takeaway", "key_result": "图件、PPT 和海报可由一份可复用任务统一生成。", "bullets": ["示例图表数据全部标注为模拟输入。", "正式科研解释仍须回到真实数据与来源逐项复核。"]}
       ]
     },
