@@ -1018,6 +1018,12 @@ def _make_show(kind: str):
     return handler
 
 
+def cmd_mcp(args: argparse.Namespace) -> int:
+    from .mcp import main as mcp_main
+
+    return mcp_main(args.workspace, _standards_root(args) if args.standards_root else None)
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1349,6 +1355,12 @@ def build_parser() -> argparse.ArgumentParser:
     knowledge_weekly.add_argument("--since", help="ISO date; defaults to seven days ago")
     knowledge_weekly.add_argument("--until", help="ISO date; defaults to today")
     knowledge_weekly.set_defaults(handler=cmd_knowledge_weekly)
+
+    mcp_parser = subparsers.add_parser(
+        "mcp", parents=[common],
+        help="serve scoped research tools to an AI agent over stdio")
+    mcp_parser.add_argument("--standards-root")
+    mcp_parser.set_defaults(handler=cmd_mcp)
 
     standards = subparsers.add_parser("standards", parents=[common])
     standards.add_argument("--standards-root", help="repository root that contains 00_Standards")

@@ -159,9 +159,16 @@ Nature Materials 的 AIP 页面已摘录最大图宽 180 mm、最低 300 dpi、
 
 ## 阶段 14：统一人机交互
 
-状态：**未开始**。
+状态：**部分完成**。
 
-计划内容：稳定 CLI 收敛、Python API、FastAPI、MCP Server、本地 Web UI、Agent 任务管理、人工审核界面。
+| 任务 | 状态 | 证据 |
+| --- | --- | --- |
+| MCP Server | 已完成并验证 | `rwb mcp`；14 个只读或低风险工具，每个标明权限、副作用、风险等级与错误类型 |
+| 审批类操作对 Agent 不可达 | 已完成并验证 | 批准、发布、生成、运行、导入均不在 MCP 工具集中 |
+| 稳定 CLI 与 Python API | 已完成并验证 | `rwb` 命令与 `research_workbench` 包 |
+| FastAPI 服务 | 未开始 | — |
+| 本地 Web UI | 未开始 | — |
+| Agent 任务管理、人工审核界面 | 未开始 | — |
 
 ## 待决策事项
 
