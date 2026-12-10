@@ -1,5 +1,45 @@
 profile:
   id: nature_materials_reference
+  figure_guidance:
+    maximum_width_mm: 180
+    text_size_pt: [5, 7]
+    preferred_vector_formats: [EPS, PDF]
+    vector_font_families: [Helvetica, Arial, Symbol]
+    requirement_level: required
+    source_section: Figures
+  rules:
+    - id: do_not_infer_portfolio_scope
+      severity: hard_stop
+      statement: "Do not transfer these Nature Materials or branded-journal figure parameters to other journals."
+      origin: source
+    - id: do_not_infer_article_stage
+      severity: hard_stop
+      statement: "Do not use AIP/final-artwork dimensions as initial-submission defaults."
+      origin: source
+    - id: recheck_before_submission
+      severity: required
+      statement: "Confirm the target article type and the current editor/submission instructions before production use."
+      origin: source
+    - id: figure_resolution_and_width
+      severity: required
+      statement: "Figure panels should be prepared at a minimum resolution of 300 dpi and saved at a maximum width of 180 mm."
+      origin: source
+    - id: figure_fonts
+      severity: required
+      statement: "Use a 5–7 pt san serif font for standard text labelling and Symbol font for Greek characters."
+      origin: source
+    - id: scale_bars
+      severity: required
+      statement: "Use scale bars, not magnification."
+      origin: source
+    - id: legend_word_limit
+      severity: guidance
+      statement: "Ensure the legend does not exceed the word limit of the article type."
+      origin: source
+    - id: article_type_citation_titles
+      severity: guidance
+      statement: "For shorter article types such as Commentaries or News & Views, titles of cited articles are not included."
+      origin: source
   name: Nature Materials submission and artwork reference
   publisher: Springer Nature
   official_url: https://www.nature.com/nmat/submission-guidelines/aip-and-formatting
@@ -165,22 +205,10 @@ profile:
     - >-
       Image-integrity processing clauses are not numerical figure-production
       specifications and do not authorize or prohibit generative AI by themselves.
-  rules:
-    - id: do_not_infer_portfolio_scope
-      statement: Do not transfer these Nature Materials or branded-journal figure parameters to other journals.
-      origin: source
-      severity: hard_stop
-    - id: do_not_infer_article_stage
-      statement: Do not use AIP/final-artwork dimensions as initial-submission defaults.
-      origin: source
-      severity: hard_stop
-    - id: recheck_before_submission
-      statement: Confirm the target article type and the current editor/submission instructions before production use.
-      origin: source
-      severity: required
   pending_verification:
     - target_article_type_and_editor_specific_production_instructions
-    - confirm current policy again when the target submission is prepared
+  usage_conditions:
+    - 'Confirm the current policy again when the target submission is prepared.'
   notes:
     - This is a verified reference profile, not the user's selected submission target or a ready-to-use submission checklist.
     - The rules are source-bound and stage-bound; source text should be rechecked before an actual submission.

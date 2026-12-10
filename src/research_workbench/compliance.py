@@ -86,6 +86,14 @@ def _check_width(root: ET.Element | None, figure, level) -> dict[str, Any]:
     width = _length(root.get("width"))
     if width is None:
         return _finding("figure_width", "not_checkable", "the SVG declares no page width", level)
+    if figure.maximum_width_mm is not None:
+        if width <= figure.maximum_width_mm + WIDTH_TOLERANCE_MM:
+            return _finding("figure_width", "pass",
+                            f"page width {width:.1f} mm is within the stated maximum "
+                            f"{figure.maximum_width_mm} mm", level)
+        return _finding("figure_width", "finding",
+                        f"page width {width:.1f} mm exceeds the stated maximum "
+                        f"{figure.maximum_width_mm} mm", level)
     allowed = [value for value in (figure.single_column_width_mm, figure.double_column_width_mm)
                if value is not None]
     if not allowed:

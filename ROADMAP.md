@@ -87,7 +87,7 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 | 具备结构化规则的规范 | 13 |
 | 仅以散文记录限制的规范 | 2 |
 
-规则严重级别分布：`hard_stop` 17 条、`required` 15 条、`guidance` 29 条、`exception` 3 条，共 64 条。
+规则严重级别分布：`hard_stop` 17 条、`required` 18 条、`guidance` 31 条、`exception` 3 条，共 69 条。
 
 `StandardRule.origin` 区分两类来源：`source` 表示逐字取自官方页面或官方 PDF，
 `profile` 表示档案自身记录的应用约定（如 JCGM 的 application_rules），
@@ -107,7 +107,7 @@ RSC（页面被站点拦截，无法核验）。
 
 ### 规范登记现状（2026-12-10）
 
-15 份规范中 **11 份可绑定正式任务**（整改前为 0 份）。
+15 份规范中 **12 份可绑定正式任务**（整改前为 0 份）。
 
 已对照现行官方页面重新核验并补齐登记字段：PSST、PST、ACS、IOP、AIP、APS、
 Elsevier 生成式 AI、Nature Portfolio AI、Elsevier 图件、Nature 终稿、
@@ -121,13 +121,20 @@ PSST 与 PST 的栏宽、字号、字体族、首选格式与现行页面完全�
 
 | 规范 | 原因 |
 | --- | --- |
-| `nature_materials_reference` | 未记录图件规则对应的官方 URL，且有 2 项待核验 |
-| `bipm_jcgm_gumsuite_2026` | 有 2 项待核验条目（套件条款尚未应用于真实测量） |
+| `nature_materials_reference` | 已补齐官方 URL 与图件规则；剩余 1 项待核验需编辑针对具体投稿的制作通知 |
 | `rsc_publishing_ai_policy` | 官方页面返回 403（站点拦截），无法自动核验 |
 | `GB_T_7714_2025` | 官方平台仅提供元数据，标准正文不可公开获取，未摘录任何条款 |
 
 `url_checked_date` 与 `verified_date` 分开记录：前者只表示链接可达，
 后者表示内容已对照官方来源核对。
+
+`usage_conditions` 与 `pending_verification` 分开：前者是应用该规范时必须满足的条件
+（如 JCGM 要求先明确被测量与模型），不阻碍绑定；后者是记录本身的缺口，阻碍绑定。
+
+BIPM GUMsuite 的 8 份文档 DOI 已全部在官方 PDF 文献清单中核对到。
+Nature Materials 的 AIP 页面已摘录最大图宽 180 mm、最低 300 dpi、
+5–7 pt 无衬线字体、Symbol 用于希腊字符、须用比例尺等规则，
+并新增「不得超过最大宽度」的符合性检查。
 
 ## 阶段 13：知识管理与自动化成果生产
 
