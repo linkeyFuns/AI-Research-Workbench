@@ -469,6 +469,22 @@ def cmd_backup(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+def cmd_task_validate(args: argparse.Namespace) -> int:
+    from .task_schema import validate_task
+
+    path = Path(args.file).expanduser().resolve()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValidationError(f"Cannot read task file: {exc}") from None
+    task = validate_task(payload)
+    summary = {"file": str(path), "title": task.title, "inputs": len(task.inputs),
+               "outputs": len(task.outputs),
+               "output_types": [item.type for item in task.outputs]}
+    emit(args, summary, f"Valid task: {task.title} ({len(task.inputs)} inputs, {len(task.outputs)} outputs)")
+    return EXIT_OK
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -600,6 +616,13 @@ def build_parser() -> argparse.ArgumentParser:
     inspect = artifact_sub.add_parser("inspect", parents=[common])
     inspect.add_argument("id")
     inspect.set_defaults(handler=cmd_artifact_inspect)
+
+    task_parser = subparsers.add_parser("task", parents=[common])
+    task_sub = task_parser.add_subparsers(dest="task_command", required=True)
+    task_validate = task_sub.add_parser("validate", parents=[common],
+                                        help="check a task file against the versioned contract")
+    task_validate.add_argument("file")
+    task_validate.set_defaults(handler=cmd_task_validate)
 
     trace_parser = subparsers.add_parser("trace", parents=[common], help="evidence chain for one object")
     trace_parser.add_argument("id")

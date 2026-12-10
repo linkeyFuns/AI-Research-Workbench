@@ -19,6 +19,7 @@ from .hashing import content_hash
 from .models import ArtifactState, RunStatus, utc_now
 from .registry import Registry
 from .safety import redact
+from .task_schema import validate_task
 
 OUTPUT_SUFFIXES = {".svg", ".png", ".pdf", ".pptx", ".docx", ".xlsx", ".csv"}
 LOG_NAMES = {"report.json", "report.md", "render.log"}
@@ -47,6 +48,7 @@ class Loop:
         task = task.resolve()
         if not task.is_file():
             raise WorkbenchError(f"Task file not found: {task}")
+        validate_task(json.loads(task.read_text(encoding="utf-8-sig")))
         run_id = self._next_run_id(artifact_id)
         artifact = self.registry.create("artifact", {
             "id": artifact_id,

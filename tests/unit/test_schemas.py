@@ -9,7 +9,7 @@ from research_workbench.schemas import all_schemas, check_schemas, write_schemas
 
 
 def test_every_object_kind_has_a_schema():
-    assert set(all_schemas()) == set(OBJECT_MODELS)
+    assert set(all_schemas()) == set(OBJECT_MODELS) | {"task"}
 
 
 def test_schemas_are_versioned_and_identified():
@@ -25,7 +25,7 @@ def test_schemas_forbid_unknown_properties():
 
 def test_write_then_check_reports_no_drift(tmp_path):
     written = write_schemas(tmp_path)
-    assert len(written) == len(OBJECT_MODELS)
+    assert len(written) == len(all_schemas())
     assert check_schemas(tmp_path) == []
     for path in written:
         assert json.loads(path.read_text(encoding="utf-8"))
