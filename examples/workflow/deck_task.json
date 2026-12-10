@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "title": "工作流节点二：把上游图件装入汇报页",
+  "authors": "AI Research Workbench 示例",
+  "purpose": "工作流端到端案例",
+  "audience": "工作站维护者",
+  "language": "zh-CN",
+  "theme": "auto",
+  "inputs": [
+    {
+      "id": "panel",
+      "path": "bound-at-runtime",
+      "source_kind": "simulation",
+      "source_reference": "上游节点 figure 生成的模拟光谱分量图"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "panel",
+      "type": "asset",
+      "input": "panel",
+      "title": "上游图件",
+      "source_reference": "上游节点 figure 生成的模拟光谱分量图"
+    },
+    {
+      "id": "deck",
+      "type": "ppt",
+      "slides": [
+        {
+          "title": "来源",
+          "layout": "summary",
+          "bullets": [
+            "全部数值为模拟数据，由 make_simulated_spectrum.py 生成。",
+            "图件来自上游工作流节点，不对应任何真实仪器或实验结果。"
+          ]
+        },
+        {
+          "title": "模拟分量对照",
+          "layout": "figure_text",
+          "key_result": "上游图件已并入本汇报页。",
+          "bullets": ["分量 A 中心 505.0 nm", "分量 B 中心 511.0 nm"],
+          "figures": ["panel"]
+        }
+      ]
+    }
+  ]
+}

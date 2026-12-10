@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "title": "工作流节点一：模拟光谱分量图",
+  "authors": "AI Research Workbench 示例",
+  "purpose": "工作流端到端案例",
+  "audience": "工作站维护者",
+  "language": "zh-CN",
+  "theme": "auto",
+  "inputs": [
+    {
+      "id": "spectrum",
+      "path": "bound-at-runtime",
+      "source_kind": "simulation",
+      "source_reference": "examples/minimal_loop/data/make_simulated_spectrum.py 生成的解析式模拟数据"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "spectrum",
+      "type": "multipanel",
+      "input": "spectrum",
+      "x_label": "波长",
+      "x_unit": "nm",
+      "y_label": "模拟强度",
+      "y_unit": "1",
+      "titles": ["模拟分量 A", "模拟分量 B"],
+      "caption": "两个模拟分量共享同一波长轴；数值由解析式生成，不代表任何实测光谱。"
+    }
+  ]
+}

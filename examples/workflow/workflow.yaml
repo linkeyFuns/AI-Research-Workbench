@@ -1,0 +1,39 @@
+schema_version: 1
+id: wf-simulated-spectrum
+title: 模拟光谱分量：出图并装入汇报页
+description: 两个节点的真实 DAG。上游产出可编辑 SVG，下游把它作为素材装入汇报页。
+nodes:
+  - id: figure
+    tool: workbench_generate
+    title: 生成模拟光谱分量图
+    inputs:
+      - name: raw
+        path: datasets/raw/ds-simulated-spectrum/simulated_spectrum.csv
+    outputs:
+      - figure
+    params:
+      task: workflows/figure_task.json
+      input_bindings:
+        spectrum: raw
+      output_map:
+        figure: outputs/spectrum/figure.svg
+
+  - id: deck
+    tool: workbench_generate
+    title: 把上游图件装入汇报页
+    depends_on:
+      - figure
+    inputs:
+      - name: upstream
+        from_node: figure
+        from_output: figure
+    outputs:
+      - panel
+      - deck
+    params:
+      task: workflows/deck_task.json
+      input_bindings:
+        panel: upstream
+      output_map:
+        panel: outputs/panel/figure.svg
+        deck: outputs/deck/presentation.pptx

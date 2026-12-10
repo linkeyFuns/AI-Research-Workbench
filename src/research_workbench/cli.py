@@ -485,6 +485,96 @@ def cmd_task_validate(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _load_definition(path: Path):
+    from .workflow import parse_definition
+
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError) as exc:
+        raise ValidationError(f"Cannot read workflow file: {exc}") from None
+    if path.suffix.lower() in {".yaml", ".yml"}:
+        import yaml
+
+        payload = yaml.safe_load(text)
+    else:
+        payload = json.loads(text)
+    return parse_definition(payload)
+
+
+def cmd_workflow_validate(args: argparse.Namespace) -> int:
+    from .workflow import find_cycle, topological_order, validate_dependencies
+
+    definition = _load_definition(Path(args.file).expanduser().resolve())
+    validate_dependencies(definition)
+    order = topological_order(definition)
+    payload = {"workflow": definition.id, "title": definition.title,
+               "nodes": len(definition.nodes), "order": order,
+               "cycle": find_cycle(definition)}
+    emit(args, payload, f"Valid workflow {definition.id}: {len(definition.nodes)} nodes\n"
+                       f"order: {' -> '.join(order)}")
+    return EXIT_OK
+
+
+def cmd_workflow_run(args: argparse.Namespace) -> int:
+    from datetime import datetime, timezone
+
+    from .hashing import content_hash
+    from .models import RunStatus
+    from .tools import default_tools
+    from .workflow_run import WorkflowRunner
+
+    ctx = Context(args).open()
+    try:
+        definition = _load_definition(Path(args.file).expanduser().resolve())
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}"
+        counter = 1
+        while ctx.registry.exists(run_id):
+            counter += 1
+            run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}-{counter}"
+        ctx.registry.create("run", {
+            "id": run_id,
+            "project_id": definition.project_id,
+            "title": f"Workflow {definition.id}",
+            "created_by": _actor(args),
+            "tool": "research_workbench.workflow",
+            "parameters": {"workflow": definition.id, "nodes": len(definition.nodes)},
+            "limitations": [],
+            "started_at": utc_now(),
+            "run_status": RunStatus.running.value,
+        }, _actor(args))
+        runner = WorkflowRunner(ctx.workspace, ctx.registry, ctx.gate,
+                                default_tools(ctx.toolkit(), args.inkscape),
+                                code_revision=args.code_revision)
+        report = runner.run(definition, _actor(args), run_id)
+        ctx.registry.update(run_id, {
+            "run_status": RunStatus.succeeded.value if report["status"] == "succeeded"
+            else RunStatus.failed.value,
+            "finished_at": utc_now(),
+        }, _actor(args))
+        lines = [f"Workflow {definition.id}: {report['status']}",
+                 *[f"  {item['node']}: {item['status']}" for item in report["nodes"]]]
+        emit(args, report, "\n".join(lines))
+        return EXIT_OK if report["status"] == "succeeded" else 1
+    finally:
+        ctx.close()
+
+
+def cmd_workflow_status(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        rows = ctx.registry.db.execute(
+            "SELECT node_id, status, cache_key, outputs, log, attempts, artifact_id, recorded_at "
+            "FROM workflow_nodes WHERE run_id = ? ORDER BY id", (args.run_id,))
+        nodes = [dict(row) for row in rows]
+        payload = {"run_id": args.run_id, "nodes": nodes}
+        lines = [f"{item['node_id']}\t{item['status']}\tattempts={item['attempts']}" for item in nodes]
+        emit(args, payload, "\n".join(lines) or f"No recorded nodes for run {args.run_id}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -623,6 +713,20 @@ def build_parser() -> argparse.ArgumentParser:
                                         help="check a task file against the versioned contract")
     task_validate.add_argument("file")
     task_validate.set_defaults(handler=cmd_task_validate)
+
+    workflow = subparsers.add_parser("workflow", parents=[common])
+    workflow_sub = workflow.add_subparsers(dest="workflow_command", required=True)
+    workflow_validate = workflow_sub.add_parser("validate", parents=[common])
+    workflow_validate.add_argument("file")
+    workflow_validate.set_defaults(handler=cmd_workflow_validate)
+    workflow_run = workflow_sub.add_parser("run", parents=[common])
+    workflow_run.add_argument("file")
+    workflow_run.add_argument("--inkscape")
+    workflow_run.add_argument("--code-revision", help="commit or version that identifies the code")
+    workflow_run.set_defaults(handler=cmd_workflow_run)
+    workflow_status = workflow_sub.add_parser("status", parents=[common])
+    workflow_status.add_argument("run_id")
+    workflow_status.set_defaults(handler=cmd_workflow_status)
 
     trace_parser = subparsers.add_parser("trace", parents=[common], help="evidence chain for one object")
     trace_parser.add_argument("id")

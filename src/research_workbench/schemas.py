@@ -13,11 +13,14 @@ from typing import Any
 
 from .models import OBJECT_MODELS, SCHEMA_VERSION
 from .task_schema import TASK_SCHEMA_VERSION, task_json_schema
+from .workflow import WORKFLOW_SCHEMA_VERSION, workflow_json_schema
 
 
 def schema_for(kind: str) -> dict[str, Any]:
     if kind == "task":
         return task_json_schema()
+    if kind == "workflow":
+        return workflow_json_schema()
     model = OBJECT_MODELS[kind]
     schema = model.model_json_schema(mode="serialization")
     schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
@@ -27,12 +30,12 @@ def schema_for(kind: str) -> dict[str, Any]:
 
 
 def all_schemas() -> dict[str, dict[str, Any]]:
-    kinds = sorted(OBJECT_MODELS) + ["task"]
+    kinds = sorted(OBJECT_MODELS) + ["task", "workflow"]
     return {kind: schema_for(kind) for kind in kinds}
 
 
 def _file_name(kind: str) -> str:
-    version = TASK_SCHEMA_VERSION if kind == "task" else SCHEMA_VERSION
+    version = {"task": TASK_SCHEMA_VERSION, "workflow": WORKFLOW_SCHEMA_VERSION}.get(kind, SCHEMA_VERSION)
     return f"{kind}.v{version}.json"
 
 

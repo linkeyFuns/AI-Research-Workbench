@@ -101,6 +101,35 @@ MIGRATIONS: tuple[tuple[int, str], ...] = (
         CREATE INDEX events_object ON events (object_id);
         """,
     ),
+    (
+        2,
+        """
+        CREATE TABLE workflow_nodes (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id      TEXT NOT NULL REFERENCES objects (id) ON DELETE CASCADE,
+            workflow_id TEXT NOT NULL,
+            node_id     TEXT NOT NULL,
+            status      TEXT NOT NULL,
+            cache_key   TEXT,
+            outputs     TEXT NOT NULL,
+            log         TEXT NOT NULL,
+            attempts    INTEGER NOT NULL,
+            artifact_id TEXT,
+            recorded_at TEXT NOT NULL
+        );
+        CREATE INDEX workflow_nodes_run ON workflow_nodes (run_id);
+
+        CREATE TABLE workflow_cache (
+            workflow_id TEXT NOT NULL,
+            node_id     TEXT NOT NULL,
+            cache_key   TEXT NOT NULL,
+            outputs     TEXT NOT NULL,
+            limitations TEXT NOT NULL,
+            created_at  TEXT NOT NULL,
+            PRIMARY KEY (workflow_id, node_id, cache_key)
+        );
+        """,
+    ),
 )
 
 
