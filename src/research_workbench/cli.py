@@ -536,31 +536,38 @@ def cmd_workflow_run(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
         definition = _load_definition(Path(args.file).expanduser().resolve())
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-        run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}"
-        counter = 1
-        while ctx.registry.exists(run_id):
-            counter += 1
-            run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}-{counter}"
-        ctx.registry.create("run", {
-            "id": run_id,
-            "project_id": definition.project_id,
-            "title": f"Workflow {definition.id}",
-            "created_by": _actor(args),
-            "tool": "research_workbench.workflow",
-            "parameters": {"workflow": definition.id, "nodes": len(definition.nodes)},
-            "limitations": [],
-            "started_at": utc_now(),
-            "run_status": RunStatus.running.value,
-        }, _actor(args))
+        resume = args.resume is not None
+        if resume:
+            run_id = args.resume
+            if not ctx.registry.exists(run_id):
+                raise NotFound(f"No such run: {run_id}")
+        else:
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+            run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}"
+            counter = 1
+            while ctx.registry.exists(run_id):
+                counter += 1
+                run_id = f"run-{stamp}-{content_hash(definition.id)[:8]}-{counter}"
+            ctx.registry.create("run", {
+                "id": run_id,
+                "project_id": definition.project_id,
+                "title": f"Workflow {definition.id}",
+                "created_by": _actor(args),
+                "tool": "research_workbench.workflow",
+                "parameters": {"workflow": definition.id, "nodes": len(definition.nodes)},
+                "limitations": [],
+                "started_at": utc_now(),
+                "run_status": RunStatus.running.value,
+            }, _actor(args))
         tools = default_tools(ctx.toolkit(), args.inkscape)
         spectra = (args.spectra_cli, args.spectra_version) if args.spectra_cli else None
         register_external_tools(tools, spectra=spectra, arspec=args.arspec_cli)
         runner = WorkflowRunner(ctx.workspace, ctx.registry, ctx.gate, tools,
                                 code_revision=args.code_revision)
-        report = runner.run(definition, _actor(args), run_id)
+        report = runner.run(definition, _actor(args), run_id, resume=resume)
         ctx.registry.update(run_id, {
             "run_status": RunStatus.succeeded.value if report["status"] == "succeeded"
+            else RunStatus.cancelled.value if report["status"] == "cancelled"
             else RunStatus.failed.value,
             "finished_at": utc_now(),
         }, _actor(args))
@@ -568,6 +575,22 @@ def cmd_workflow_run(args: argparse.Namespace) -> int:
                  *[f"  {item['node']}: {item['status']}" for item in report["nodes"]]]
         emit(args, report, "\n".join(lines))
         return EXIT_OK if report["status"] == "succeeded" else 1
+    finally:
+        ctx.close()
+
+
+def cmd_workflow_cancel(args: argparse.Namespace) -> int:
+    from .tools import default_tools
+    from .workflow_run import WorkflowRunner
+
+    ctx = Context(args).open()
+    try:
+        runner = WorkflowRunner(ctx.workspace, ctx.registry, ctx.gate,
+                                default_tools(ctx.toolkit(), args.inkscape))
+        path = runner.request_cancel(args.run_id)
+        emit(args, {"run_id": args.run_id, "cancel_marker": str(path)},
+             f"Cancellation requested for {args.run_id}; the run stops before its next node.")
+        return EXIT_OK
     finally:
         ctx.close()
 
@@ -1065,10 +1088,17 @@ def build_parser() -> argparse.ArgumentParser:
     workflow_run.add_argument("--spectra-version", default="unknown",
                               help="spectra-platform version; part of the cache key")
     workflow_run.add_argument("--arspec-cli", help="path to the ArSpecTwin arspec CLI")
+    workflow_run.add_argument("--resume", metavar="RUN_ID",
+                              help="continue an earlier run, reusing nodes that already finished")
     workflow_run.set_defaults(handler=cmd_workflow_run)
     workflow_status = workflow_sub.add_parser("status", parents=[common])
     workflow_status.add_argument("run_id")
     workflow_status.set_defaults(handler=cmd_workflow_status)
+    workflow_cancel = workflow_sub.add_parser("cancel", parents=[common],
+                                              help="ask a running workflow to stop")
+    workflow_cancel.add_argument("run_id")
+    workflow_cancel.add_argument("--inkscape")
+    workflow_cancel.set_defaults(handler=cmd_workflow_cancel)
 
     trace_parser = subparsers.add_parser("trace", parents=[common], help="evidence chain for one object")
     trace_parser.add_argument("id")

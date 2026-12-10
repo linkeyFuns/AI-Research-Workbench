@@ -193,3 +193,81 @@ def test_missing_input_file_fails_the_node(workspace, registry, gate, run_object
     report = make_runner(workspace, registry, gate, adapter).run(parsed, "tester", "run-test")
     assert report["nodes"][0]["status"] == "failed"
     assert adapter.calls == []
+
+
+def test_cancel_stops_the_run_before_the_next_node(workspace, registry, gate, run_object):
+    adapter = RecordingAdapter()
+    runner = make_runner(workspace, registry, gate, adapter)
+    runner.request_cancel("run-test")
+    parsed = parse_definition(definition(node("a"), node("b"), node("c")))
+    report = runner.run(parsed, "tester", "run-test")
+    assert adapter.calls == []
+    assert {item["status"] for item in report["nodes"]} == {"cancelled"}
+    assert report["status"] == "cancelled"
+
+
+def test_cancel_marker_lives_in_the_runs_directory(workspace, registry, gate, run_object):
+    runner = make_runner(workspace, registry, gate, RecordingAdapter())
+    path = runner.request_cancel("run-test")
+    assert path == workspace.directory("runs") / "run-test.cancel"
+    assert runner.is_cancelled("run-test")
+
+
+def test_cancel_blocks_downstream_nodes(workspace, registry, gate, run_object):
+    adapter = RecordingAdapter()
+    runner = make_runner(workspace, registry, gate, adapter)
+    runner.request_cancel("run-test")
+    parsed = parse_definition(definition(
+        node("a"),
+        node("b", depends_on=["a"], inputs=[{"name": "in", "from_node": "a", "from_output": "figure"}]),
+    ))
+    report = runner.run(parsed, "tester", "run-test")
+    statuses = {item["node"]: item["status"] for item in report["nodes"]}
+    assert statuses == {"a": "cancelled", "b": "cancelled"}
+
+
+def test_resume_reuses_nodes_that_already_finished(workspace, registry, gate, run_object):
+    adapter = RecordingAdapter()
+    runner = make_runner(workspace, registry, gate, adapter)
+    parsed = parse_definition(definition(node("a"), node("b")))
+    first = runner.run(parsed, "tester", "run-test")
+    assert adapter.calls == ["a", "b"]
+    adapter.calls.clear()
+    second = runner.run(parsed, "tester", "run-test", resume=True)
+    assert adapter.calls == []
+    assert {item["status"] for item in second["nodes"]} == {"succeeded"}
+    assert "resumed from the earlier attempt" in second["nodes"][0]["log"]
+
+
+def test_resume_reruns_a_node_whose_output_disappeared(workspace, registry, gate, run_object):
+    adapter = RecordingAdapter()
+    runner = make_runner(workspace, registry, gate, adapter)
+    parsed = parse_definition(definition(node("a")))
+    report = runner.run(parsed, "tester", "run-test")
+    (workspace.root / report["nodes"][0]["outputs"]["figure"]).unlink()
+    adapter.calls.clear()
+    runner.run(parsed, "tester", "run-test", resume=True)
+    assert adapter.calls == ["a"]
+
+
+def test_resume_reruns_a_failed_node(workspace, registry, gate, run_object):
+    failing = RecordingAdapter(fail_on={"a"})
+    runner = make_runner(workspace, registry, gate, failing)
+    parsed = parse_definition(definition(node("a")))
+    assert runner.run(parsed, "tester", "run-test")["status"] == "failed"
+    working = RecordingAdapter()
+    make_runner(workspace, registry, gate, working).run(parsed, "tester", "run-test", resume=True)
+    assert working.calls == ["a"]
+
+
+def test_a_fresh_run_does_not_resume(workspace, registry, gate, run_object):
+    """Without --resume the earlier attempt is ignored; only the cache may apply."""
+    adapter = RecordingAdapter()
+    runner = make_runner(workspace, registry, gate, adapter)
+    parsed = parse_definition(definition(node("a", cache=False)))
+    runner.run(parsed, "tester", "run-test")
+    adapter.calls.clear()
+    runner.run(parsed, "tester", "run-test")
+    assert adapter.calls == ["a"]
+    resumed = runner.run(parsed, "tester", "run-test", resume=True)
+    assert "resumed from the earlier attempt" in resumed["nodes"][0]["log"]

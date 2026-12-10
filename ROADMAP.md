@@ -56,6 +56,7 @@
 | 审核要求 | 已完成并验证 | `requires_review` 节点停在 `awaiting_review` 并阻塞下游 |
 | 至少一个真实端到端案例 | 已完成并验证 | [examples/workflow](examples/workflow/README.md)、`tests/integration/test_workflow_example.py` |
 | 外部科研工具适配器 | 已完成并验证 | `src/research_workbench/external_tools.py`；两个 CLI 均已实际执行验证；[案例](examples/external_tools/README.md) |
+| 取消与恢复 | 已完成并验证 | `rwb workflow cancel` / `run --resume`；取消在下一个节点前停止，恢复时复用已完成的节点 |
 | 并行或分布式执行 | 未开始 | 第一阶段按任务书保持稳定串行 |
 
 ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进程方式调用；

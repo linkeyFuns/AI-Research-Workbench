@@ -24,7 +24,10 @@ from .workflow import (WorkflowDefinition, WorkflowNode, topological_order,
                        validate_dependencies)
 
 NODE_STATUSES = ("pending", "running", "succeeded", "cached", "awaiting_review",
-                 "failed", "blocked", "skipped")
+                 "failed", "blocked", "skipped", "cancelled")
+
+# Outcomes that may be reused when a run is resumed.
+REUSABLE = {"succeeded", "cached"}
 
 
 @dataclass
@@ -94,7 +97,8 @@ class NodeOutcome:
     def as_dict(self) -> dict[str, Any]:
         return {
             "node": self.node_id, "status": self.status, "cache_key": self.cache_key,
-            "outputs": self.outputs, "attempts": self.attempts, "artifact_id": self.artifact_id,
+            "outputs": self.outputs, "log": self.log, "attempts": self.attempts,
+            "artifact_id": self.artifact_id,
         }
 
 
@@ -107,12 +111,66 @@ class WorkflowRunner:
         self.tools = tools
         self.code_revision = code_revision
 
-    def run(self, definition: WorkflowDefinition, actor: str, run_id: str) -> dict[str, Any]:
+    def cancel_path(self, run_id: str) -> Path:
+        return self.workspace.directory("runs") / f"{run_id}.cancel"
+
+    def request_cancel(self, run_id: str) -> Path:
+        """Ask a running workflow to stop before its next node."""
+        path = self.cancel_path(run_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(utc_now(), encoding="utf-8", newline="\n")
+        return path
+
+    def is_cancelled(self, run_id: str) -> bool:
+        return self.cancel_path(run_id).is_file()
+
+    def previous_outcomes(self, run_id: str) -> dict[str, NodeOutcome]:
+        """The last recorded outcome for each node of an earlier attempt."""
+        rows = self.registry.db.execute(
+            "SELECT node_id, status, cache_key, outputs, log, attempts, artifact_id "
+            "FROM workflow_nodes WHERE run_id = ? ORDER BY id", (run_id,))
+        latest: dict[str, NodeOutcome] = {}
+        for row in rows:
+            latest[row["node_id"]] = NodeOutcome(
+                row["node_id"], row["status"], row["cache_key"],
+                json.loads(row["outputs"]), row["log"], row["attempts"],
+                row["artifact_id"])
+        return latest
+
+    def _reusable(self, outcome: NodeOutcome) -> bool:
+        if outcome.status not in REUSABLE or not outcome.outputs:
+            return False
+        return all((self.workspace.root / relative).exists()
+                   for relative in outcome.outputs.values())
+
+    def run(self, definition: WorkflowDefinition, actor: str, run_id: str,
+            *, resume: bool = False) -> dict[str, Any]:
         validate_dependencies(definition)
         order = topological_order(definition)
+        if resume:
+            # Resuming is an explicit instruction to continue, so an earlier
+            # cancellation request no longer applies.
+            self.cancel_path(run_id).unlink(missing_ok=True)
+        earlier = self.previous_outcomes(run_id) if resume else {}
         outcomes: dict[str, NodeOutcome] = {}
+        cancelled = False
         for node_id in order:
             node = definition.node(node_id)
+            if self.is_cancelled(run_id):
+                cancelled = True
+            if cancelled:
+                outcomes[node_id] = NodeOutcome(
+                    node_id, "cancelled", log="the run was cancelled before this node")
+                self._record(run_id, definition.id, outcomes[node_id])
+                continue
+            previous = earlier.get(node_id)
+            if previous is not None and self._reusable(previous):
+                outcomes[node_id] = NodeOutcome(
+                    node_id, previous.status, previous.cache_key, previous.outputs,
+                    f"resumed from the earlier attempt: {previous.log}",
+                    previous.attempts, previous.artifact_id)
+                self._record(run_id, definition.id, outcomes[node_id])
+                continue
             blocked_by = self._blocking_upstream(definition, node, outcomes)
             if blocked_by:
                 outcomes[node_id] = NodeOutcome(node_id, "blocked",
@@ -138,7 +196,7 @@ class WorkflowRunner:
             outcome = outcomes.get(dependency)
             if outcome is None:
                 continue
-            if outcome.status in {"failed", "blocked", "awaiting_review"}:
+            if outcome.status in {"failed", "blocked", "awaiting_review", "cancelled"}:
                 blockers.add(dependency)
         for item in node.inputs:
             if item.from_node and outcomes.get(item.from_node) is None:
@@ -295,6 +353,8 @@ class WorkflowRunner:
     @staticmethod
     def _overall(outcomes: dict[str, NodeOutcome]) -> str:
         statuses = {outcome.status for outcome in outcomes.values()}
+        if "cancelled" in statuses:
+            return "cancelled"
         if "failed" in statuses:
             return "failed"
         if "awaiting_review" in statuses:

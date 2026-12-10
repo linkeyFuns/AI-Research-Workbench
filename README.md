@@ -17,7 +17,7 @@
 | 输入变化失效 | 可用 | `rwb invalidate` |
 | 数据保护与凭据扫描 | 可用 | `rwb scan-secrets`、`rwb dataset verify` |
 | 环境能力探测 | 可用 | `rwb doctor` |
-| 串行 DAG 工作流 | 可用 | `rwb workflow validate / run / status` |
+| 串行 DAG 工作流 | 可用，可取消与恢复 | `rwb workflow validate / run / status / cancel`，`run --resume <id>` |
 | 外部科研软件适配 | 可用（spectra-platform、ArSpecTwin） | `rwb workflow run --spectra-cli ... --arspec-cli ...` |
 | 学术规范登记与绑定 | 可用（15 份全部可绑定，109 条规则） | `rwb standards list / show / check` |
 | 图件规范符合性检查 | 可用 | `rwb standards check-artifact <artifact> --standard <id>` |
