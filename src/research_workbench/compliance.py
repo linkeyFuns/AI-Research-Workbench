@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from .errors import ValidationError
 from .figure_style import is_text_font, text_font_candidates
 from .models import Artifact
 from .registry import Registry
@@ -295,4 +296,92 @@ def check_reference_list(text: str, standard: StandardRecord, label: str = "refe
         "manual_checks": list(MANUAL_CHECKS),
         "scope": "identifier codes only; entry completeness, field order and punctuation "
                  "are manual checks",
+    }
+
+
+UNIT_HINT = re.compile(r"[（(\[]\s*([^）)\]]+)\s*[）)\]]\s*$")
+
+
+def _looks_numeric(values: list[str]) -> bool:
+    try:
+        for value in values:
+            float(value.replace(",", "").strip())
+    except ValueError:
+        return False
+    return True
+
+
+def check_table_file(path: Path, standard: StandardRecord | None = None,
+                     label: str | None = None) -> dict[str, Any]:
+    """Check the structure of a CSV table and list what stays a manual check.
+
+    Only structure is decided here: rectangularity, a usable header, a unit on
+    numeric columns and missing cells. Whether the table is scientifically
+    correct, or follows a journal's typographic rules, is not decided.
+    """
+    import csv
+
+    if path.suffix.lower() != ".csv":
+        raise ValidationError("Table checks read UTF-8 CSV files; other formats are manual checks")
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.reader(stream))
+    except (OSError, UnicodeError, csv.Error) as exc:
+        raise ValidationError(f"Cannot read the table: {exc}") from None
+    if len(rows) < 2:
+        raise ValidationError("A table needs a header row and at least one data row")
+
+    header, body = rows[0], rows[1:]
+    findings: list[dict[str, Any]] = []
+    width = len(header)
+
+    ragged = [index + 2 for index, row in enumerate(body) if len(row) != width]
+    if ragged:
+        findings.append({"rule": "rectangular", "status": "finding",
+                         "detail": f"rows with a different column count: {ragged}",
+                         "requirement_level": "required"})
+
+    if any(not cell.strip() for cell in header):
+        findings.append({"rule": "header_present", "status": "finding",
+                         "detail": "the header has an empty column name",
+                         "requirement_level": "required"})
+    duplicates = sorted({name for name in header if header.count(name) > 1})
+    if duplicates:
+        findings.append({"rule": "header_unique", "status": "finding",
+                         "detail": f"duplicate column names: {duplicates}",
+                         "requirement_level": "required"})
+
+    missing_units = []
+    for index, name in enumerate(header):
+        column = [row[index] for row in body if index < len(row) and row[index].strip()]
+        if not column or not _looks_numeric(column):
+            continue
+        if not UNIT_HINT.search(name.strip()):
+            missing_units.append(name)
+    if missing_units:
+        findings.append({"rule": "column_unit", "status": "finding",
+                         "detail": f"numeric columns declare no unit: {missing_units}",
+                         "requirement_level": "guidance"})
+
+    empty = sum(1 for row in body for cell in row if not cell.strip())
+    if empty:
+        findings.append({"rule": "empty_cells", "status": "finding",
+                         "detail": f"{empty} empty cell(s); confirm they are genuinely missing",
+                         "requirement_level": "guidance"})
+
+    manual = list(MANUAL_CHECKS)
+    if standard is not None:
+        for rule in standard.rules:
+            if re.search(r"表|table", rule.statement, re.I):
+                manual.append(f"[{standard.id}] {rule.statement}")
+
+    return {
+        "source": label or str(path),
+        "standard": standard.id if standard is not None else None,
+        "rows": len(body),
+        "columns": width,
+        "findings": findings,
+        "manual_checks": manual,
+        "scope": "table structure only; scientific correctness and typographic rules "
+                 "stay manual checks",
     }

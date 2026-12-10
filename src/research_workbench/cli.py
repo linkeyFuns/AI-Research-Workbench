@@ -1035,6 +1035,26 @@ def cmd_web(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_standards_check_table(args: argparse.Namespace) -> int:
+    from .compliance import check_table_file
+    from .standards import find, load_registry
+
+    record = None
+    if args.standard:
+        record = find(load_registry(_standards_root(args)), args.standard)
+    path = Path(args.file).expanduser().resolve()
+    report = check_table_file(path, record)
+    lines = [f"{path.name}: {report['rows']} rows x {report['columns']} columns"]
+    for item in report["findings"]:
+        lines.append(f"  [{item['status']}] {item['rule']} ({item['requirement_level']}): "
+                     f"{item['detail']}")
+    lines.append("  仍需人工核验:")
+    lines += [f"    - {item}" for item in report["manual_checks"]]
+    emit(args, report, "\n".join(lines))
+    findings = [item for item in report["findings"] if item["status"] == "finding"]
+    return EXIT_OK if not findings else 1
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1409,6 +1429,13 @@ def build_parser() -> argparse.ArgumentParser:
     standards_check_references.add_argument("--standard", required=True)
     standards_check_references.add_argument("file")
     standards_check_references.set_defaults(handler=cmd_standards_check_references)
+    standards_check_table = standards_sub.add_parser(
+        "check-table", parents=[common],
+        help="check the structure of a CSV table and list what stays manual")
+    standards_check_table.add_argument("--standards-root")
+    standards_check_table.add_argument("--standard")
+    standards_check_table.add_argument("file")
+    standards_check_table.set_defaults(handler=cmd_standards_check_table)
 
     return parser
 
