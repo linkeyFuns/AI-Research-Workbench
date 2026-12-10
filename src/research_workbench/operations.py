@@ -7,6 +7,7 @@ permissions, side effects, risk level and error types once, here.
 
 from __future__ import annotations
 
+import inspect
 import json
 from dataclasses import dataclass
 from datetime import date
@@ -37,6 +38,30 @@ class Operation:
     risk_level: str
     error_types: tuple[str, ...]
     handler: Callable[..., Any]
+
+    @property
+    def parameters(self) -> list[dict[str, Any]]:
+        """Arguments the operation takes, derived from its own signature."""
+        signature = inspect.signature(self.handler)
+        result = []
+        for name, parameter in signature.parameters.items():
+            if name == "session":
+                continue
+            annotation = parameter.annotation
+            if annotation is inspect.Parameter.empty:
+                type_name = "str"
+            elif isinstance(annotation, str):
+                # ``from __future__ import annotations`` leaves these as text.
+                type_name = annotation
+            else:
+                type_name = getattr(annotation, "__name__", "str")
+            result.append({
+                "name": name,
+                "required": parameter.default is inspect.Parameter.empty,
+                "default": None if parameter.default is inspect.Parameter.empty else parameter.default,
+                "type": type_name,
+            })
+        return result
 
     @property
     def meta(self) -> dict[str, Any]:

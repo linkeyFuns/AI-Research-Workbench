@@ -94,3 +94,19 @@ def test_knowledge_endpoint_writes_into_the_workspace(client, workspace):
     response = client.post("/api/operations/knowledge_card", json={"reference_id": "ref-1"})
     assert response.status_code == 200
     assert (workspace.root / "knowledge" / "card-ref-1.md").is_file()
+
+
+def test_operations_list_exposes_parameter_names(client):
+    listed = {item["name"]: item for item in client.get("/api/operations").json()}
+    names = [p["name"] for p in listed["object_show"]["parameters"]]
+    assert names == ["object_id"]
+    assert listed["object_show"]["parameters"][0]["required"] is True
+    assert listed["object_list"]["parameters"][1]["required"] is False
+
+
+def test_the_page_is_served_and_says_approval_is_not_here(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "AI Research Workbench" in response.text
+    assert "审批与发布须在命令行由人完成" in response.text
+    assert "/api/operations" in response.text

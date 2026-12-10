@@ -15,6 +15,7 @@ from typing import Any
 from ..config import Workspace
 from ..errors import ValidationError, WorkbenchError
 from ..operations import OPERATIONS, WITHHELD, Operation, open_session
+from .page import WORKBENCH_PAGE
 
 API_PREFIX = "/api"
 LOOPBACK_ONLY = True
@@ -37,6 +38,7 @@ def create_app(workspace_path: str | Path | Workspace | None = None,
                standards_root: Path | None = None):
     """Build the FastAPI application for one workspace."""
     from fastapi import FastAPI, HTTPException, Request
+    from fastapi.responses import HTMLResponse
 
     app = FastAPI(
         title="AI Research Workbench",
@@ -60,7 +62,12 @@ def create_app(workspace_path: str | Path | Workspace | None = None,
     @app.get(f"{API_PREFIX}/operations")
     def list_operations() -> list[dict[str, Any]]:
         return [{"name": operation.name, "description": operation.description,
-                 **operation.meta} for operation in OPERATIONS]
+                 "parameters": operation.parameters, **operation.meta}
+                for operation in OPERATIONS]
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def index() -> str:
+        return WORKBENCH_PAGE
 
     @app.post(f"{API_PREFIX}/operations/{{name}}")
     def run_operation(name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
