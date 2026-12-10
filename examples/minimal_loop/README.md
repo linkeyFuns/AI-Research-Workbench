@@ -67,7 +67,7 @@ python examples/minimal_loop/run_demo.py --workspace ~/ResearchWorkspace/demo
 
 | 问题 | 状态 |
 | --- | --- |
-| diagram / composite / poster 的 PDF/PNG 导出 | **blocked**：本机 Inkscape 已安装但当前会话不可执行（`WinError 5`）。本案例因此只使用不依赖 Inkscape 的数据图与 PPT 路线 |
+| diagram / composite / poster 的 PDF/PNG 导出 | 已解决：官方便携版 Inkscape 1.4.4 装在仓库外的 `_local_tools/`，工具链自动识别。本案例仍只使用数据图与 PPT 路线 |
 | 人工审核 | **待办**：脚本刻意不代替人做批准，成果停留在 `machine_checked` |
 | 正式发布 | **未执行**：需要绑定具体学术规范版本并完成人工批准 |
 

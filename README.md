@@ -10,7 +10,8 @@
 
 | 能力 | 状态 | 入口 |
 | --- | --- | --- |
-| 科研图件、PPT、海报生成 | 可用（端到端导出受环境限制，见下） | `04_Toolkit/research_workbench.py` |
+| 科研图件、PPT、海报生成 | 可用，端到端链路已验收 | `04_Toolkit/research_workbench.py` |
+| 任务文件契约校验 | 可用 | `rwb task validate <task.json>` |
 | 科研对象登记与追溯 | 可用 | `rwb project / experiment / dataset / artifact / trace` |
 | 成果发布门禁 | 可用 | `rwb review check / submit / approve / release` |
 | 输入变化失效 | 可用 | `rwb invalidate` |
@@ -97,4 +98,5 @@ Linux 下解释器为 `.local_validation/workbench-env/bin/python`，命令为 `
 - [当前状态审计](docs/architecture/CURRENT_STATE.md)
 - [目标架构](docs/architecture/TARGET_ARCHITECTURE.md)
 - [差距分析](docs/architecture/GAP_ANALYSIS.md)
+- [外部仓库接口核查](docs/integrations/EXTERNAL_INTERFACES.md)
 - [ADR-0001](docs/decisions/ADR-0001-modular-monolith-and-workspace-boundary.md)

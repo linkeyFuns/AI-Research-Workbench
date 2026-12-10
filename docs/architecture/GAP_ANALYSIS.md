@@ -31,14 +31,14 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 
 | # | 要求 | 整改前 | 本轮结果 | 状态 |
 | --- | --- | --- | --- | --- |
-| 10 | 标准 Python 包 | 无 `pyproject.toml` | `pyproject.toml`、可选依赖、`rwb` 入口、`uv.lock` 待生成 | implemented |
-| 11 | 依赖锁定 | 分散在多个 requirements 文件 | 核心依赖入 `pyproject.toml`；`uv.lock` 未生成 | partial |
+| 10 | 标准 Python 包 | 无 `pyproject.toml` | `pyproject.toml`、可选依赖、`rwb` 入口、`uv.lock` 已生成 | implemented |
+| 11 | 依赖锁定 | 分散在多个 requirements 文件 | 核心依赖入 `pyproject.toml`，`uv.lock` 已生成 | implemented |
 | 12 | `rwb doctor` | 不存在 | Python、依赖、外部工具、字体、工作区、可用与不可用能力及修复建议 | implemented / tested |
 | 13 | 核心代码模块化 | 两个大文件承担全部职责 | 新包按职责拆分；`04_Toolkit` 保留兼容入口未迁移 | partial |
-| 14 | 统一任务 Schema | `task.json` 靠运行时逐字段读取 | 科研对象有 Pydantic 契约与版本化 JSON Schema；**旧 `task.json` 尚无独立 Schema 文件** | partial |
-| 15 | 自动化测试 | 8 个测试文件，无统一入口 | 新增 66 项测试；新旧测试均通过 | implemented / tested |
+| 14 | 统一任务 Schema | `task.json` 靠运行时逐字段读取 | 科研对象与 `task.json` 均有 Pydantic 契约与版本化 JSON Schema；未知字段拒绝 | implemented / tested |
+| 15 | 自动化测试 | 8 个测试文件，无统一入口 | 新增 80 项测试；新旧测试均通过 | implemented / tested |
 | 16 | 持续集成 | 不存在 | `.github/workflows/ci.yml`：Windows/Linux、Python 3.11/3.13、新旧测试、Schema、审查与证据、链接、凭据、打包 | implemented；**未在 GitHub 上实际运行** |
-| 17 | 旧 `task.json` 兼容 | — | 旧入口完全未改动，回归测试与基线一致 | verified |
+| 17 | 旧 `task.json` 兼容 | — | 旧入口完全未改动；两份既有示例任务通过新契约校验 | verified |
 
 ## P2：长期能力
 
@@ -48,7 +48,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 19 | 学术规范引擎 | 规范库存在，规则未机器可执行 | planned（阶段 12） |
 | 20 | 证据链与 Claim 管理 | 已实现对象关系与追溯；Claim 对象未建模 | partial |
 | 21 | Zotero / Obsidian 适配 | 未实现 | planned（阶段 13） |
-| 22 | ArSpecTwin / spectra-platform 适配 | 未实现；本轮未检查两个外部仓库的实际接口 | planned |
+| 22 | ArSpecTwin / spectra-platform 适配 | 未实现；已核查两个仓库的实际接口与许可约束 | planned（见 [接口核查](../integrations/EXTERNAL_INTERFACES.md)） |
 | 23 | FastAPI / Web UI / MCP Server | 架构预留，未创建占位模块 | planned（阶段 14） |
 | 24 | 科学验证测试（数值、单位、不确定度） | 未实现 | planned |
 
@@ -59,15 +59,15 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 迁移或删除 `05_Research/` | 属“大规模删除历史证据”，需要额外明确授权 |
 | 拆分 `research_layout.py` / `research_workbench.py` | 会触及已验证的渲染链路；本轮先建立新包与门禁，迁移留待后续小步提交 |
 | 清理 Git 历史 | 未发现需要清理的敏感信息；且属需授权操作 |
-| 生成 `uv.lock` | 需要在目标环境实际解析依赖；本轮仅在隔离环境中安装验证 |
+| 生成 `uv.lock` | 已在第二轮生成；Linux 与 Python 3.11 仍未实跑 |
 | 复核 `00_Standards/` 官方现行版本 | 需逐项访问官方来源，属阶段 12 |
 
 ## 仍存在的风险
 
 | 风险 | 等级 | 说明 |
 | --- | --- | --- |
-| 端到端导出链路在本机未验收 | P0 | Inkscape 已安装但当前会话不可执行；diagram/composite/poster 的 PDF/PNG 导出仍为 blocked |
 | CI 未实际运行 | P1 | 工作流文件已提交，但未在 GitHub 上执行过，不能写作已验证 |
 | 公开仓库仍含案例数据 | P0 | `05_Research/` 尚未迁出；本轮只建立边界机制，未移动文件 |
+| `04_Toolkit/vendor/` 授权未核验 | P0 | 两份脚本无许可声明却位于公开仓库；按用户指示保留待核验 |
 | 规范现行性未复核 | P1 | 正式任务绑定规范版本前必须重新核验官方来源 |
-| 旧 `task.json` 无独立 Schema | P1 | 未知字段目前由运行时逐字段读取，可能静默忽略科研信息 |
+| 外部仓库接口未执行验证 | P1 | ArSpecTwin 与 spectra-platform 只读取了接口定义，未运行任何命令 |

@@ -75,18 +75,20 @@ python -X utf8 -m pytest -q -rs
 
 | 结果 | 数量 | 说明 |
 | --- | --- | --- |
-| 通过 | 37 | 含打包器、批量光谱、谱线候选、审查清单、证据摘要、主题与版式回归 |
-| 跳过 | 3 | 2 项端到端导出（缺 Inkscape CLI）、1 项符号链接（系统权限） |
+| 通过 | 39 | 含打包器、批量光谱、谱线候选、审查清单、证据摘要、主题与版式回归，以及两项端到端生成测试 |
+| 跳过 | 1 | 符号链接用例（系统权限） |
 | 失败 | 0 | — |
 
-`test_research_workbench.py` 的两项端到端测试覆盖了工作站的完整生成链路，但因本机 Inkscape 不可执行而**跳过**。
-因此“图件 + PPT + 海报一次生成”的完整链路在本机仍为 **blocked**，不能写作已验收。
+`test_research_workbench.py` 的两项端到端测试覆盖图件、PPT、海报一次生成、PDF/PNG 导出与输入替换。
+整改开始时这两项因 Inkscape 不可执行而跳过（基线 37 通过 / 3 跳过）；
+安装官方便携版 Inkscape 1.4.4 后转为通过，**完整生成链路已在本机验收**。
 
 ## 环境限制（实测）
 
 | 能力 | 实际结果 |
 | --- | --- |
-| Inkscape | 已安装（Appx 1.4.40.0），但当前会话执行返回 `WinError 5 拒绝访问`；PATH 上只有 `.cmd` 包装脚本，工具链按设计拒绝包装脚本 |
+| Inkscape | 官方便携版 1.4.4（`dcaf3e7, 2026-05-05`），位于仓库外的 `_local_tools/Inkscape-1.4.4/`；工具链按既有钩子自动识别 |
+| Inkscape（Appx 版） | 系统另装有 Appx 1.4.40.0，但直接 `CreateProcess` 返回 `WinError 5`，不可用 |
 | LibreOffice | 可用（`C:\Program Files\LibreOffice`，26.8.3.1） |
 | pandoc | 不在 PATH |
 | CJK 字体 | Microsoft YaHei、SimHei、SimSun 均已安装 |
@@ -96,7 +98,7 @@ python -X utf8 -m pytest -q -rs
 
 | 项目 | 整改前状态 |
 | --- | --- |
-| `pyproject.toml` / 依赖锁定 | 不存在 |
+| `pyproject.toml` / 依赖锁定 | 不存在；本轮已建立 `pyproject.toml` 与 `uv.lock` |
 | 统一 CLI | 不存在，只有 `04_Toolkit` 下的独立脚本 |
 | 科研对象模型与存储 | 不存在 |
 | 发布门禁状态机 | 不存在；`report.json` 只有 `generated/draft/partial/failed` |
@@ -106,6 +108,7 @@ python -X utf8 -m pytest -q -rs
 | GitHub Actions | 不存在 |
 | `docs/` 架构与决策记录 | 不存在 |
 | `THIRD_PARTY_NOTICES.md` | 不存在（许可边界只写在 `LICENSE` 末尾） |
+| 任务文件契约 | 无；`task.json` 由运行时逐字段读取，未知字段可能被静默忽略 |
 
 ## 已发现的差异与风险
 

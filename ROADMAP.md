@@ -18,11 +18,12 @@
 | 许可证整改 | P0 | 已完成 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、README 更正 |
 | 科研发布门禁 | P0 | 已完成并验证 | `src/research_workbench/gate.py`，`tests/unit/test_gate.py` |
 | 输入变化失效机制 | P0 | 已完成并验证 | `src/research_workbench/invalidation.py`，`tests/unit/test_invalidation.py` |
-| 依赖与软件包标准化 | P1 | 部分完成 | `pyproject.toml` 已建立；`uv.lock` 未生成 |
+| 依赖与软件包标准化 | P1 | 已完成并验证 | `pyproject.toml`、`uv.lock`、`rwb doctor` |
 | `rwb doctor` | P1 | 已完成并验证 | `src/research_workbench/doctor.py` |
+| 统一任务 Schema | P1 | 已完成并验证 | `src/research_workbench/task_schema.py`、`schemas/task.v1.json`、`rwb task validate` |
 | GitHub Actions | P1 | 已实现待验证 | `.github/workflows/ci.yml`，尚未在 GitHub 上运行 |
-| 统一文档体系 | P1 | 部分完成 | 本轮建立 `docs/architecture`、`docs/decisions`、`ROADMAP.md`、`SECURITY.md`；`docs/user-guide` 等尚未建立 |
-| 现有功能回归测试 | P1 | 已完成并验证 | 旧工具链 37 通过 / 3 跳过，与基线一致 |
+| 统一文档体系 | P1 | 部分完成 | 本轮建立 `docs/architecture`、`docs/decisions`、`docs/integrations`、`ROADMAP.md`、`SECURITY.md`；`docs/user-guide` 等尚未建立 |
+| 现有功能回归测试 | P1 | 已完成并验证 | 旧工具链 39 通过 / 1 跳过，端到端生成链路已验收 |
 
 ## 阶段 10：科研对象与本地工作区
 
@@ -45,7 +46,9 @@
 计划内容：DAG 定义与验证、循环依赖检测、拓扑排序、节点执行、失败传播、
 内容变化失效、有条件缓存复用、外部科研工具接口、至少一个真实端到端案例。
 
-依赖：阶段 10 完成；外部仓库 `ArSpecTwin` 与 `spectra-platform` 的实际接口核查。
+依赖：阶段 10 完成；外部仓库接口核查已完成（见 [接口核查](docs/integrations/EXTERNAL_INTERFACES.md)），
+但两个仓库的命令均**未实际执行**，适配器不得声称集成成功。
+ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进程方式调用。
 
 ## 阶段 12：规范与证据引擎
 
