@@ -9,6 +9,7 @@ import json
 import pytest
 
 from research_workbench.mcp import WITHHELD, Context, build_server
+from research_workbench.operations import open_session
 
 pytest.importorskip("mcp", reason="the MCP server needs the mcp extra")
 
@@ -88,8 +89,8 @@ def test_workspace_describe_reports_the_open_workspace(server):
 
 def test_object_list_and_show_read_the_index(server):
     context = server[1]
-    with context.session() as (registry, _):
-        registry.create("project", {"id": "p1", "title": "P", "created_by": "t",
+    with open_session(context.workspace_path, context.standards_root) as session:
+        session.registry.create("project", {"id": "p1", "title": "P", "created_by": "t",
                                     "limitations": []}, "t")
     listed = json.loads(_text(call(server[0], "object_list", {"kind": "project"})))
     assert listed[0]["id"] == "p1"
@@ -100,8 +101,8 @@ def test_object_list_and_show_read_the_index(server):
 
 def test_review_check_reports_what_is_missing_without_deciding(server):
     context = server[1]
-    with context.session() as (registry, _):
-        registry.create("artifact", {"id": "art-1", "title": "A",
+    with open_session(context.workspace_path, context.standards_root) as session:
+        session.registry.create("artifact", {"id": "art-1", "title": "A",
                                      "artifact_type": "figure", "created_by": "t",
                                      "limitations": []}, "t")
     payload = json.loads(_text(call(server[0], "review_check", {"artifact_id": "art-1"})))
@@ -111,8 +112,8 @@ def test_review_check_reports_what_is_missing_without_deciding(server):
 
 def test_knowledge_card_writes_a_note(server):
     context = server[1]
-    with context.session() as (registry, _):
-        registry.create("reference", {"id": "ref-1", "title": "Paper",
+    with open_session(context.workspace_path, context.standards_root) as session:
+        session.registry.create("reference", {"id": "ref-1", "title": "Paper",
                                       "created_by": "t", "doi": "10.1/x",
                                       "limitations": []}, "t")
     payload = json.loads(_text(call(server[0], "knowledge_card", {"reference_id": "ref-1"})))
@@ -123,15 +124,15 @@ def test_knowledge_card_writes_a_note(server):
 
 def test_read_only_tools_do_not_change_the_index(server):
     context = server[1]
-    with context.session() as (registry, _):
-        registry.create("project", {"id": "p1", "title": "P", "created_by": "t",
+    with open_session(context.workspace_path, context.standards_root) as session:
+        session.registry.create("project", {"id": "p1", "title": "P", "created_by": "t",
                                     "limitations": []}, "t")
-        before = registry.events()
+        before = session.registry.events()
     call(server[0], "object_list", {"kind": "project"})
     call(server[0], "object_show", {"object_id": "p1"})
     call(server[0], "trace_object", {"object_id": "p1"})
-    with context.session() as (registry, _):
-        assert registry.events() == before
+    with open_session(context.workspace_path, context.standards_root) as session:
+        assert session.registry.events() == before
 
 
 def _text(result):

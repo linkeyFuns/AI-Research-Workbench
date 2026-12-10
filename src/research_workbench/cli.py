@@ -1024,6 +1024,17 @@ def cmd_mcp(args: argparse.Namespace) -> int:
     return mcp_main(args.workspace, _standards_root(args) if args.standards_root else None)
 
 
+def cmd_web(args: argparse.Namespace) -> int:
+    from .api import serve
+
+    workspace = args.workspace
+    if workspace is None:
+        workspace = str(load_workspace(None).config_path)
+    serve(workspace, _standards_root(args) if args.standards_root else None,
+          host=args.host, port=args.port)
+    return EXIT_OK
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1355,6 +1366,15 @@ def build_parser() -> argparse.ArgumentParser:
     knowledge_weekly.add_argument("--since", help="ISO date; defaults to seven days ago")
     knowledge_weekly.add_argument("--until", help="ISO date; defaults to today")
     knowledge_weekly.set_defaults(handler=cmd_knowledge_weekly)
+
+    web_parser = subparsers.add_parser(
+        "web", parents=[common],
+        help="serve the same scoped operations over loopback HTTP")
+    web_parser.add_argument("--standards-root")
+    web_parser.add_argument("--host", default="127.0.0.1",
+                            help="loopback address only; remote access needs authentication")
+    web_parser.add_argument("--port", type=int, default=8765)
+    web_parser.set_defaults(handler=cmd_web)
 
     mcp_parser = subparsers.add_parser(
         "mcp", parents=[common],

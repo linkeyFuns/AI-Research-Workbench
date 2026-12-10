@@ -27,6 +27,7 @@
 | 成果复用 | 可用 | `rwb artifact reuse <源成果> --task <新形式>` |
 | Zotero 导入 | 可用（未经真实库验证） | `rwb reference import-zotero` |
 | MCP 服务 | 可用 | `rwb mcp --workspace <路径>`；只暴露只读与低风险操作 |
+| 本地 HTTP 服务 | 可用 | `rwb web --workspace <路径>`；仅监听回环地址，与 MCP 共用同一套操作 |
 | 科研论断与文献证据 | 可用 | `rwb claim create / link / show / review`、`rwb reference create` |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 

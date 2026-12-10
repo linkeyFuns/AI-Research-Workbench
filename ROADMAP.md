@@ -166,8 +166,8 @@ Nature Materials 的 AIP 页面已摘录最大图宽 180 mm、最低 300 dpi、
 | MCP Server | 已完成并验证 | `rwb mcp`；14 个只读或低风险工具，每个标明权限、副作用、风险等级与错误类型 |
 | 审批类操作对 Agent 不可达 | 已完成并验证 | 批准、发布、生成、运行、导入均不在 MCP 工具集中 |
 | 稳定 CLI 与 Python API | 已完成并验证 | `rwb` 命令与 `research_workbench` 包 |
-| FastAPI 服务 | 未开始 | — |
-| 本地 Web UI | 未开始 | — |
+| FastAPI 服务 | 已完成并验证 | `rwb web`；与 MCP 共用同一套操作定义，仅监听回环地址 |
+| 本地 Web UI | 未开始 | 服务层已就绪，前端未开发 |
 | Agent 任务管理、人工审核界面 | 未开始 | — |
 
 ## 待决策事项
