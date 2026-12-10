@@ -21,7 +21,7 @@
 | 依赖与软件包标准化 | P1 | 已完成并验证 | `pyproject.toml`、`uv.lock`、`rwb doctor` |
 | `rwb doctor` | P1 | 已完成并验证 | `src/research_workbench/doctor.py` |
 | 统一任务 Schema | P1 | 已完成并验证 | `src/research_workbench/task_schema.py`、`schemas/task.v1.json`、`rwb task validate` |
-| GitHub Actions | P1 | 已实现待验证 | `.github/workflows/ci.yml`，尚未在 GitHub 上运行 |
+| GitHub Actions | P1 | 已完成并验证 | `.github/workflows/ci.yml`，7 个任务全部通过 |
 | 统一文档体系 | P1 | 部分完成 | 本轮建立 `docs/architecture`、`docs/decisions`、`docs/integrations`、`ROADMAP.md`、`SECURITY.md`；`docs/user-guide` 等尚未建立 |
 | 现有功能回归测试 | P1 | 已完成并验证 | 旧工具链 Windows 39 通过 / 1 跳过、Linux 38 通过 / 2 跳过 |
 

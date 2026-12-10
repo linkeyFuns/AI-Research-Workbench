@@ -37,7 +37,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 13 | 核心代码模块化 | 两个大文件承担全部职责 | 新包按职责拆分；`04_Toolkit` 保留兼容入口未迁移 | partial |
 | 14 | 统一任务 Schema | `task.json` 靠运行时逐字段读取 | 科研对象与 `task.json` 均有 Pydantic 契约与版本化 JSON Schema；未知字段拒绝 | implemented / tested |
 | 15 | 自动化测试 | 8 个测试文件，无统一入口 | 新增 110 项测试；新旧测试均通过 | implemented / tested |
-| 16 | 持续集成 | 不存在 | `.github/workflows/ci.yml`：Windows/Linux、Python 3.11/3.13、新旧测试、Schema、审查与证据、链接、凭据、打包 | implemented；**未在 GitHub 上实际运行** |
+| 16 | 持续集成 | 不存在 | 7 个任务全部通过（Windows/Linux、Python 3.11/3.13、新旧测试、Schema、审查与证据、链接、凭据、打包） | implemented / verified |
 | 17 | 旧 `task.json` 兼容 | — | 旧入口完全未改动；两份既有示例任务通过新契约校验 | verified |
 
 ## P2：长期能力
@@ -66,8 +66,8 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 
 | 风险 | 等级 | 说明 |
 | --- | --- | --- |
-| CI 未实际运行 | P1 | 工作流文件已提交，但未在 GitHub 上执行过，不能写作已验证 |
-| 公开仓库仍含案例数据 | P0 | `05_Research/` 尚未迁出；本轮只建立边界机制，未移动文件 |
+| 外部工具未在 CI 验证 | P2 | CI 不安装 spectra-platform 与 ArSpecTwin，相关集成测试在 CI 上整体跳过 |
+| 公开仓库仍含案例数据 | P2 | 已逐案例核查：全部为公开数据、文献提取事实或明确标注的模拟数据，无私有数据，不满足迁移触发条件 |
 | `04_Toolkit/vendor/` 授权未核验 | P0 | 两份脚本无许可声明却位于公开仓库；按用户指示保留待核验 |
 | 规范现行性未复核 | P1 | 正式任务绑定规范版本前必须重新核验官方来源 |
 | 外部工具未在 Linux 验证 | P1 | 两个外部 CLI 只在 Windows 上实际执行过 |
