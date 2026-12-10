@@ -140,9 +140,18 @@ Nature Materials 的 AIP 页面已摘录最大图宽 180 mm、最低 300 dpi、
 
 ## 阶段 13：知识管理与自动化成果生产
 
-状态：**未开始**。
+状态：**部分完成**。
 
-计划内容：Zotero 适配器、Markdown/Obsidian 输出、实验报告与科研周报、成果复用、论文素材。
+| 任务 | 状态 | 证据 |
+| --- | --- | --- |
+| Markdown/Obsidian 输出 | 已完成并验证 | `src/research_workbench/knowledge.py`，笔记写入工作区 `knowledge/` |
+| 文献卡片 | 已完成并验证 | `rwb knowledge card`；记录 DOI、阅读位置、阅读状态并链接所支持或反对的论断 |
+| 实验报告 | 已完成并验证 | `rwb knowledge experiment-report`；列出登记字段并关联数据、运行与成果 |
+| 科研周报 | 已完成并验证 | `rwb knowledge weekly`；按期间汇总登记变动、成果状态、论断状态与未解决事项 |
+| Zotero 适配器 | 未开始 | — |
+| 论文与学位论文素材 | 未开始 | — |
+
+笔记只渲染已登记对象、已记录事件与已声明局限，不生成无法追溯的文字。
 
 ## 阶段 14：统一人机交互
 

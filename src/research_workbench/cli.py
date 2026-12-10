@@ -786,6 +786,54 @@ def cmd_standards_check_references(args: argparse.Namespace) -> int:
     return EXIT_OK if not findings else 1
 
 
+def cmd_knowledge_card(args: argparse.Namespace) -> int:
+    from .knowledge import literature_card, write_note
+
+    ctx = Context(args).open()
+    try:
+        content = literature_card(ctx.registry, args.id)
+        path = write_note(ctx.workspace, f"card-{args.id}", content)
+        emit(args, {"path": str(path), "object": args.id},
+             f"Wrote {path}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
+def cmd_knowledge_experiment_report(args: argparse.Namespace) -> int:
+    from .knowledge import experiment_report, write_note
+
+    ctx = Context(args).open()
+    try:
+        content = experiment_report(ctx.registry, args.id)
+        path = write_note(ctx.workspace, f"experiment-{args.id}", content)
+        emit(args, {"path": str(path), "object": args.id},
+             f"Wrote {path}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
+def cmd_knowledge_weekly(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from .knowledge import default_week, weekly_report, write_note
+
+    ctx = Context(args).open()
+    try:
+        if args.since and args.until:
+            since, until = date.fromisoformat(args.since), date.fromisoformat(args.until)
+        else:
+            since, until = default_week()
+        content = weekly_report(ctx.registry, args.project, since, until)
+        path = write_note(ctx.workspace, f"weekly-{since.isoformat()}-{until.isoformat()}", content)
+        emit(args, {"path": str(path), "since": since.isoformat(), "until": until.isoformat()},
+             f"Wrote {path}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1048,6 +1096,22 @@ def build_parser() -> argparse.ArgumentParser:
     claim_review.add_argument("--evidence", required=True)
     claim_review.add_argument("--rationale")
     claim_review.set_defaults(handler=cmd_claim_review)
+
+    knowledge = subparsers.add_parser("knowledge", parents=[common],
+                                       help="render Markdown notes from registered objects")
+    knowledge_sub = knowledge.add_subparsers(dest="knowledge_command", required=True)
+    knowledge_card = knowledge_sub.add_parser("card", parents=[common],
+                                              help="literature card for one reference")
+    knowledge_card.add_argument("id")
+    knowledge_card.set_defaults(handler=cmd_knowledge_card)
+    knowledge_experiment = knowledge_sub.add_parser("experiment-report", parents=[common])
+    knowledge_experiment.add_argument("id")
+    knowledge_experiment.set_defaults(handler=cmd_knowledge_experiment_report)
+    knowledge_weekly = knowledge_sub.add_parser("weekly", parents=[common])
+    knowledge_weekly.add_argument("--project", required=True)
+    knowledge_weekly.add_argument("--since", help="ISO date; defaults to seven days ago")
+    knowledge_weekly.add_argument("--until", help="ISO date; defaults to today")
+    knowledge_weekly.set_defaults(handler=cmd_knowledge_weekly)
 
     standards = subparsers.add_parser("standards", parents=[common])
     standards.add_argument("--standards-root", help="repository root that contains 00_Standards")
