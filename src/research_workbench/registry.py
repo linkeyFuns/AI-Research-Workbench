@@ -16,7 +16,8 @@ from .hashing import canonical_json, content_hash, sha256_file
 from .models import FileRef, ResearchObject, build, model_for, utc_now
 from .paths import resolve_within
 
-RELATIONS = ("derived_from", "produced", "reviewed", "supports", "contradicts", "supersedes")
+RELATIONS = ("derived_from", "produced", "reviewed", "supports", "contradicts", "supersedes",
+             "addresses", "tests", "uses", "implements")
 
 
 class Registry:

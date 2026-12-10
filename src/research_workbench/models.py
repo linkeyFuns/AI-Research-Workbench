@@ -247,6 +247,89 @@ class Artifact(ResearchObject):
     caption: str | None = None
 
 
+class ResearchQuestion(ResearchObject):
+    """A scientific question the project sets out to answer."""
+
+    kind: Literal["research_question"] = "research_question"
+    question: str = Field(min_length=1)
+    motivation: str | None = None
+    scope: str | None = Field(default=None, description="What the question does and does not cover.")
+    answered: bool = False
+
+
+class Hypothesis(ResearchObject):
+    """A testable proposition, with what would count against it."""
+
+    kind: Literal["hypothesis"] = "hypothesis"
+    question_id: Identifier | None = None
+    statement: str = Field(min_length=1)
+    falsification: str = Field(
+        min_length=1, description="What observation would count against this hypothesis.")
+    predictions: list[str] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+
+
+class Sample(ResearchObject):
+    """A physical sample, so its identity survives across experiments."""
+
+    kind: Literal["sample"] = "sample"
+    sample_code: str = Field(min_length=1)
+    composition: str | None = None
+    preparation: str | None = None
+    storage: str | None = None
+    parent_sample_id: Identifier | None = None
+
+
+class Instrument(ResearchObject):
+    """An instrument and the configuration it was used in."""
+
+    kind: Literal["instrument"] = "instrument"
+    instrument_type: str = Field(min_length=1)
+    manufacturer: str | None = None
+    model: str | None = None
+    serial: str | None = None
+    configuration: dict[str, str] = Field(default_factory=dict)
+    calibration: str | None = Field(default=None, description="Calibration basis and date.")
+    calibration_due: str | None = None
+
+
+class Model(ResearchObject):
+    """A scientific computation model, with the range it is valid in."""
+
+    kind: Literal["model"] = "model"
+    model_type: str = Field(min_length=1)
+    equations: str | None = None
+    assumptions: list[str] = Field(default_factory=list)
+    parameters: dict[str, str] = Field(default_factory=dict)
+    validity_range: str | None = Field(
+        default=None, description="Where the model is applicable and where it is not.")
+    software: str | None = None
+    reference_ids: list[Identifier] = Field(default_factory=list)
+
+
+class AgentActivity(ResearchObject):
+    """One AI operation, with its scope and whether a human approved it."""
+
+    kind: Literal["agent_activity"] = "agent_activity"
+    agent: str = Field(min_length=1)
+    action: str = Field(min_length=1)
+    target_id: Identifier | None = None
+    inputs: list[str] = Field(default_factory=list)
+    outputs: list[str] = Field(default_factory=list)
+    rationale: str | None = None
+    requires_human_approval: bool = True
+    approved_by: str | None = None
+    approved_at: str | None = None
+
+    @model_validator(mode="after")
+    def _approval_is_recorded(self) -> "AgentActivity":
+        if self.approved_by and not self.approved_at:
+            raise ValueError("An approval needs the time it was given")
+        if self.approved_at and not self.approved_by:
+            raise ValueError("An approval needs the person who gave it")
+        return self
+
+
 class Reference(ResearchObject):
     """A literature or external source, with the exact position it was read at."""
 
@@ -353,6 +436,12 @@ OBJECT_MODELS: dict[str, type[ResearchObject]] = {
     "review": Review,
     "reference": Reference,
     "claim": Claim,
+    "research_question": ResearchQuestion,
+    "hypothesis": Hypothesis,
+    "sample": Sample,
+    "instrument": Instrument,
+    "model": Model,
+    "agent_activity": AgentActivity,
 }
 
 
@@ -391,6 +480,7 @@ __all__ = [
     "EvidenceKind", "ReadStatus", "ClaimStatus",
     "StrictModel", "SourceRecord", "FileRef", "ResearchObject",
     "Project", "Experiment", "Dataset", "Run", "Artifact", "DimensionReview", "Review",
-    "Reference", "Claim",
+    "Reference", "Claim", "ResearchQuestion", "Hypothesis", "Sample", "Instrument",
+    "Model", "AgentActivity",
     "OBJECT_MODELS", "model_for", "build",
 ]

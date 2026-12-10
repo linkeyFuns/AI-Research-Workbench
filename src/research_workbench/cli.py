@@ -834,6 +834,83 @@ def cmd_knowledge_weekly(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+# (command, object kind, required options, optional options)
+# An option is (flag, attribute, append?) or (flag, attribute, append?, "key=value").
+OBJECT_GROUPS: tuple[tuple[str, str, tuple, tuple], ...] = (
+    ("question", "research_question", (("--question", "question", False),),
+     (("--motivation", "motivation", False), ("--scope", "scope", False))),
+    ("hypothesis", "hypothesis",
+     (("--statement", "statement", False), ("--falsification", "falsification", False)),
+     (("--question-id", "question_id", False), ("--prediction", "predictions", True),
+      ("--assumption", "assumptions", True))),
+    ("sample", "sample", (("--sample-code", "sample_code", False),),
+     (("--composition", "composition", False), ("--preparation", "preparation", False),
+      ("--storage", "storage", False), ("--parent-sample", "parent_sample_id", False))),
+    ("instrument", "instrument", (("--instrument-type", "instrument_type", False),),
+     (("--manufacturer", "manufacturer", False), ("--model-name", "model", False),
+      ("--serial", "serial", False), ("--configuration", "configuration", True, "key=value"),
+      ("--calibration", "calibration", False), ("--calibration-due", "calibration_due", False))),
+    ("model", "model", (("--model-type", "model_type", False),),
+     (("--equations", "equations", False), ("--assumption", "assumptions", True),
+      ("--parameter", "parameters", True, "key=value"),
+      ("--validity-range", "validity_range", False), ("--software", "software", False),
+      ("--reference-id", "reference_ids", True))),
+    ("agent-activity", "agent_activity",
+     (("--agent", "agent", False), ("--action", "action", False)),
+     (("--target", "target_id", False), ("--input", "inputs", True),
+      ("--output", "outputs", True), ("--rationale", "rationale", False),
+      ("--approved-by", "approved_by", False), ("--approved-at", "approved_at", False))),
+)
+
+
+def _make_create(kind: str):
+    def handler(args: argparse.Namespace) -> int:
+        ctx = Context(args).open()
+        try:
+            payload = {
+                "id": args.id, "title": args.title, "created_by": _actor(args),
+                "project_id": args.project, "classification": args.classification,
+                "limitations": args.limitation or [],
+            }
+            for spec in OBJECT_GROUPS[next(
+                    index for index, item in enumerate(OBJECT_GROUPS) if item[1] == kind)][2:]:
+                for flag, attribute, *rest in spec:
+                    value = getattr(args, attribute, None)
+                    if value in (None, [], ""):
+                        continue
+                    if len(rest) == 2:  # key=value pairs
+                        payload[attribute] = dict(item.split("=", 1) for item in value)
+                    else:
+                        payload[attribute] = value
+            return _create(ctx, kind, payload)
+        finally:
+            ctx.close()
+
+    return handler
+
+
+def _make_list(kind: str):
+    def handler(args: argparse.Namespace) -> int:
+        ctx = Context(args).open()
+        try:
+            return _list(ctx, kind)
+        finally:
+            ctx.close()
+
+    return handler
+
+
+def _make_show(kind: str):
+    def handler(args: argparse.Namespace) -> int:
+        ctx = Context(args).open()
+        try:
+            return _show(ctx, args.id)
+        finally:
+            ctx.close()
+
+    return handler
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1096,6 +1173,27 @@ def build_parser() -> argparse.ArgumentParser:
     claim_review.add_argument("--evidence", required=True)
     claim_review.add_argument("--rationale")
     claim_review.set_defaults(handler=cmd_claim_review)
+
+    for name, kind, required, optional in OBJECT_GROUPS:
+        group = subparsers.add_parser(name, parents=[common])
+        group_sub = group.add_subparsers(dest=f"{name}_command", required=True)
+        create = group_sub.add_parser("create", parents=[common])
+        create.add_argument("--id", required=True)
+        create.add_argument("--title", required=True)
+        create.add_argument("--project")
+        create.add_argument("--classification",
+                            choices=[item.value for item in DataClassification],
+                            default=DataClassification.internal.value)
+        create.add_argument("--limitation", action="append")
+        for flag, attribute, *rest in required + optional:
+            create.add_argument(flag, action="append" if rest and rest[0] else None,
+                                dest=attribute)
+        create.set_defaults(handler=_make_create(kind))
+        listing = group_sub.add_parser("list", parents=[common])
+        listing.set_defaults(handler=_make_list(kind))
+        show = group_sub.add_parser("show", parents=[common])
+        show.add_argument("id")
+        show.set_defaults(handler=_make_show(kind))
 
     knowledge = subparsers.add_parser("knowledge", parents=[common],
                                        help="render Markdown notes from registered objects")

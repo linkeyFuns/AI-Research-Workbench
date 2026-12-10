@@ -31,7 +31,8 @@
 
 | 任务 | 状态 | 证据 |
 | --- | --- | --- |
-| 核心科研对象 Schema | 已完成并验证 | `src/research_workbench/models.py`、`schemas/*.v1.json`、`tests/unit/test_models.py`、`test_schemas.py` |
+| 核心科研对象 Schema | 已完成并验证 | 14 类对象：项目、科学问题、假设、实验、样品、仪器、数据集、模型、运行、文献、论断、成果、审查、AI 操作记录 |
+| 对象间关系 | 已完成并验证 | 关系含 addresses / tests / uses / implements，可从科学问题一路追到成果 |
 | SQLite 存储与迁移 | 已完成并验证 | `src/research_workbench/db.py` |
 | 项目 / 实验 / 数据集登记 | 已完成并验证 | `registry.py`、`cli.py`，`tests/unit/test_registry.py` |
 | 运行记录 | 已完成并验证 | `pipeline.py` |
