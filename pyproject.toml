@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-research-workbench"
+version = "0.1.0"
+description = "A standards-driven, reproducible, human-AI collaborative research workspace."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "linkeyFuns" }]
+keywords = ["research", "reproducibility", "provenance", "scientific-figures"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+# Needed only when generating figures, slide decks and posters through 04_Toolkit.
+generation = [
+  "matplotlib>=3.8,<4",
+  "Pillow>=10,<14",
+  "python-pptx==1.0.2",
+  "PyMuPDF>=1.24",
+]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+rwb = "research_workbench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/linkeyFuns/AI-Research-Workbench"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_workbench"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/research_workbench", "schemas", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["error::DeprecationWarning:research_workbench.*"]

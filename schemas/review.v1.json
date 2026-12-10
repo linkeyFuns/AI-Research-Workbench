@@ -1,0 +1,385 @@
+{
+  "$defs": {
+    "DataClassification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "DataClassification",
+      "type": "string"
+    },
+    "DimensionReview": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "not_applicable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Applicable Reason"
+        },
+        "status": {
+          "$ref": "#/$defs/ReviewStatus"
+        }
+      },
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "title": "DimensionReview",
+      "type": "object"
+    },
+    "ObjectStatus": {
+      "enum": [
+        "draft",
+        "planned",
+        "active",
+        "completed",
+        "failed",
+        "abandoned",
+        "archived",
+        "blocked",
+        "deprecated"
+      ],
+      "title": "ObjectStatus",
+      "type": "string"
+    },
+    "ReviewDimension": {
+      "enum": [
+        "scientific_correctness",
+        "academic_compliance",
+        "visual_communication",
+        "editability",
+        "reproducibility",
+        "research_integrity"
+      ],
+      "title": "ReviewDimension",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "pass",
+        "needs_revision",
+        "fail",
+        "not_applicable",
+        "pending"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "SourceKind": {
+      "enum": [
+        "experiment",
+        "public",
+        "simulation",
+        "diagram",
+        "literature",
+        "original",
+        "ai_concept"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "description": "Where the content came from, and where exactly to check it.",
+      "properties": {
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "kind": {
+          "$ref": "#/$defs/SourceKind"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, section, figure or table number.",
+          "title": "Locator"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "unverified": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unverified",
+          "type": "array"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "kind",
+        "reference"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/linkeyFuns/AI-Research-Workbench/schemas/review.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "classification": {
+      "$ref": "#/$defs/DataClassification",
+      "default": "internal"
+    },
+    "content_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "minLength": 1,
+      "title": "Created By",
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "dimensions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DimensionReview"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/ReviewDimension"
+      },
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "evidence_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Paths",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "review",
+      "default": "review",
+      "title": "Kind",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "overall": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Project Id"
+    },
+    "purpose_and_scope": {
+      "minLength": 1,
+      "title": "Purpose And Scope",
+      "type": "string"
+    },
+    "references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "reviewed_at": {
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "$ref": "#/$defs/ObjectStatus",
+      "default": "draft"
+    },
+    "target_content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Target Content Hash",
+      "type": "string"
+    },
+    "target_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "target_standard_and_version": {
+      "minLength": 1,
+      "title": "Target Standard And Version",
+      "type": "string"
+    },
+    "target_version": {
+      "minimum": 1,
+      "title": "Target Version",
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "unresolved": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved",
+      "type": "array"
+    },
+    "updated_at": {
+      "title": "Updated At",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "created_by",
+    "limitations",
+    "target_id",
+    "target_version",
+    "target_content_hash",
+    "reviewer",
+    "purpose_and_scope",
+    "target_standard_and_version",
+    "dimensions",
+    "overall"
+  ],
+  "title": "review.v1",
+  "type": "object"
+}
