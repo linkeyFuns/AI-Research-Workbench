@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 linkeyFuns
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+本许可仅覆盖本仓库作者原创的代码与文档。以下内容不适用本许可，其权利归
+各自权利人，再分发须遵循原始许可并保留出处：
+
+- 00_Standards/ 下各出版社 AI 政策、期刊投稿指南、学位论文规范的摘录与
+  结构化整理，原始文件版权归各出版社、期刊与院校所有；
+- 05_Research/plasma_spectroscopy/DEMO-006-CO2-NRP-OES/source/ 下的公开
+  数据集，原始许可为 CC BY 4.0（DOI 10.4121/20254665.v1，作者 Matteo
+  Salden 等）；
+- 02_Templates/ 与 03_Assets/ 中引用的第三方字体、模板母版与矢量素材。
