@@ -14,7 +14,7 @@ from typing import Any
 
 from . import __version__
 from .config import Workspace
-from .generation import available_external_tools
+from .generation import available_external_tools, probe_inkscape
 from .safety import redact
 
 PACKAGES = ("pydantic", "PyYAML", "matplotlib", "Pillow", "python-pptx", "PyMuPDF")
@@ -77,7 +77,9 @@ def workspace_report(workspace: Workspace | None) -> dict[str, Any]:
 
 def doctor(workspace: Workspace | None = None, toolkit: Path | None = None) -> dict[str, Any]:
     versions = package_versions()
-    tools = available_external_tools()
+    # The pipeline uses whatever the toolkit itself resolves, so ask it first.
+    toolkit_inkscape = probe_inkscape(toolkit) if toolkit is not None else None
+    tools = available_external_tools({"inkscape": toolkit_inkscape})
     capabilities = []
     for name, requirement, purpose, suggestion in CAPABILITIES:
         if requirement in tools:

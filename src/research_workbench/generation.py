@@ -114,21 +114,29 @@ def _probe(executable: str, flag: str) -> bool:
     return process.returncode == 0
 
 
-def available_external_tools() -> dict[str, str | None]:
+def verify_tool(tool: str, executable: str) -> bool:
+    return _probe(executable, VERSION_FLAGS[tool])
+
+
+def available_external_tools(extra: dict[str, str | None] | None = None) -> dict[str, str | None]:
     """Executable discovery plus an actual run, so the answer reflects reality.
 
     Shell shims (``.bat``/``.cmd``) are ignored, matching the toolkit's own
     resolver, because a wrapper cannot be validated as the real CLI.
+    ``extra`` supplies candidates the caller already knows about, such as the
+    path the toolkit itself would resolve.
     """
     found: dict[str, str | None] = {}
-    for tool, (names, extra) in TOOL_CANDIDATES.items():
+    for tool, (names, extra_locations) in TOOL_CANDIDATES.items():
         candidates = [path for path in (shutil.which(name) for name in names) if path]
-        candidates += [path for path in extra if Path(path).is_file()]
-        usable = next(
+        candidates += [path for path in extra_locations if Path(path).is_file()]
+        supplied = (extra or {}).get(tool)
+        if supplied:
+            candidates.insert(0, supplied)
+        found[tool] = next(
             (path for path in candidates
              if Path(path).suffix.lower() not in (".bat", ".cmd")
              and _probe(path, VERSION_FLAGS[tool])),
             None,
         )
-        found[tool] = usable
     return found
