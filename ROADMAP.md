@@ -24,6 +24,7 @@
 | GitHub Actions | P1 | 已完成并验证 | `.github/workflows/ci.yml`，7 个任务全部通过 |
 | 统一文档体系 | P1 | 部分完成 | 本轮建立 `docs/architecture`、`docs/decisions`、`docs/integrations`、`ROADMAP.md`、`SECURITY.md`；`docs/user-guide` 等尚未建立 |
 | 现有功能回归测试 | P1 | 已完成并验证 | 旧工具链 Windows 39 通过 / 1 跳过、Linux 38 通过 / 2 跳过 |
+| 科学验证测试 | P1 | 已完成并验证 | `tests/scientific/` 59 项：单位换算、线形、不确定度传播、波长标定与强度处理 |
 
 ## 阶段 10：科研对象与本地工作区
 

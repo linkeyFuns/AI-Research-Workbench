@@ -50,7 +50,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 21 | Zotero / Obsidian 适配 | 未实现 | planned（阶段 13） |
 | 22 | ArSpecTwin / spectra-platform 适配 | 两个 CLI 均已实际执行验证并实现适配器；真实端到端案例已跑通 | implemented / tested |
 | 23 | FastAPI / Web UI / MCP Server | 架构预留，未创建占位模块 | planned（阶段 14） |
-| 24 | 科学验证测试（数值、单位、不确定度） | 未实现 | planned |
+| 24 | 科学验证测试（数值、单位、不确定度） | 59 项已实现：SI 常数与光子能量、Edlen 空气折射率、高斯/洛伦兹/Voigt 线形（含对直接卷积的 0.02% 验证）、GUM 一阶传播（含相关情形）、波长标定与强度处理 | implemented / tested |
 
 ## 本轮明确未做的事
 
