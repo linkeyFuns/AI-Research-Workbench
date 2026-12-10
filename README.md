@@ -24,6 +24,8 @@
 | 按规范出图 | 可用 | `rwb artifact generate --standard <id>` 时自动应用该规范的字体、字号与栏宽 |
 | 参考文献标识检查 | 可用 | `rwb standards check-references <文件> --standard <id>` |
 | 知识笔记 | 可用 | `rwb knowledge card / experiment-report / weekly` |
+| 成果复用 | 可用 | `rwb artifact reuse <源成果> --task <新形式>` |
+| Zotero 导入 | 可用（未经真实库验证） | `rwb reference import-zotero` |
 | 科研论断与文献证据 | 可用 | `rwb claim create / link / show / review`、`rwb reference create` |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 

@@ -322,6 +322,57 @@ def cmd_artifact_generate(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+def cmd_artifact_reuse(args: argparse.Namespace) -> int:
+    """Build a new presentation of an existing result without regenerating it."""
+    import json as _json
+
+    from .pipeline import Loop
+    from .standards import find, load_registry
+
+    ctx = Context(args).open()
+    try:
+        source = ctx.registry.get(args.source)
+        outputs = {Path(item.path).name: item.path
+                   for item in ctx.registry.registered_files(args.source)}
+        if not outputs:
+            raise ValidationError(f"{args.source} has no registered files to reuse")
+        bindings = {}
+        for entry in args.bind or []:
+            name, equal, target = entry.partition("=")
+            if not equal or name not in outputs and target not in outputs:
+                raise ValidationError(
+                    f"--bind expects INPUT_ID=SOURCE_FILE; known files: {', '.join(sorted(outputs))}")
+            bindings[name] = outputs.get(target, target)
+        task_path = Path(args.task).expanduser().resolve()
+        payload = _json.loads(task_path.read_text(encoding="utf-8-sig"))
+        for entry in payload.get("inputs", []):
+            if entry["id"] in bindings:
+                entry["path"] = str((ctx.workspace.root / bindings[entry["id"]]).resolve())
+        derived = task_path.with_name(task_path.stem + "-reuse.json")
+        derived.write_text(_json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
+
+        standard = None
+        if args.standard:
+            try:
+                standard = find(load_registry(_standards_root(args)), args.standard)
+            except NotFound:
+                standard = None
+        loop = Loop(ctx.workspace, ctx.registry, ctx.gate, ctx.toolkit())
+        result = loop.generate(
+            task=derived, project_id=args.project, artifact_id=args.id,
+            title=args.title, artifact_type=args.type, actor=_actor(args),
+            standard_id=args.standard, inkscape=args.inkscape,
+            reason=f"reuse of {args.source}", standard=standard,
+        )
+        ctx.registry.link(args.id, args.source, "derived_from", _actor(args))
+        result["reused_from"] = args.source
+        emit(args, result, f"{args.id} reuses {args.source}; status {result['artifact_state']}")
+        return EXIT_OK if result["exit_code"] == 0 else 1
+    finally:
+        ctx.close()
+
+
 def cmd_artifact_list(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -674,6 +725,39 @@ def cmd_reference_create(args: argparse.Namespace) -> int:
             "read_status": args.read_status, "read_by": args.read_by, "read_at": args.read_at,
             "classification": args.classification, "limitations": args.limitation or [],
         })
+    finally:
+        ctx.close()
+
+
+def cmd_reference_import_zotero(args: argparse.Namespace) -> int:
+    from .zotero import locate_library, read_items, to_reference_payload
+
+    ctx = Context(args).open()
+    try:
+        library = locate_library(args.zotero_data)
+        items = read_items(library, args.collection)
+        created, skipped = [], []
+        for index, item in enumerate(items, start=1):
+            reference_id = f"{args.prefix}{index:04d}"
+            if ctx.registry.exists(reference_id):
+                skipped.append({"key": item.key, "reason": f"{reference_id} already exists"})
+                continue
+            try:
+                payload = to_reference_payload(item, reference_id,
+                                               classification=args.classification)
+            except ValidationError as exc:
+                skipped.append({"key": item.key, "reason": str(exc)})
+                continue
+            obj = ctx.registry.create("reference", payload, _actor(args))
+            created.append({"id": obj.id, "key": item.key, "title": obj.title})
+        report = {"library": str(library), "read": len(items),
+                  "created": created, "skipped": skipped}
+        lines = [f"Read {len(items)} item(s) from {library.name}",
+                 f"created {len(created)}, skipped {len(skipped)}"]
+        lines += [f"  {entry['id']}  {entry['title'][:60]}" for entry in created]
+        lines += [f"  skipped {entry['key']}: {entry['reason']}" for entry in skipped]
+        emit(args, report, "\n".join(lines))
+        return EXIT_OK
     finally:
         ctx.close()
 
@@ -1061,6 +1145,21 @@ def build_parser() -> argparse.ArgumentParser:
     generate_parser.add_argument("--standards-root",
                                 help="repository root that contains 00_Standards")
     generate_parser.set_defaults(handler=cmd_artifact_generate)
+    reuse = artifact_sub.add_parser(
+        "reuse", parents=[common],
+        help="build a new presentation of an existing artifact without regenerating it")
+    reuse.add_argument("source", help="artifact whose result is reused")
+    reuse.add_argument("--task", required=True, help="task describing the new presentation")
+    reuse.add_argument("--project", required=True)
+    reuse.add_argument("--id", required=True)
+    reuse.add_argument("--title", required=True)
+    reuse.add_argument("--type", default="presentation")
+    reuse.add_argument("--bind", action="append", metavar="INPUT_ID=SOURCE_FILE",
+                       help="bind a task input to a file of the source artifact")
+    reuse.add_argument("--standard")
+    reuse.add_argument("--standards-root")
+    reuse.add_argument("--inkscape")
+    reuse.set_defaults(handler=cmd_artifact_reuse)
     listing = artifact_sub.add_parser("list", parents=[common])
     listing.add_argument("--project")
     listing.set_defaults(handler=cmd_artifact_list)
@@ -1164,6 +1263,16 @@ def build_parser() -> argparse.ArgumentParser:
     reference_create.set_defaults(handler=cmd_reference_create)
     reference_list = reference_sub.add_parser("list", parents=[common])
     reference_list.set_defaults(handler=cmd_reference_list)
+    reference_zotero = reference_sub.add_parser(
+        "import-zotero", parents=[common],
+        help="read a local Zotero library and register its items as references")
+    reference_zotero.add_argument("--zotero-data", help="Zotero data directory or zotero.sqlite")
+    reference_zotero.add_argument("--collection", help="only items in this collection")
+    reference_zotero.add_argument("--prefix", default="zotero-")
+    reference_zotero.add_argument("--classification",
+                                 choices=[item.value for item in DataClassification],
+                                 default=DataClassification.internal.value)
+    reference_zotero.set_defaults(handler=cmd_reference_import_zotero)
     reference_show = reference_sub.add_parser("show", parents=[common])
     reference_show.add_argument("id")
     reference_show.set_defaults(handler=cmd_reference_show)

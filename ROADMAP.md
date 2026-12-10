@@ -151,7 +151,8 @@ Nature Materials 的 AIP 页面已摘录最大图宽 180 mm、最低 300 dpi、
 | 文献卡片 | 已完成并验证 | `rwb knowledge card`；记录 DOI、阅读位置、阅读状态并链接所支持或反对的论断 |
 | 实验报告 | 已完成并验证 | `rwb knowledge experiment-report`；列出登记字段并关联数据、运行与成果 |
 | 科研周报 | 已完成并验证 | `rwb knowledge weekly`；按期间汇总登记变动、成果状态、论断状态与未解决事项 |
-| Zotero 适配器 | 未开始 | — |
+| Zotero 适配器 | 已实现待验证 | `src/research_workbench/zotero.py`、`rwb reference import-zotero`；按公开 schema 实现并用合成库测试，**未对真实 Zotero 库验证** |
+| 成果复用 | 已完成并验证 | `rwb artifact reuse`；从已登记成果构建新形式，溯源链记录 derived_from，复用文件与源字节一致 |
 | 论文与学位论文素材 | 未开始 | — |
 
 笔记只渲染已登记对象、已记录事件与已声明局限，不生成无法追溯的文字。
