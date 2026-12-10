@@ -631,6 +631,109 @@ def cmd_standards_check(args: argparse.Namespace) -> int:
     return EXIT_OK if not problems else 1
 
 
+def cmd_reference_create(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        return _create(ctx, "reference", {
+            "id": args.id, "title": args.title, "created_by": _actor(args),
+            "project_id": args.project, "doi": args.doi, "url": args.url,
+            "stable_id": args.stable_id, "locator": args.locator,
+            "evidence_kind": args.evidence_kind, "excerpt": args.excerpt,
+            "read_status": args.read_status, "read_by": args.read_by, "read_at": args.read_at,
+            "classification": args.classification, "limitations": args.limitation or [],
+        })
+    finally:
+        ctx.close()
+
+
+def cmd_reference_list(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        return _list(ctx, "reference")
+    finally:
+        ctx.close()
+
+
+def cmd_reference_show(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        return _show(ctx, args.id)
+    finally:
+        ctx.close()
+
+
+def cmd_claim_create(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        return _create(ctx, "claim", {
+            "id": args.id, "title": args.title, "created_by": _actor(args),
+            "project_id": args.project, "statement": args.statement,
+            "applicability": args.applicability,
+            "model_assumptions": args.assumption or [],
+            "uncertainty": args.uncertainty,
+            "alternative_explanations": args.alternative or [],
+            "classification": args.classification, "limitations": args.limitation or [],
+        })
+    finally:
+        ctx.close()
+
+
+def cmd_claim_list(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        return _list(ctx, "claim")
+    finally:
+        ctx.close()
+
+
+def cmd_claim_show(args: argparse.Namespace) -> int:
+    from .claims import evidence, problems
+
+    ctx = Context(args).open()
+    try:
+        claim = ctx.registry.get(args.id)
+        payload = claim.model_dump(mode="json")
+        payload["evidence"] = evidence(ctx.registry, args.id)
+        payload["problems"] = problems(ctx.registry, args.id)
+        lines = [f"{claim.id}  [{claim.claim_status.value}]",
+                 f"  {claim.statement}",
+                 f"  supporting: {', '.join(item['id'] for item in payload['evidence']['supporting']) or 'none'}",
+                 f"  contradicting: {', '.join(item['id'] for item in payload['evidence']['contradicting']) or 'none'}"]
+        if payload["problems"]:
+            lines.append("  阻碍接受:")
+            lines += [f"    - {item}" for item in payload["problems"]]
+        emit(args, payload, "\n".join(lines))
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
+def cmd_claim_link(args: argparse.Namespace) -> int:
+    ctx = Context(args).open()
+    try:
+        ctx.registry.link(args.evidence_id, args.id, args.relation, _actor(args))
+        emit(args, {"claim": args.id, "evidence": args.evidence_id, "relation": args.relation},
+             f"{args.evidence_id} {args.relation} {args.id}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
+def cmd_claim_review(args: argparse.Namespace) -> int:
+    from .claims import review_claim
+
+    ctx = Context(args).open()
+    try:
+        claim = review_claim(ctx.registry, args.id, reviewer=args.reviewer,
+                             decision=args.decision, evidence_text=args.evidence,
+                             actor=_actor(args), rationale=args.rationale)
+        emit(args, claim.model_dump(mode="json"),
+             f"{claim.id} is now {claim.claim_status.value}")
+        return EXIT_OK
+    finally:
+        ctx.close()
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -827,6 +930,70 @@ def build_parser() -> argparse.ArgumentParser:
 
     scan_parser = subparsers.add_parser("scan-secrets", parents=[common])
     scan_parser.set_defaults(handler=cmd_scan)
+
+    reference = subparsers.add_parser("reference", parents=[common])
+    reference_sub = reference.add_subparsers(dest="reference_command", required=True)
+    reference_create = reference_sub.add_parser("create", parents=[common])
+    reference_create.add_argument("--id", required=True)
+    reference_create.add_argument("--title", required=True)
+    reference_create.add_argument("--project")
+    reference_create.add_argument("--doi")
+    reference_create.add_argument("--url")
+    reference_create.add_argument("--stable-id")
+    reference_create.add_argument("--locator", help="page, section, figure or table")
+    reference_create.add_argument("--evidence-kind",
+                                  choices=("quote", "transcription", "paraphrase", "ai_inference"),
+                                  default="paraphrase")
+    reference_create.add_argument("--excerpt")
+    reference_create.add_argument("--read-status", choices=("unread", "read", "verified"),
+                                  default="unread")
+    reference_create.add_argument("--read-by")
+    reference_create.add_argument("--read-at")
+    reference_create.add_argument("--classification", choices=[item.value for item in DataClassification],
+                                  default=DataClassification.internal.value)
+    reference_create.add_argument("--limitation", action="append")
+    reference_create.set_defaults(handler=cmd_reference_create)
+    reference_list = reference_sub.add_parser("list", parents=[common])
+    reference_list.set_defaults(handler=cmd_reference_list)
+    reference_show = reference_sub.add_parser("show", parents=[common])
+    reference_show.add_argument("id")
+    reference_show.set_defaults(handler=cmd_reference_show)
+
+    claim = subparsers.add_parser("claim", parents=[common])
+    claim_sub = claim.add_subparsers(dest="claim_command", required=True)
+    claim_create = claim_sub.add_parser("create", parents=[common])
+    claim_create.add_argument("--id", required=True)
+    claim_create.add_argument("--title", required=True)
+    claim_create.add_argument("--statement", required=True)
+    claim_create.add_argument("--project")
+    claim_create.add_argument("--applicability")
+    claim_create.add_argument("--assumption", action="append")
+    claim_create.add_argument("--uncertainty")
+    claim_create.add_argument("--alternative", action="append")
+    claim_create.add_argument("--classification", choices=[item.value for item in DataClassification],
+                              default=DataClassification.internal.value)
+    claim_create.add_argument("--limitation", action="append")
+    claim_create.set_defaults(handler=cmd_claim_create)
+    claim_list = claim_sub.add_parser("list", parents=[common])
+    claim_list.set_defaults(handler=cmd_claim_list)
+    claim_show = claim_sub.add_parser("show", parents=[common])
+    claim_show.add_argument("id")
+    claim_show.set_defaults(handler=cmd_claim_show)
+    claim_link = claim_sub.add_parser("link", parents=[common],
+                                      help="attach evidence to a claim")
+    claim_link.add_argument("id")
+    claim_link.add_argument("evidence_id")
+    claim_link.add_argument("--relation", choices=("supports", "contradicts"), default="supports")
+    claim_link.set_defaults(handler=cmd_claim_link)
+    claim_review = claim_sub.add_parser("review", parents=[common],
+                                        help="record the human decision on a claim")
+    claim_review.add_argument("id")
+    claim_review.add_argument("--reviewer", required=True)
+    claim_review.add_argument("--decision", choices=("accepted", "contested", "refuted", "withdrawn"),
+                              required=True)
+    claim_review.add_argument("--evidence", required=True)
+    claim_review.add_argument("--rationale")
+    claim_review.set_defaults(handler=cmd_claim_review)
 
     standards = subparsers.add_parser("standards", parents=[common])
     standards.add_argument("--standards-root", help="repository root that contains 00_Standards")

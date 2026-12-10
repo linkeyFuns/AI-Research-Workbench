@@ -46,7 +46,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | --- | --- | --- | --- |
 | 18 | 科研工作流引擎（DAG） | 串行 DAG、依赖验证、循环检测、失败传播、内容缓存、审核要求与真实端到端案例已实现；外部工具适配器与并行执行未实现 | partial |
 | 19 | 学术规范引擎 | 统一登记、机器可执行图件规则、缺口记录、版本绑定已实现；官方现行版本未复核，15 份中 0 份可绑定 | partial |
-| 20 | 证据链与 Claim 管理 | 已实现对象关系与追溯；Claim 对象未建模 | partial |
+| 20 | 证据链与 Claim 管理 | Claim 与 Reference 对象、证据关联、接受门禁与成果发布约束已实现 | implemented / tested |
 | 21 | Zotero / Obsidian 适配 | 未实现 | planned（阶段 13） |
 | 22 | ArSpecTwin / spectra-platform 适配 | 两个 CLI 均已实际执行验证并实现适配器；真实端到端案例已跑通 | implemented / tested |
 | 23 | FastAPI / Web UI / MCP Server | 架构预留，未创建占位模块 | planned（阶段 14） |

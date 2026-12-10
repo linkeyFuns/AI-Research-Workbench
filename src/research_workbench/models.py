@@ -77,6 +77,30 @@ class ArtifactState(str, Enum):
     superseded = "superseded"
 
 
+class EvidenceKind(str, Enum):
+    """How a piece of literature evidence relates to the source text."""
+
+    quote = "quote"
+    transcription = "transcription"
+    paraphrase = "paraphrase"
+    ai_inference = "ai_inference"
+
+
+class ReadStatus(str, Enum):
+    unread = "unread"
+    read = "read"
+    verified = "verified"
+
+
+class ClaimStatus(str, Enum):
+    proposed = "proposed"
+    supported = "supported"
+    contested = "contested"
+    refuted = "refuted"
+    accepted = "accepted"
+    withdrawn = "withdrawn"
+
+
 class ReviewDimension(str, Enum):
     scientific_correctness = "scientific_correctness"
     academic_compliance = "academic_compliance"
@@ -223,6 +247,48 @@ class Artifact(ResearchObject):
     caption: str | None = None
 
 
+class Reference(ResearchObject):
+    """A literature or external source, with the exact position it was read at."""
+
+    kind: Literal["reference"] = "reference"
+    doi: str | None = None
+    url: str | None = None
+    stable_id: str | None = Field(default=None, description="Any other stable identifier.")
+    locator: str | None = Field(
+        default=None, description="Page, section, figure or table number the evidence comes from.")
+    evidence_kind: EvidenceKind = EvidenceKind.paraphrase
+    excerpt: str | None = None
+    read_status: ReadStatus = ReadStatus.unread
+    read_by: str | None = None
+    read_at: str | None = None
+
+    @model_validator(mode="after")
+    def _identifier_and_reading(self) -> "Reference":
+        if not (self.doi or self.url or self.stable_id):
+            raise ValueError("A reference needs a DOI, a URL or another stable identifier")
+        if self.read_status is ReadStatus.verified:
+            if not (self.read_by and self.read_at and self.locator):
+                raise ValueError(
+                    "A verified reference needs read_by, read_at and the exact locator; "
+                    "matching a title or abstract is not verification"
+                )
+        elif self.read_status is ReadStatus.read and not self.locator:
+            raise ValueError("A read reference needs the locator it was read at")
+        return self
+
+
+class Claim(ResearchObject):
+    """A scientific assertion with its supporting and contradicting evidence."""
+
+    kind: Literal["claim"] = "claim"
+    statement: str = Field(min_length=1)
+    applicability: str | None = None
+    model_assumptions: list[str] = Field(default_factory=list)
+    uncertainty: str | None = None
+    alternative_explanations: list[str] = Field(default_factory=list)
+    claim_status: ClaimStatus = ClaimStatus.proposed
+
+
 class DimensionReview(StrictModel):
     status: ReviewStatus
     evidence: str = Field(min_length=1)
@@ -285,6 +351,8 @@ OBJECT_MODELS: dict[str, type[ResearchObject]] = {
     "run": Run,
     "artifact": Artifact,
     "review": Review,
+    "reference": Reference,
+    "claim": Claim,
 }
 
 
@@ -320,7 +388,9 @@ __all__ = [
     "SCHEMA_VERSION", "ID_PATTERN", "Identifier", "utc_now",
     "DataClassification", "SourceKind", "ObjectStatus", "RunStatus", "ArtifactState",
     "ReviewDimension", "ReviewStatus", "VETO_DIMENSIONS",
+    "EvidenceKind", "ReadStatus", "ClaimStatus",
     "StrictModel", "SourceRecord", "FileRef", "ResearchObject",
     "Project", "Experiment", "Dataset", "Run", "Artifact", "DimensionReview", "Review",
+    "Reference", "Claim",
     "OBJECT_MODELS", "model_for", "build",
 ]

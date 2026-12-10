@@ -198,9 +198,23 @@ class Gate:
                 raise GateError(f"Release blocked: {name.value} is {review.dimensions[name].status.value}")
         if not artifact.standard_id:
             raise GateError("Release requires the artifact to be bound to an academic standard version")
+        self._require_accepted_claims(artifact)
         if self.standards is not None:
             self.require_bindable_standard(artifact.standard_id)
         return self._move(artifact, ArtifactState.released, actor, "released")
+
+    def _require_accepted_claims(self, artifact: Artifact) -> None:
+        """A released artifact may not depend on a claim that is not accepted."""
+        from .models import Claim, ClaimStatus
+
+        for dependency in artifact.dependencies:
+            if not self.registry.exists(dependency):
+                continue
+            obj = self.registry.get(dependency)
+            if isinstance(obj, Claim) and obj.claim_status is not ClaimStatus.accepted:
+                raise GateError(
+                    f"Release blocked: claim {obj.id} is {obj.claim_status.value}, not accepted"
+                )
 
     def require_bindable_standard(self, standard_id: str):
         """A formal release must name a registered standard with a specific version."""
