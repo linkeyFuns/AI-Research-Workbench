@@ -291,14 +291,23 @@ def cmd_dataset_verify(args: argparse.Namespace) -> int:
 
 
 def cmd_artifact_generate(args: argparse.Namespace) -> int:
+    from .standards import find, load_registry
+
     ctx = Context(args).open()
     try:
+        standard = None
+        if args.standard:
+            try:
+                standard = find(load_registry(_standards_root(args)), args.standard)
+            except NotFound:
+                standard = None
         loop = Loop(ctx.workspace, ctx.registry, ctx.gate, ctx.toolkit())
         result = loop.generate(
             task=Path(args.task), project_id=args.project, artifact_id=args.id,
             title=args.title, artifact_type=args.type, actor=_actor(args),
             dataset_ids=args.dataset or [], standard_id=args.standard,
             caption=args.caption, inkscape=args.inkscape, reason=args.reason,
+            standard=standard,
         )
         text = (f"Artifact {result['artifact_id']} is {result['artifact_state']}\n"
                 f"  run: {result['run_id']} ({result['run_status']})\n"
@@ -879,6 +888,8 @@ def build_parser() -> argparse.ArgumentParser:
     generate_parser.add_argument("--caption")
     generate_parser.add_argument("--reason")
     generate_parser.add_argument("--inkscape")
+    generate_parser.add_argument("--standards-root",
+                                help="repository root that contains 00_Standards")
     generate_parser.set_defaults(handler=cmd_artifact_generate)
     listing = artifact_sub.add_parser("list", parents=[common])
     listing.add_argument("--project")

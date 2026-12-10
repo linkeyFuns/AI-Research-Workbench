@@ -60,6 +60,8 @@ class OutputBase(StrictModel):
     theme: str | None = None
     source_kind: SourceKind | None = None
     source_reference: str | None = None
+    font_family: str | None = Field(
+        default=None, description="Font family for figure labels; overrides the toolkit default.")
 
     @model_validator(mode="after")
     def _known_theme(self) -> "OutputBase":

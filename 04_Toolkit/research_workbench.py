@@ -323,7 +323,8 @@ class Workbench:
 
                 if len(next(csv.reader(file), [])) != 2:
                     raise ValueError("A line plot expects an x column and one series. Use multipanel for several series.")
-        options["font_family"] = font_family(json.dumps([item, path.read_text(encoding="utf-8-sig")], ensure_ascii=False))
+        options["font_family"] = item.get("font_family") or font_family(
+            json.dumps([item, path.read_text(encoding="utf-8-sig")], ensure_ascii=False))
         if chart in {"line", "multipanel", "scatter", "histogram", "bar", "boxplot", "violin"}:
             options["palette_file"] = self.output / "inputs" / f"{key}-palette.json"
         theme = self.output_themes[key]

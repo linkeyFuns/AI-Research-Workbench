@@ -15,6 +15,19 @@
           "default": null,
           "title": "Caption"
         },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
+        },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
           "title": "Id",
@@ -148,6 +161,19 @@
           ],
           "default": null,
           "title": "Category Unit"
+        },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
         },
         "height_mm": {
           "anyOf": [
@@ -406,6 +432,19 @@
           "title": "Figures",
           "type": "array"
         },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
+        },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
           "title": "Id",
@@ -610,6 +649,19 @@
           "title": "Edges",
           "type": "array"
         },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
+        },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
           "title": "Id",
@@ -797,6 +849,19 @@
           ],
           "default": null,
           "title": "Color Unit"
+        },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
         },
         "height_mm": {
           "anyOf": [
@@ -996,6 +1061,19 @@
           ],
           "default": null,
           "title": "Caption"
+        },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
         },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
@@ -1279,6 +1357,19 @@
           "title": "Figures",
           "type": "array"
         },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
+        },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
           "title": "Id",
@@ -1457,6 +1548,19 @@
           "default": null,
           "title": "Caption"
         },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
+        },
         "id": {
           "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,59}$",
           "title": "Id",
@@ -1570,6 +1674,19 @@
           ],
           "default": null,
           "title": "Caption"
+        },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
         },
         "height_mm": {
           "anyOf": [
@@ -2217,6 +2334,19 @@
           ],
           "default": null,
           "title": "Caption"
+        },
+        "font_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Font family for figure labels; overrides the toolkit default.",
+          "title": "Font Family"
         },
         "height_mm": {
           "anyOf": [

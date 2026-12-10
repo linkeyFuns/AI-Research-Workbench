@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from .figure_style import is_text_font, text_font_candidates
 from .models import Artifact
 from .registry import Registry
 from .standards import MANUAL_CHECKS, StandardRecord
@@ -27,6 +28,39 @@ def _length(value: str | None) -> float | None:
     if not match:
         return None
     return float(match.group(1)) * LENGTH_UNITS[match.group(2) or "px"]
+
+
+def _user_unit_pt(root: ET.Element) -> float:
+    """Points per SVG user unit, derived from the page size and the viewBox.
+
+    Matplotlib writes the page size in points and a viewBox in the same units,
+    so a font size given in user units is already a point size. Assuming a
+    96 dpi pixel would understate every size by a factor of 0.75.
+    """
+    width_mm = _length(root.get("width"))
+    parts = (root.get("viewBox") or "").split()
+    if width_mm is None or len(parts) != 4:
+        return 1.0
+    try:
+        viewbox_width = float(parts[2])
+    except ValueError:
+        return 1.0
+    if viewbox_width <= 0:
+        return 1.0
+    return (width_mm * 72 / 25.4) / viewbox_width
+
+
+def _font_size_pt(value: str, unit_pt: float) -> float | None:
+    match = re.fullmatch(r"([\d.]+)\s*(pt|mm|cm|in|px)?", value.strip())
+    if not match:
+        return None
+    number, unit = float(match.group(1)), match.group(2)
+    if unit == "pt":
+        return number
+    if unit in ("mm", "cm", "in"):
+        length = _length(value)
+        return None if length is None else length * 72 / 25.4
+    return number * unit_pt
 
 
 def _finding(rule: str, status: str, detail: str, level: str | None) -> dict[str, Any]:
@@ -110,20 +144,20 @@ def _check_text_size(root: ET.Element | None, figure, level) -> dict[str, Any]:
         return _finding("text_size", "not_checkable", "the standard states no text size range", level)
     if root is None:
         return _finding("text_size", "not_checkable", "no readable SVG", level)
+    unit_pt = _user_unit_pt(root)
     sizes = set()
     for node in root.iter():
-        for attribute in ("font-size",):
-            value = node.get(attribute)
-            if value:
-                parsed = _length(value)
-                if parsed is not None:
-                    sizes.add(round(parsed * 72 / 25.4, 2))
-        style = node.get("style") or ""
-        match = re.search(r"font-size:\s*([\d.]+)(px|pt|mm)?", style)
-        if match:
-            parsed = _length(match.group(0).split(":")[1].strip())
+        value = node.get("font-size")
+        if value:
+            parsed = _font_size_pt(value, unit_pt)
             if parsed is not None:
-                sizes.add(round(parsed * 72 / 25.4, 2))
+                sizes.add(round(parsed, 2))
+        style = node.get("style") or ""
+        match = re.search(r"font-size:\s*([^;]+)", style)
+        if match:
+            parsed = _font_size_pt(match.group(1), unit_pt)
+            if parsed is not None:
+                sizes.add(round(parsed, 2))
     if not sizes:
         return _finding("text_size", "not_checkable", "the SVG declares no font sizes", level)
     low, high = figure.text_size_pt
@@ -151,24 +185,29 @@ def _check_fonts(root: ET.Element | None, figure, level) -> dict[str, Any]:
         return _finding("font_family", "not_checkable", "the standard states no font families", level)
     if root is None:
         return _finding("font_family", "not_checkable", "no readable SVG", level)
-    allowed = {name.lower() for name in figure.vector_font_families}
-    used: set[str] = set()
+    allowed = {candidate.lower()
+               for family in figure.vector_font_families if is_text_font(family)
+               for candidate in text_font_candidates(family)}
+    # A font-family list is "primary, then fallbacks"; only the primary entry
+    # decides which face is actually used.
+    primary: set[str] = set()
     for node in root.iter():
         value = node.get("font-family")
         if value:
-            used.update(part.strip().strip("'\"").lower() for part in value.split(","))
+            primary.add(value.split(",")[0].strip().strip("'\"").lower())
         style = node.get("style") or ""
         match = re.search(r"font-family:\s*([^;]+)", style)
         if match:
-            used.update(part.strip().strip("'\"").lower() for part in match.group(1).split(","))
-    used.discard("")
-    if not used:
+            primary.add(match.group(1).split(",")[0].strip().strip("'\"").lower())
+    primary.discard("")
+    if not primary:
         return _finding("font_family", "not_checkable", "the SVG declares no font families", level)
-    outside = sorted(name for name in used if name not in allowed)
+    outside = sorted(name for name in primary if name not in allowed)
     if outside:
         return _finding("font_family", "finding",
-                        f"font families outside the stated set: {outside}", level)
-    return _finding("font_family", "pass", f"declared font families {sorted(used)} are within the stated set", level)
+                        f"primary font families outside the stated set: {outside}", level)
+    return _finding("font_family", "pass",
+                    f"primary font families {sorted(primary)} are within the stated set", level)
 
 
 def _check_resolution(root: ET.Element | None, paths: dict[str, Path], figure, level) -> dict[str, Any]:

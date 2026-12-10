@@ -14,14 +14,19 @@ from typing import Any
 from . import generation
 from .config import Workspace
 from .errors import WorkbenchError
+from .figure_style import apply_to_task, resolve, task_needs_cjk
 from .gate import Gate
 from .hashing import content_hash
 from .models import ArtifactState, RunStatus, utc_now
 from .registry import Registry
 from .safety import redact
+from .standards import StandardRecord
 from .task_schema import validate_task
 
 OUTPUT_SUFFIXES = {".svg", ".png", ".pdf", ".pptx", ".docx", ".xlsx", ".csv"}
+
+# Output types whose renderer reads width, text size and font family.
+FIGURE_TYPES = {"line", "multipanel", "scatter", "histogram", "heatmap", "bar", "boxplot", "violin"}
 LOG_NAMES = {"report.json", "report.md", "render.log"}
 
 
@@ -43,12 +48,15 @@ class Loop:
     def generate(self, *, task: Path, project_id: str, artifact_id: str, title: str,
                  artifact_type: str, actor: str, dataset_ids: list[str] | None = None,
                  standard_id: str | None = None, caption: str | None = None,
-                 inkscape: str | None = None, reason: str | None = None) -> dict[str, Any]:
+                 inkscape: str | None = None, reason: str | None = None,
+                 standard: StandardRecord | None = None) -> dict[str, Any]:
         dataset_ids = dataset_ids or []
         task = task.resolve()
         if not task.is_file():
             raise WorkbenchError(f"Task file not found: {task}")
-        validate_task(json.loads(task.read_text(encoding="utf-8-sig")))
+        payload = json.loads(task.read_text(encoding="utf-8-sig"))
+        validate_task(payload)
+        style = resolve(standard, needs_cjk=task_needs_cjk(payload))
         run_id = self._next_run_id(artifact_id)
         artifact = self.registry.create("artifact", {
             "id": artifact_id,
@@ -78,7 +86,8 @@ class Loop:
         self.registry.link(run.id, artifact.id, "produced", actor)
 
         output = self.workspace.directory("artifacts") / artifact_id / run_id
-        result = generation.run_task(task, output, toolkit=self.toolkit, inkscape=inkscape)
+        run_task_path = self._styled_task(task, payload, style, output)
+        result = generation.run_task(run_task_path, output, toolkit=self.toolkit, inkscape=inkscape)
         log_path = self.workspace.directory("runs") / f"{run_id}.log"
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log_path.write_text(
@@ -98,6 +107,10 @@ class Loop:
         }, actor)
         self.registry.update(artifact.id, {"run_id": run.id}, actor)
 
+        if style.limitations:
+            current = self.registry.get(artifact.id)
+            self.registry.update(artifact.id,
+                                 {"limitations": [*current.limitations, *style.limitations]}, actor)
         machine = self._machine_check(artifact.id, result, actor)
         return {
             "artifact_id": artifact.id,
@@ -109,8 +122,25 @@ class Loop:
             "output_directory": self.workspace.relative(output),
             "registered_files": [item.path for item in registered],
             "machine_check": machine,
+            "figure_style": style.as_dict(),
             "open_items": _open_items(result["report"]),
         }
+
+    @staticmethod
+    def _styled_task(task: Path, payload: dict[str, Any], style, output: Path) -> Path:
+        """Write the task the toolkit actually runs.
+
+        Inputs are rewritten to absolute paths so the derived file can live
+        beside the run output instead of in the user's task directory.
+        """
+        styled = apply_to_task(payload, style, figure_types=FIGURE_TYPES)
+        for entry in styled.get("inputs", []):
+            entry["path"] = str((task.parent / entry["path"]).resolve())
+        derived = output.with_name(output.name + "-task.json")
+        derived.parent.mkdir(parents=True, exist_ok=True)
+        derived.write_text(json.dumps(styled, ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
+        return derived
 
     def _next_run_id(self, artifact_id: str) -> str:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
