@@ -25,7 +25,9 @@ def test_ordinary_text_is_not_flagged():
 
 def test_scan_paths_reports_workspace_relative_paths(workspace):
     target = workspace.directory("references") / "credentials.env"
-    target.write_text("api_key=abcdefghijklmnopqrstuvwx\n", encoding="utf-8")
+    # Written in parts so this source file does not itself look like a credential
+    # to the repository scan; the file on disk still does.
+    target.write_text("api_key=" + "abcdefghijklmnopqrstuvwx" + "\n", encoding="utf-8")
     findings = scan_paths([target], workspace.root)
     assert findings and findings[0].path == "references/credentials.env"
 
