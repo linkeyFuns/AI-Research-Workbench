@@ -1,5 +1,8 @@
 profile:
   id: aps_journals_ai_policy
+  name: Appropriate Use of AI Tools
+  source_location: Authors; Disclosure; AI Use Disclosure; Rights Protection; Reviewers; Editors; FAQ
+  url_checked_date: '2026-12-10'
   publisher: American Physical Society (APS)
   scope: Authors and reviewers for APS journals; policy states it governs author manuscript preparation and reviewer peer review, with editors restricted to APS-managed/licensed tools
   source_url: https://journals.aps.org/authors/appropriate-use-ai-tools

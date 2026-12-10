@@ -1,5 +1,8 @@
 standard_profile:
   id: bipm_jcgm_gumsuite_2026
+  official_url: https://www.bipm.org/en/committees/jc/jcgm/publications/
+  source_location: publications_index; suite_overview; documents
+  url_checked_date: '2026-12-10'
   title: Guide to the expression of uncertainty in measurement — The suite
   issuing_body: Joint Committee for Guides in Metrology (JCGM)
   publishing_host: Bureau International des Poids et Mesures (BIPM)

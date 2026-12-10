@@ -19,7 +19,7 @@
 | 环境能力探测 | 可用 | `rwb doctor` |
 | 串行 DAG 工作流 | 可用 | `rwb workflow validate / run / status` |
 | 外部科研软件适配 | 可用（spectra-platform、ArSpecTwin） | `rwb workflow run --spectra-cli ... --arspec-cli ...` |
-| 学术规范登记与绑定 | 部分可用（15 份规范均未达可绑定状态） | `rwb standards list / show / check` |
+| 学术规范登记与绑定 | 可用（15 份中 12 份可绑定） | `rwb standards list / show / check` |
 | 科研论断与文献证据 | 可用 | `rwb claim create / link / show / review`、`rwb reference create` |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 

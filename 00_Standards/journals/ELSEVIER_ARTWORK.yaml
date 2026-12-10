@@ -1,6 +1,9 @@
 profile:
   id: elsevier_artwork
+  name: Artwork sizing
   publisher: Elsevier
+  source_location: Sizing of artwork; Number of pixels versus resolution and print size, for bitmap images; Visualization
+  url_checked_date: '2026-12-10'
   scope: 出版社图片制作政策入口，目标期刊要求优先并须逐项核对
   source_url: https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing
   verified_date: '2026-12-03'

@@ -3,8 +3,10 @@ profile:
   journal: Plasma Sources Science and Technology
   publisher: IOP Publishing
   source_url: https://publishingsupport.iopscience.iop.org/journals/plasma-sources-science-and-technology/
-  verified_date: '2026-12-02'
+  verified_date: '2026-12-10'
   source_version: null
+  source_location: Author guidelines > Figures
+  version_note: 页面未提供版本号或更新日期；可核验锚点为官方 URL、章节位置与核验日期。
   ethical_policy_file: ../research_integrity/IOP_GENERATIVE_AI_POLICY.yaml
   ethical_policy_verified_date: '2026-12-03'
   verification_method: direct_page
@@ -21,12 +23,16 @@ profile:
     requirement_level: guidance
     source_section: Figures
     preferred_vector_formats: [EPS, PDF]
+    accepted_raster_formats: [TIFF, PNG, JPEG, JPG]
     vector_font_families: [Times, Helvetica, Courier, Symbol]
     multipart_labels: '多分图使用括号内小写字母，放在图内或靠近图形的位置。'
-    accessibility: 颜色之外结合线型、标记或文字区分
+    micrograph_scale_bar: '显微图应包含合适大小的比例尺，例如 1 μm。'
+    production_note: '录用的文章在制作阶段会把图件转换并缩放到期刊版式，通常不再进一步编辑；作者须自行保证图件清晰且技术正确。'
+    accessibility: 颜色之外结合线型、填充样式、符号或标签区分；灰度下仍应可区分
     captions: 图注写入正文，重用图形需标明来源及所需授权声明
   limitations:
     - 典型宽度与字号是页面建议，不视为强制上限或适用于其他期刊的规定。
     - 正文的至少 12 pt 提示位于初投稿格式说明，与图中文字 8–12 pt 的适用对象不同。
     - 图形文件具体交付按投稿阶段、稿件类型及编辑通知重新核验。
-    - 未记录的图像分辨率和文章类型专属要求待核验；生成式 AI 政策见关联的 IOP 伦理政策档案，投稿前仍须核对实时要求。
+    - 该页面未给出图像分辨率数值要求，也未标注版本或更新日期；文章类型专属要求仍待核验。
+    - 生成式 AI 政策见关联的 IOP 伦理政策档案，投稿前仍须核对实时要求。

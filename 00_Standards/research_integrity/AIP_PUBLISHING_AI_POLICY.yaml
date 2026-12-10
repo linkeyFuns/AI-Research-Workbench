@@ -1,5 +1,8 @@
 profile:
   id: aip_publishing_ai_policy
+  name: AI Policy
+  source_location: AI Policy; AIP Publishing AI Principles; For Authors; For Editors and Reviewers
+  url_checked_date: '2026-12-10'
   publisher: AIP Publishing LLC
   scope: Authors, editors, and reviewers submitting to or participating in AIP Publishing journals; individual journal instructions may add requirements
   source_url: https://publishing.aip.org/resources/researchers/policies-and-ethics/ai-policy/

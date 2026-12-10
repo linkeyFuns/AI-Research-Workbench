@@ -1,9 +1,11 @@
 profile:
   id: nature_final_submission
   journal: Nature
+  publisher: Springer Nature
+  url_checked_date: '2026-12-10'
   scope: final submission, figure preparation
   source_url: https://www.nature.com/nature/for-authors/final-submission
-  source_location: Figures section
+  source_location: General information; Final text submissions; Fonts; Page layout; Final print-only artwork; Lettering
   source_version: live_page_no_version_label
   verified_date: '2026-12-03'
   verification_method: official_https_fetch_http_200; html_text_review

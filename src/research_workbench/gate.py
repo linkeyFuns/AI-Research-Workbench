@@ -225,10 +225,10 @@ class Gate:
             record = find(self.standards, standard_id)
         except NotFound as exc:
             raise GateError(str(exc)) from None
-        if not record.version:
+        if record.anchor() is None:
             raise GateError(
-                f"Standard {standard_id} records no version; a formal release must bind a "
-                "specific standard version"
+                f"Standard {standard_id} has neither a version nor a verifiable "
+                "URL/location/date anchor; a formal release must bind a specific standard"
             )
         return record
 

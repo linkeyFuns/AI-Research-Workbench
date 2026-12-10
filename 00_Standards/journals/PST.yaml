@@ -3,8 +3,10 @@ profile:
   journal: Plasma Science and Technology
   publisher: IOP Publishing
   source_url: https://publishingsupport.iopscience.iop.org/journals/plasma-science-and-technology/
-  verified_date: '2026-12-02'
+  verified_date: '2026-12-10'
   source_version: null
+  source_location: Author guidelines > Figures
+  version_note: 页面未提供版本号或更新日期；可核验锚点为官方 URL、章节位置与核验日期。
   ethical_policy_file: ../research_integrity/IOP_GENERATIVE_AI_POLICY.yaml
   ethical_policy_verified_date: '2026-12-03'
   verification_method: direct_page

@@ -1,5 +1,8 @@
 profile:
   id: nature_portfolio_ai_policy
+  name: Artificial Intelligence (AI)
+  source_location: Artificial Intelligence (AI); Risk-assessment framework for AI use and declaration
+  url_checked_date: '2026-12-10'
   publisher: Springer Nature / Nature Portfolio
   scope: Nature Portfolio authors, peer reviewers and editors; individual journal or article-type instructions may add requirements
   source_url: https://www.nature.com/nature-portfolio/editorial-policies/ai

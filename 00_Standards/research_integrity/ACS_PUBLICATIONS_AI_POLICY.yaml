@@ -1,10 +1,12 @@
 profile:
   id: acs_publications_ai_policy
+  name: Artificial Intelligence (AI) Policy for ACS Publications Authors, Editors, and Peer Review
   publisher: American Chemical Society (ACS) Publications
   scope: Authors, editors, and peer reviewers participating in ACS Publications journals; target journal instructions may add requirements
   source_version: Policy page updated 2026-11-06
   source_url: https://researcher-resources.acs.org/publish/aipolicy
-  verified_date: '2026-12-03'
+  source_location: Use of AI by Authors; Required Disclosures; Journal Cover Art; Table of Contents (ToC) Graphics; Author Responsibility
+  verified_date: '2026-12-10'
   verification_method: official_policy_page_full_text_read
   status: publisher_policy_verified_journal_specific_review_required
   limitations:

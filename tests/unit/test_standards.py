@@ -34,8 +34,8 @@ def test_missing_fields_are_not_invented(tmp_path):
     path.write_text(yaml.safe_dump({"profile": {"id": "x"}}), encoding="utf-8")
     record = parse_standard(path, tmp_path)
     assert record.id == "x"
-    assert set(record.missing) >= {"name", "publisher", "scope", "version",
-                                   "verified_date", "official_url", "source_location"}
+    assert set(record.missing) >= {"name", "publisher", "scope", "verified_date",
+                                   "official_url", "source_location"}
     assert record.name is None and record.version is None
 
 
@@ -115,17 +115,46 @@ def test_release_requires_a_registered_standard_with_a_version(registry, gate):
     assert "Unknown standard" in str(error.value)
 
 
-def test_release_rejects_a_standard_without_a_version(registry, gate):
+def test_release_rejects_a_standard_without_any_anchor(registry, gate):
     from research_workbench.errors import GateError
 
     artifact = registry.create("artifact", {
         "id": "art-std2", "title": "Figure", "artifact_type": "figure",
-        "created_by": "tester", "standard_id": "psst_author_guidelines", "limitations": [],
+        "created_by": "tester", "standard_id": "rsc_publishing_ai_policy", "limitations": [],
     }, "tester")
     gate.record_generation(artifact.id, "tester")
     gate.record_machine_check(artifact.id, {"x": 1}, "passed", "tester")
     review = {
         "id": "rev-std2", "title": "Review", "created_by": "reviewer", "limitations": [],
+        "target_id": artifact.id, "target_version": artifact.version,
+        "target_content_hash": registry.get(artifact.id).content_hash,
+        "reviewer": "reviewer", "purpose_and_scope": "scope",
+        "target_standard_and_version": "RSC",
+        "dimensions": {name: {"status": "pass", "evidence": "checked"} for name in (
+            "scientific_correctness", "academic_compliance", "visual_communication",
+            "editability", "reproducibility", "research_integrity")},
+        "overall": "pass",
+    }
+    gate.record_human_review(review, "reviewer")
+    gate.approve(artifact.id, reviewer="r", scope="s", standard="RSC", evidence="e",
+                 unresolved=[], decision="approved", actor="r")
+
+    strict = Gate(registry, standards=load_registry(REPO_ROOT))
+    with pytest.raises(GateError) as error:
+        strict.release(artifact.id, "r")
+    assert "anchor" in str(error.value)
+
+
+def test_unversioned_page_binds_by_url_location_and_date(registry, gate):
+    """A living page with no version still binds when the anchor is verifiable."""
+    artifact = registry.create("artifact", {
+        "id": "art-std3", "title": "Figure", "artifact_type": "figure",
+        "created_by": "tester", "standard_id": "psst_author_guidelines", "limitations": [],
+    }, "tester")
+    gate.record_generation(artifact.id, "tester")
+    gate.record_machine_check(artifact.id, {"x": 1}, "passed", "tester")
+    review = {
+        "id": "rev-std3", "title": "Review", "created_by": "reviewer", "limitations": [],
         "target_id": artifact.id, "target_version": artifact.version,
         "target_content_hash": registry.get(artifact.id).content_hash,
         "reviewer": "reviewer", "purpose_and_scope": "scope",
@@ -139,7 +168,8 @@ def test_release_rejects_a_standard_without_a_version(registry, gate):
     gate.approve(artifact.id, reviewer="r", scope="s", standard="PSST", evidence="e",
                  unresolved=[], decision="approved", actor="r")
 
+    record = find(load_registry(REPO_ROOT), "psst_author_guidelines")
+    assert record.version is None
+    assert record.anchor() is not None
     strict = Gate(registry, standards=load_registry(REPO_ROOT))
-    with pytest.raises(GateError) as error:
-        strict.release(artifact.id, "r")
-    assert "no version" in str(error.value)
+    assert strict.release(artifact.id, "r").state.value == "released"

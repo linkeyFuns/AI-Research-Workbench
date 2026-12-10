@@ -22,7 +22,10 @@ from .models import StrictModel
 STANDARDS_DIRECTORY = "00_Standards"
 
 # Fields the registry needs before a standard can be bound to a formal task.
-REQUIRED_FIELDS = ("id", "name", "publisher", "scope", "version", "verified_date",
+# ``version`` is deliberately not required: many official pages are living
+# documents with no version number. Those bind by URL, exact source location
+# and verification date instead, which ``anchor()`` decides.
+REQUIRED_FIELDS = ("id", "name", "publisher", "scope", "verified_date",
                    "official_url", "source_location")
 
 # What cannot be decided by a program and must stay a human check.
@@ -46,6 +49,7 @@ class FigureConstraint(StrictModel):
     double_column_width_mm: float | None = None
     text_size_pt: tuple[float, float] | None = None
     preferred_vector_formats: list[str] = Field(default_factory=list)
+    accepted_raster_formats: list[str] = Field(default_factory=list)
     vector_font_families: list[str] = Field(default_factory=list)
     raster_resolution_dpi: float | None = None
     requirement_level: str | None = None
@@ -66,6 +70,9 @@ class StandardRecord(StrictModel):
     official_url: str | None = None
     source_location: str | None = None
     verification_method: str | None = None
+    url_checked_date: str | None = Field(
+        default=None, description="When the URL was last confirmed reachable; this is not a content check.")
+    version_note: str | None = None
     status: str | None = None
     limitations: list[str] = Field(default_factory=list)
     pending_verification: list[str] = Field(default_factory=list)
@@ -73,9 +80,27 @@ class StandardRecord(StrictModel):
     figure: FigureConstraint | None = None
     missing: list[str] = Field(default_factory=list)
 
+    def anchor(self) -> str | None:
+        """What makes this standard specific enough to bind to a formal task.
+
+        A versioned standard binds by version. A living page with no version
+        binds by official URL plus exact source location plus verification date.
+        """
+        # A version alone proves nothing if the record was never checked against
+        # its official source.
+        if not self.verified_date:
+            return None
+        if self.version:
+            return f"version {self.version} verified {self.verified_date}"
+        if self.official_url and self.source_location:
+            return f"{self.official_url}#{self.source_location} verified {self.verified_date}"
+        return None
+
     def binding_problems(self, today: date | None = None) -> list[str]:
         """Why this standard cannot yet be bound to a formal task."""
         problems = [f"missing field: {name}" for name in self.missing]
+        if self.anchor() is None:
+            problems.append("no version and no verifiable URL/location/date anchor")
         if self.pending_verification:
             problems.append(f"{len(self.pending_verification)} item(s) still pending verification")
         if self.verified_date is None:
@@ -125,6 +150,7 @@ def _figure_constraint(profile: dict[str, Any]) -> FigureConstraint | None:
                                          or _first(dimensions, "double_column_mm", "double_column_width_mm")),
         text_size_pt=text_size,
         preferred_vector_formats=list(guidance.get("preferred_vector_formats") or []),
+        accepted_raster_formats=list(guidance.get("accepted_raster_formats") or []),
         vector_font_families=list(guidance.get("vector_font_families") or []),
         raster_resolution_dpi=_as_float(resolution),
         requirement_level=_first(guidance, "requirement_level"),
@@ -132,7 +158,8 @@ def _figure_constraint(profile: dict[str, Any]) -> FigureConstraint | None:
     )
     if not any((constraint.single_column_width_mm, constraint.double_column_width_mm,
                 constraint.text_size_pt, constraint.preferred_vector_formats,
-                constraint.vector_font_families, constraint.raster_resolution_dpi)):
+                constraint.vector_font_families, constraint.raster_resolution_dpi,
+                constraint.accepted_raster_formats)):
         return None
     return constraint
 
@@ -175,8 +202,8 @@ def parse_standard(path: Path, root: Path) -> StandardRecord:
     record = StandardRecord(
         id=str(identifier),
         source_file=path.resolve().relative_to(root.resolve()).as_posix(),
-        name=_as_text(_first(profile, "title", "english_title", "journal", "standard_number",
-                             "target_journal")),
+        name=_as_text(_first(profile, "name", "title", "english_title", "journal",
+                             "standard_number", "target_journal")),
         publisher=_as_text(_first(profile, "publisher", "issuing_body", "institution",
                                   "publishing_host")),
         scope=_as_text(_first(profile, "scope", "applicability")),
@@ -185,9 +212,11 @@ def parse_standard(path: Path, root: Path) -> StandardRecord:
         effective_date=_as_text(_first(profile, "effective_date", "published_date",
                                        "announcement_date")),
         verified_date=_as_text(_first(profile, "verified_date")),
-        official_url=_as_text(_first(profile, "source_url")),
+        official_url=_as_text(_first(profile, "source_url", "official_url")),
         source_location=_as_text(_first(profile, "source_location", "source_section")),
         verification_method=_as_text(_first(profile, "verification_method")),
+        url_checked_date=_as_text(_first(profile, "url_checked_date")),
+        version_note=_as_text(_first(profile, "version_note")),
         status=_as_text(_first(profile, "status", "profile_status")),
         limitations=[str(item) for item in (profile.get("limitations") or [])],
         pending_verification=[str(item) for item in (profile.get("pending_verification")

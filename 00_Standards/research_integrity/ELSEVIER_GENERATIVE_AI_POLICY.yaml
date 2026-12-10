@@ -1,5 +1,8 @@
 profile:
   id: elsevier_generative_ai_journals
+  name: Generative AI policies for journals
+  source_location: For authors; Responsible use of AI tools; Authorship; Disclosure; The use of AI tools in figures, images and artwork
+  url_checked_date: '2026-12-10'
   publisher: Elsevier
   scope: Elsevier 期刊作者、审稿人与编辑使用生成式 AI 和 AI 辅助工具；具体期刊要求可能不同
   source_url: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals

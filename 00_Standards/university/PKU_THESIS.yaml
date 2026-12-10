@@ -1,5 +1,10 @@
 profile:
   id: pku_thesis
+  name: 北京大学研究生手册（2025年版）— 学位论文基本要求与一般格式
+  official_url: https://grs.pku.edu.cn/docs/2025-08/20250827111411807279.pdf#page=45
+  source_location: 目录第035页；正文第035–037页（印刷页码）
+  verified_date: '2026-12-03'
+  url_checked_date: '2026-12-10'
   institution: 北京大学
   scope: 研究生学位论文通用资料；具体学院、学位类别和毕业批次须另核验
   status: official_general_rules_verified_template_files_retrieved_department_scope_pending

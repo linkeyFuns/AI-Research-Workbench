@@ -1,9 +1,12 @@
 profile:
   id: iop_publishing_genai_policy
+  name: Ethical policy for journals (Generative AI Tools)
   publisher: IOP Publishing
   source_url: https://publishingsupport.iopscience.iop.org/ethical-policy-journals/
-  verified_date: '2026-12-03'
+  source_location: Generative AI Tools
+  verified_date: '2026-12-10'
   source_version: live_page_no_version_label
+  version_note: 页面未标注版本号；可核验锚点为官方 URL、章节位置与核验日期。
   verification_method: directly_opened_official_publishing_support_page
   scope: IOP Publishing owned journals and the partner titles explicitly listed on the policy page
   applicable_journals:
