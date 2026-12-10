@@ -1,0 +1,190 @@
+"""Check a produced artifact against the machine-checkable rules of a standard.
+
+Only what a program can decide is decided here. Everything else is returned as
+a manual check, because a passing rule set is not a scientific review.
+"""
+
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+from .models import Artifact
+from .registry import Registry
+from .standards import MANUAL_CHECKS, StandardRecord
+
+SVG_NS = "{http://www.w3.org/2000/svg}"
+LENGTH_UNITS = {"mm": 1.0, "cm": 10.0, "in": 25.4, "pt": 25.4 / 72, "px": 25.4 / 96}
+WIDTH_TOLERANCE_MM = 0.5
+
+
+def _length(value: str | None) -> float | None:
+    if not value:
+        return None
+    match = re.fullmatch(r"(\d+(?:\.\d*)?)\s*(mm|cm|in|pt|px)?", value.strip())
+    if not match:
+        return None
+    return float(match.group(1)) * LENGTH_UNITS[match.group(2) or "px"]
+
+
+def _finding(rule: str, status: str, detail: str, level: str | None) -> dict[str, Any]:
+    return {"rule": rule, "status": status, "detail": detail, "requirement_level": level}
+
+
+def _svg_root(path: Path) -> ET.Element | None:
+    try:
+        return ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return None
+
+
+def check_artifact(registry: Registry, artifact_id: str, standard: StandardRecord) -> dict[str, Any]:
+    """Compare an artifact's files with the standard's checkable figure limits."""
+    artifact = registry.get(artifact_id)
+    if not isinstance(artifact, Artifact):
+        from .errors import ValidationError
+
+        raise ValidationError(f"{artifact_id} is a {artifact.kind}, not an artifact")
+    figure = standard.figure
+    level = figure.requirement_level if figure else None
+    findings: list[dict[str, Any]] = []
+    if figure is None:
+        return {
+            "artifact": artifact_id, "standard": standard.id,
+            "findings": [_finding("figure_rules", "not_checkable",
+                                  "the standard records no machine-checkable figure limits", level)],
+            "manual_checks": list(MANUAL_CHECKS),
+            "scope": "machine-checkable structure only; not a scientific or editorial review",
+        }
+
+    paths = {Path(item.path).suffix.lower().lstrip("."): registry.workspace.root / item.path
+             for item in registry.registered_files(artifact_id)}
+    svg_path = paths.get("svg")
+    root = _svg_root(svg_path) if svg_path and svg_path.is_file() else None
+
+    findings.append(_check_width(root, figure, level))
+    findings.append(_check_text_size(root, figure, level))
+    findings.append(_check_formats(paths, figure, level))
+    findings.append(_check_fonts(root, figure, level))
+    findings.append(_check_resolution(root, paths, figure, level))
+
+    return {
+        "artifact": artifact_id,
+        "standard": standard.id,
+        "anchor": standard.anchor(),
+        "findings": findings,
+        "manual_checks": list(MANUAL_CHECKS),
+        "scope": "machine-checkable structure only; not a scientific or editorial review",
+    }
+
+
+def _check_width(root: ET.Element | None, figure, level) -> dict[str, Any]:
+    if root is None:
+        return _finding("figure_width", "not_checkable", "no readable SVG page size", level)
+    width = _length(root.get("width"))
+    if width is None:
+        return _finding("figure_width", "not_checkable", "the SVG declares no page width", level)
+    allowed = [value for value in (figure.single_column_width_mm, figure.double_column_width_mm)
+               if value is not None]
+    if not allowed:
+        return _finding("figure_width", "not_checkable", "the standard states no typical widths", level)
+    if any(abs(width - value) <= WIDTH_TOLERANCE_MM for value in allowed):
+        return _finding("figure_width", "pass",
+                        f"page width {width:.1f} mm matches a stated typical width", level)
+    return _finding("figure_width", "finding",
+                    f"page width {width:.1f} mm matches none of {allowed} mm", level)
+
+
+def _check_text_size(root: ET.Element | None, figure, level) -> dict[str, Any]:
+    if figure.text_size_pt is None:
+        return _finding("text_size", "not_checkable", "the standard states no text size range", level)
+    if root is None:
+        return _finding("text_size", "not_checkable", "no readable SVG", level)
+    sizes = set()
+    for node in root.iter():
+        for attribute in ("font-size",):
+            value = node.get(attribute)
+            if value:
+                parsed = _length(value)
+                if parsed is not None:
+                    sizes.add(round(parsed * 72 / 25.4, 2))
+        style = node.get("style") or ""
+        match = re.search(r"font-size:\s*([\d.]+)(px|pt|mm)?", style)
+        if match:
+            parsed = _length(match.group(0).split(":")[1].strip())
+            if parsed is not None:
+                sizes.add(round(parsed * 72 / 25.4, 2))
+    if not sizes:
+        return _finding("text_size", "not_checkable", "the SVG declares no font sizes", level)
+    low, high = figure.text_size_pt
+    outside = sorted(size for size in sizes if not low - 0.01 <= size <= high + 0.01)
+    if outside:
+        return _finding("text_size", "finding",
+                        f"font sizes outside {low}–{high} pt: {outside}", level)
+    return _finding("text_size", "pass", f"all declared font sizes fall within {low}–{high} pt", level)
+
+
+def _check_formats(paths: dict[str, Path], figure, level) -> dict[str, Any]:
+    if not figure.preferred_vector_formats:
+        return _finding("vector_format", "not_checkable", "the standard states no preferred formats", level)
+    preferred = {value.lower() for value in figure.preferred_vector_formats}
+    produced = {suffix for suffix, path in paths.items() if path.is_file()}
+    if produced & preferred:
+        return _finding("vector_format", "pass",
+                        f"produced {sorted(produced & preferred)}", level)
+    return _finding("vector_format", "finding",
+                    f"produced {sorted(produced)}; preferred vector formats are {sorted(preferred)}", level)
+
+
+def _check_fonts(root: ET.Element | None, figure, level) -> dict[str, Any]:
+    if not figure.vector_font_families:
+        return _finding("font_family", "not_checkable", "the standard states no font families", level)
+    if root is None:
+        return _finding("font_family", "not_checkable", "no readable SVG", level)
+    allowed = {name.lower() for name in figure.vector_font_families}
+    used: set[str] = set()
+    for node in root.iter():
+        value = node.get("font-family")
+        if value:
+            used.update(part.strip().strip("'\"").lower() for part in value.split(","))
+        style = node.get("style") or ""
+        match = re.search(r"font-family:\s*([^;]+)", style)
+        if match:
+            used.update(part.strip().strip("'\"").lower() for part in match.group(1).split(","))
+    used.discard("")
+    if not used:
+        return _finding("font_family", "not_checkable", "the SVG declares no font families", level)
+    outside = sorted(name for name in used if name not in allowed)
+    if outside:
+        return _finding("font_family", "finding",
+                        f"font families outside the stated set: {outside}", level)
+    return _finding("font_family", "pass", f"declared font families {sorted(used)} are within the stated set", level)
+
+
+def _check_resolution(root: ET.Element | None, paths: dict[str, Path], figure, level) -> dict[str, Any]:
+    if figure.raster_resolution_dpi is None:
+        return _finding("raster_resolution", "not_checkable",
+                        "the standard states no resolution figure", level)
+    png = paths.get("png")
+    if root is None or png is None or not png.is_file():
+        return _finding("raster_resolution", "not_checkable",
+                        "needs both an SVG page size and a raster file", level)
+    width = _length(root.get("width"))
+    if not width:
+        return _finding("raster_resolution", "not_checkable", "the SVG declares no page width", level)
+    try:
+        from PIL import Image
+
+        with Image.open(png) as image:
+            pixels = image.size[0]
+    except (OSError, ImportError):
+        return _finding("raster_resolution", "not_checkable", "the raster file could not be read", level)
+    dpi = pixels * 25.4 / width
+    if dpi + 0.5 < figure.raster_resolution_dpi:
+        return _finding("raster_resolution", "finding",
+                        f"effective {dpi:.0f} dpi is below the stated {figure.raster_resolution_dpi:.0f} dpi",
+                        level)
+    return _finding("raster_resolution", "pass",
+                    f"effective {dpi:.0f} dpi meets the stated {figure.raster_resolution_dpi:.0f} dpi", level)

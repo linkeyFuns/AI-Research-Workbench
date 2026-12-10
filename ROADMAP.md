@@ -68,8 +68,9 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 | --- | --- | --- |
 | 规范解析与统一登记 | 已完成并验证 | `src/research_workbench/standards.py`，`tests/unit/test_standards.py` |
 | 机器可执行图件规则提取 | 已完成并验证 | 3 份规范含可检查的栏宽、字号、矢量格式、字体族 |
+| 机器可执行规则实际检查产物 | 已完成并验证 | `src/research_workbench/compliance.py`、`rwb standards check-artifact` |
 | 缺口与待核验如实记录 | 已完成并验证 | 缺失字段、待核验条目、硬性禁止规则均显式保留 |
-| 待人工核验事项生成 | 已完成并验证 | `MANUAL_CHECKS` 常量与 `rwb standards check` |
+| 待人工核验事项生成 | 已完成并验证 | 每次符合性检查都返回必须人工核验的事项清单 |
 | 规范版本绑定到发布门禁 | 已完成并验证 | `Gate(standards=...)` 要求规范已登记且含版本 |
 | Claim 与证据关联 | 已完成并验证 | `src/research_workbench/claims.py`、`tests/unit/test_claims.py` |
 | 文献位置记录 | 已完成并验证 | `Reference` 记录 DOI/URL/稳定标识与页码、章节、图号、表号；区分原文、转录、改写与 AI 推断 |

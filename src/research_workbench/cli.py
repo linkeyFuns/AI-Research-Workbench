@@ -734,6 +734,27 @@ def cmd_claim_review(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+def cmd_standards_check_artifact(args: argparse.Namespace) -> int:
+    from .compliance import check_artifact
+    from .standards import find, load_registry
+
+    ctx = Context(args).open()
+    try:
+        record = find(load_registry(_standards_root(args)), args.standard)
+        report = check_artifact(ctx.registry, args.id, record)
+        lines = [f"{report['artifact']} against {report['standard']}"]
+        for item in report["findings"]:
+            level = item.get("requirement_level") or "unspecified"
+            lines.append(f"  [{item['status']}] {item['rule']} ({level}): {item['detail']}")
+        lines.append("  仍需人工核验:")
+        lines += [f"    - {item}" for item in report["manual_checks"]]
+        emit(args, report, "\n".join(lines))
+        findings = [item for item in report["findings"] if item["status"] == "finding"]
+        return EXIT_OK if not findings else 1
+    finally:
+        ctx.close()
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1008,6 +1029,13 @@ def build_parser() -> argparse.ArgumentParser:
     standards_check = standards_sub.add_parser("check", parents=[common])
     standards_check.add_argument("--standards-root")
     standards_check.set_defaults(handler=cmd_standards_check)
+    standards_check_artifact = standards_sub.add_parser(
+        "check-artifact", parents=[common],
+        help="compare a registered artifact with a standard's checkable figure limits")
+    standards_check_artifact.add_argument("--standards-root")
+    standards_check_artifact.add_argument("--standard", required=True)
+    standards_check_artifact.add_argument("id")
+    standards_check_artifact.set_defaults(handler=cmd_standards_check_artifact)
 
     return parser
 
