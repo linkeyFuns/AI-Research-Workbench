@@ -12,7 +12,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from research_workbench import ROOT, file_digest, inkscape_path
-from research_layout import SVG
+from research_layout import SVG, installed_font
 
 
 TOOLKIT = ROOT / "04_Toolkit"
@@ -29,6 +29,12 @@ class WorkbenchTest(unittest.TestCase):
             import pptx  # noqa: F401
         except ImportError as exc:
             raise unittest.SkipTest("python-pptx is required for end-to-end export.") from exc
+        try:
+            installed_font(True)
+        except ValueError as exc:
+            # The example tasks render Chinese text; without a CJK font every
+            # output fails for an environment reason, not a code reason.
+            raise unittest.SkipTest("A CJK font is required for the Chinese example tasks.") from exc
 
     def setUp(self):
         # Keep generated artifacts inside the checkout so sandboxed Windows runs

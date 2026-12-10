@@ -71,3 +71,4 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | `04_Toolkit/vendor/` 授权未核验 | P0 | 两份脚本无许可声明却位于公开仓库；按用户指示保留待核验 |
 | 规范现行性未复核 | P1 | 正式任务绑定规范版本前必须重新核验官方来源 |
 | 外部仓库接口未执行验证 | P1 | ArSpecTwin 与 spectra-platform 只读取了接口定义，未运行任何命令 |
+| 旧工具链 Inkscape 探测在 Linux 误报 | P1 | `inkscape_path()` 只判断文件存在；Linux 上会命中 Windows 可执行文件。`rwb doctor` 的探测不受影响 |

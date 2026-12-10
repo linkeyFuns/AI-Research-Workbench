@@ -83,6 +83,28 @@ python -X utf8 -m pytest -q -rs
 整改开始时这两项因 Inkscape 不可执行而跳过（基线 37 通过 / 3 跳过）；
 安装官方便携版 Inkscape 1.4.4 后转为通过，**完整生成链路已在本机验收**。
 
+## 跨平台实测（2026-12-10）
+
+| 平台与解释器 | 新包测试 | 旧工具链测试 |
+| --- | --- | --- |
+| Windows 11 / CPython 3.13.17 | 110 通过 / 1 跳过 | 39 通过 / 1 跳过 |
+| WSL Ubuntu 26.04 / CPython 3.11.18 | 98 通过 / 2 跳过 | 38 通过 / 2 跳过 |
+
+Linux 上的跳过项全部来自环境限制，不是代码问题：
+
+- 旧工具链 2 项：示例任务渲染中文，WSL 未安装 CJK 字体。
+- 新包 2 项集成测试：同一原因，按字体可用性跳过。
+
+Linux 生成链路另用纯英文任务单独实测（不依赖 CJK 字体）：状态 `generated`，
+SVG 含 25 个原生文本节点、0 个位图，PPTX 为 3 页并嵌入 1 张图。
+
+### 跨平台缺陷
+
+`04_Toolkit/research_workbench.py` 的 `inkscape_path()` 只检查文件是否存在。
+在 Linux 上它会命中仓库外 `_local_tools/Inkscape-1.4.4/inkscape/bin/inkscape.com`——
+这是一个 Windows 可执行文件，Linux 无法执行。因此**旧工具链的 Inkscape 探测在 Linux 上会误报可用**。
+`rwb doctor` 使用实际执行 `--version` 的探测方式，不会误报。
+
 ## 环境限制（实测）
 
 | 能力 | 实际结果 |
