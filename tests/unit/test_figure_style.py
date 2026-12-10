@@ -10,6 +10,10 @@ from research_workbench.figure_style import (CJK_FAMILIES, FigureStyle, apply_to
 from research_workbench.standards import FigureConstraint, StandardRecord
 
 
+# A fixed inventory keeps these decisions independent of the host.
+INSTALLED = {"Times New Roman", "Arial", "Courier New", "Symbol", "Microsoft YaHei"}
+
+
 def standard(**figure) -> StandardRecord:
     return StandardRecord(
         id="test-standard", source_file="memory", name="Test", publisher="P", scope="s",
@@ -33,27 +37,27 @@ def test_vendor_equivalents_count_as_the_stated_family():
 def test_resolve_picks_an_installed_equivalent_and_skips_symbols():
     style = resolve(standard(vector_font_families=["Times", "Helvetica", "Courier", "Symbol"],
                              text_size_pt=(8.0, 12.0), single_column_width_mm=85),
-                    needs_cjk=False)
+                    needs_cjk=False, installed=INSTALLED)
     assert style.font_family == "Times New Roman"
     assert style.limitations == []
 
 
 def test_base_size_leaves_room_for_tick_labels():
     """Templates render ticks one point below the base size."""
-    style = resolve(standard(text_size_pt=(8.0, 12.0)), needs_cjk=False)
+    style = resolve(standard(text_size_pt=(8.0, 12.0)), needs_cjk=False, installed=INSTALLED)
     assert style.text_size_pt == 9.0
-    style = resolve(standard(text_size_pt=(5.0, 7.0)), needs_cjk=False)
+    style = resolve(standard(text_size_pt=(5.0, 7.0)), needs_cjk=False, installed=INSTALLED)
     assert style.text_size_pt == 6.0
 
 
 def test_narrow_range_cannot_fit_both_sizes():
-    style = resolve(standard(text_size_pt=(8.0, 8.5)), needs_cjk=False)
+    style = resolve(standard(text_size_pt=(8.0, 8.5)), needs_cjk=False, installed=INSTALLED)
     assert style.text_size_pt == 8.5
 
 
 def test_cjk_conflict_is_recorded_not_silently_resolved():
     style = resolve(standard(vector_font_families=["Times", "Helvetica", "Courier", "Symbol"]),
-                    needs_cjk=True)
+                    needs_cjk=True, installed=INSTALLED)
     assert style.font_family is None
     assert style.limitations
     assert "不含可渲染中文的字体" in style.limitations[0]
@@ -61,23 +65,24 @@ def test_cjk_conflict_is_recorded_not_silently_resolved():
 
 def test_cjk_capable_family_is_preferred_when_cjk_is_needed():
     style = resolve(standard(vector_font_families=["Times", "Microsoft YaHei"]),
-                    needs_cjk=True)
+                    needs_cjk=True, installed=INSTALLED)
     assert style.font_family == "Microsoft YaHei"
     assert style.limitations == []
 
 
 def test_missing_fonts_are_reported():
-    style = resolve(standard(vector_font_families=["Nonexistent Face"]), needs_cjk=False)
+    style = resolve(standard(vector_font_families=["Nonexistent Face"]),
+                    needs_cjk=False, installed=INSTALLED)
     assert style.font_family is None
     assert any("未安装" in note for note in style.limitations)
 
 
 def test_standard_without_figure_rules_changes_nothing():
-    assert resolve(None, needs_cjk=False) == FigureStyle()
+    assert resolve(None, needs_cjk=False, installed=INSTALLED) == FigureStyle()
     assert resolve(StandardRecord(id="plain", source_file="m", name="P", publisher="P",
                                   scope="s", verified_date="2026-12-10",
                                   official_url="https://example.org", source_location="S"),
-                   needs_cjk=False) == FigureStyle()
+                   needs_cjk=False, installed=INSTALLED) == FigureStyle()
 
 
 def test_apply_to_task_only_touches_figure_outputs():

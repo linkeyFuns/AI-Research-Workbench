@@ -73,13 +73,19 @@ def _base_text_size(low: float, high: float) -> float:
     return round(lowest, 1)
 
 
-def resolve(standard: StandardRecord | None, *, needs_cjk: bool) -> FigureStyle:
-    """Turn a standard's stated figure limits into concrete style values."""
+def resolve(standard: StandardRecord | None, *, needs_cjk: bool,
+            installed: set[str] | None = None) -> FigureStyle:
+    """Turn a standard's stated figure limits into concrete style values.
+
+    ``installed`` overrides the machine's font inventory, which keeps the
+    decision testable on a host that lacks the fonts.
+    """
     style = FigureStyle()
     if standard is None or standard.figure is None:
         return style
     figure = standard.figure
-    installed = _installed_fonts()
+    if installed is None:
+        installed = _installed_fonts()
 
     if figure.vector_font_families:
         text_families = [name for name in figure.vector_font_families if is_text_font(name)]
