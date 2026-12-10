@@ -4,15 +4,19 @@ profile:
     - id: ai_not_author
       severity: hard_stop
       statement: An AI program cannot be held accountable and cannot be listed as an author.
+      origin: source
     - id: author_review_refine
       severity: required
       statement: Authors are fully responsible for accuracy and must review and refine all AI-generated content.
+      origin: source
     - id: reviewer_review_refine
       severity: required
       statement: Reviewers are fully responsible for accuracy and must review and refine all AI-generated content.
+      origin: source
     - id: light_edit_no_disclosure
       severity: exception
       statement: Authors are not required to disclose the use of AI to polish, condense, or otherwise lightly edit the text.
+      origin: source
   name: Appropriate Use of AI Tools
   source_location: Authors; Disclosure; AI Use Disclosure; Rights Protection; Reviewers; Editors; FAQ
   url_checked_date: '2026-12-10'

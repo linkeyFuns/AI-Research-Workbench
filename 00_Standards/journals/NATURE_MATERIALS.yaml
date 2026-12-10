@@ -1,5 +1,10 @@
 profile:
   id: nature_materials_reference
+  name: Nature Materials submission and artwork reference
+  publisher: Springer Nature
+  official_url: https://www.nature.com/nmat/submission-guidelines/aip-and-formatting
+  source_location: AIP and formatting; linked NRJs guide to preparing final artwork
+  url_checked_date: '2026-12-10'
   journal: Nature Materials
   profile_version: '0.2'
   status: official_pages_direct_http_verified_with_linked_guide
@@ -163,12 +168,15 @@ profile:
   rules:
     - id: do_not_infer_portfolio_scope
       statement: Do not transfer these Nature Materials or branded-journal figure parameters to other journals.
+      origin: source
       severity: hard_stop
     - id: do_not_infer_article_stage
       statement: Do not use AIP/final-artwork dimensions as initial-submission defaults.
+      origin: source
       severity: hard_stop
     - id: recheck_before_submission
       statement: Confirm the target article type and the current editor/submission instructions before production use.
+      origin: source
       severity: required
   pending_verification:
     - target_article_type_and_editor_specific_production_instructions

@@ -61,8 +61,20 @@ def test_prose_notes_are_not_turned_into_rules():
     assert report["rule_severity_counts"]
     # These profiles keep their caveats as prose and must gain no rules.
     records = load_registry(REPO_ROOT)
-    for standard_id in ("GB_T_7714_2025", "bipm_jcgm_gumsuite_2026", "pku_thesis"):
+    for standard_id in ("GB_T_7714_2025", "rsc_publishing_ai_policy"):
         assert find(records, standard_id).rules == []
+
+
+def test_rule_origin_separates_official_clauses_from_profile_conventions():
+    """A rule the profile states itself must not read as an official clause."""
+    records = load_registry(REPO_ROOT)
+    gum = find(records, "bipm_jcgm_gumsuite_2026")
+    assert gum.rules
+    assert {rule.origin for rule in gum.rules} == {"profile"}
+    assert all(rule.severity == "guidance" for rule in gum.rules)
+
+    acs = find(records, "acs_publications_ai_policy")
+    assert {rule.origin for rule in acs.rules} == {"source"}
 
 
 def test_pending_items_block_binding():

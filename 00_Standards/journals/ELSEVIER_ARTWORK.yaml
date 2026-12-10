@@ -4,6 +4,7 @@ profile:
     - id: detail_discernible
       severity: required
       statement: "All relevant detail in the illustration, the graph symbols (squares, triangles, circles, etc.) and a key to the diagram (explaining the symbols used) must be discernible."
+      origin: source
   name: Artwork sizing
   publisher: Elsevier
   source_location: Sizing of artwork; Number of pixels versus resolution and print size, for bitmap images; Visualization

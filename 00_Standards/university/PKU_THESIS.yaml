@@ -1,9 +1,39 @@
 profile:
   id: pku_thesis
+  verified_date: '2026-12-10'
+  url_checked_date: '2026-12-10'
+  rules:
+    - id: simplified_chinese
+      severity: required
+      statement: "学位论文应当用规范汉字进行撰写，除古汉语研究中涉及的古文字和参考文献中引用的外文文献之外，均采用简体中文撰写。"
+      origin: source
+    - id: title_length
+      severity: guidance
+      statement: "题目：应准确概括整个论文的核心内容，简明扼要，让人一目了然。一般不宜超过20 个字。"
+      origin: source
+    - id: abstract_length
+      severity: required
+      statement: "中文摘要：内容摘要要求在3000 字以内，应简要说明本论文的目的、内容、方法、成果和结论。"
+      origin: source
+    - id: keywords_count
+      severity: required
+      statement: "在摘要页的最下方另起一行，注明本文的关键词（3-5 个）。"
+      origin: source
+    - id: figure_table_numbering
+      severity: required
+      statement: "论文中图表、附注、参考文献、公式一律采用阿拉伯数字连续（或分章）编号。图序及图名置于图的下方；表序及表名置于表的上方；论文中的公式编号，用括号括起写在右边行末，其间不加虚线。"
+      origin: source
+    - id: bound_size
+      severity: required
+      statement: "打印论文装订后的尺寸为285mm×205mm（版心尺寸为240mm×150mm）。"
+      origin: source
+    - id: binding_side
+      severity: required
+      statement: "学位论文一律在左侧装订。要求装订、剪切整齐，便于使用。"
+      origin: source
   name: 北京大学研究生手册（2025年版）— 学位论文基本要求与一般格式
   official_url: https://grs.pku.edu.cn/docs/2025-08/20250827111411807279.pdf#page=45
   source_location: 目录第035页；正文第035–037页（印刷页码）
-  verified_date: '2026-12-03'
   url_checked_date: '2026-12-10'
   institution: 北京大学
   scope: 研究生学位论文通用资料；具体学院、学位类别和毕业批次须另核验

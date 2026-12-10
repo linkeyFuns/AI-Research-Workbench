@@ -4,15 +4,19 @@ profile:
     - id: no_fabricated_data
       severity: hard_stop
       statement: "Authors may not: Fabricate original research data or results - any data or results must have been gathered from the experiment presented in the paper or generated through a legitimate, disclosed and scientifically valid research method."
+      origin: source
     - id: ai_image_distinguishable
       severity: hard_stop
       statement: "Any AI-generated explanatory image must be clearly distinguishable from research data and must not misrepresent, fabricate, or obscure scientific evidence."
+      origin: source
     - id: image_changes_declared
       severity: required
       statement: "Any changes made to images such as changes to the contrast, colour or brightness must be declared during submission and within the text of the manuscript."
+      origin: source
     - id: image_processing_declared
       severity: required
       statement: "If any form of image processing is legitimately required for the interpretation of the data, the software and the enhancement technique must be declared in the methods section of the manuscript."
+      origin: source
   name: Ethical policy for journals (Generative AI Tools)
   publisher: IOP Publishing
   source_url: https://publishingsupport.iopscience.iop.org/ethical-policy-journals/

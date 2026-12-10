@@ -4,24 +4,31 @@ profile:
     - id: text_size_and_width
       severity: guidance
       statement: "Aim for text sizes of 8 to 12 pt at the final figure size: typically 8.5cm for a small/single-column figure and 15cm for a large/double-column figure."
+      origin: source
     - id: font_families
       severity: guidance
       statement: "Fonts used should be restricted to the standard font families (Times, Helvetica, Courier or Symbol)."
+      origin: source
     - id: preferred_formats
       severity: guidance
       statement: "Our preferred formats for figures are vector EPS (encapsulated postscript) or PDF."
+      origin: source
     - id: figure_numbering
       severity: guidance
       statement: "Figures should be numbered in the order in which they are referred to in the text, using sequential numerals (e.g. figure 1, figure 2, etc.)."
+      origin: source
     - id: multipart_labels
       severity: guidance
       statement: "If there is more than one part to a figure (e.g. figure 1(a), figure 1(b), etc.), the parts should be identified by a lower-case letter in parentheses close to or within the area of the figure."
+      origin: source
     - id: micrograph_scale_bar
       severity: guidance
       statement: "Micrographs should include a scale bar of appropriate size, e.g. 1 μm."
+      origin: source
     - id: author_responsibility
       severity: guidance
       statement: "It is your responsibility to ensure that the figures you supply are legible and technically correct."
+      origin: source
   journal: Plasma Science and Technology
   publisher: IOP Publishing
   source_url: https://publishingsupport.iopscience.iop.org/journals/plasma-science-and-technology/

@@ -57,11 +57,17 @@ class FigureConstraint(StrictModel):
 
 
 class StandardRule(StrictModel):
-    """One stated rule, with the severity the source itself assigns."""
+    """One stated rule, with the severity the source itself assigns.
+
+    ``origin`` separates a statement taken from the official source from one the
+    profile itself records as an application rule, so a local convention is
+    never presented as an official requirement.
+    """
 
     id: str | None = None
     statement: str = Field(min_length=1)
     severity: str | None = None
+    origin: str = "source"
 
 
 class StandardRecord(StrictModel):
@@ -193,14 +199,24 @@ def _as_float(value: Any) -> float | None:
 
 def _rules(profile: dict[str, Any]) -> list[StandardRule]:
     """Structured rules only; prose notes are not turned into rules."""
+    parsed: list[StandardRule] = []
     rules = profile.get("rules")
-    if not isinstance(rules, list):
-        return []
-    parsed = []
-    for rule in rules:
-        if isinstance(rule, dict) and rule.get("statement"):
-            parsed.append(StandardRule(id=rule.get("id"), statement=str(rule["statement"]),
-                                       severity=rule.get("severity")))
+    if isinstance(rules, list):
+        for index, rule in enumerate(rules, start=1):
+            if isinstance(rule, dict) and rule.get("statement"):
+                parsed.append(StandardRule(
+                    id=rule.get("id") or f"rule_{index}",
+                    statement=str(rule["statement"]),
+                    severity=rule.get("severity"),
+                    origin=rule.get("origin", "source"),
+                ))
+    # Application rules the profile states itself are kept, but marked so they
+    # are not mistaken for clauses of the official document.
+    for index, statement in enumerate(profile.get("application_rules") or [], start=1):
+        parsed.append(StandardRule(
+            id=f"application_rule_{index}", statement=str(statement),
+            severity="guidance", origin="profile",
+        ))
     return parsed
 
 

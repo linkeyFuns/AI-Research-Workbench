@@ -84,10 +84,14 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 
 | 项目 | 数量 |
 | --- | --- |
-| 具备结构化规则的规范 | 11 |
-| 仅以散文记录限制的规范 | 4 |
+| 具备结构化规则的规范 | 13 |
+| 仅以散文记录限制的规范 | 2 |
 
-规则严重级别分布：`hard_stop` 17 条、`required` 9 条、`guidance` 24 条、`exception` 3 条，共 53 条。
+规则严重级别分布：`hard_stop` 17 条、`required` 15 条、`guidance` 29 条、`exception` 3 条，共 64 条。
+
+`StandardRule.origin` 区分两类来源：`source` 表示逐字取自官方页面或官方 PDF，
+`profile` 表示档案自身记录的应用约定（如 JCGM 的 application_rules），
+后者不会被当作官方条款。
 
 已从核验过的官方页面逐条摘录原文：PSST、PST、ACS、IOP、AIP、APS、
 Elsevier 生成式 AI、Elsevier 图件、Nature Portfolio AI、Nature Materials、Nature 终稿。
@@ -103,7 +107,7 @@ RSC（页面被站点拦截，无法核验）。
 
 ### 规范登记现状（2026-12-10）
 
-15 份规范中 **12 份可绑定正式任务**（整改前为 0 份）。
+15 份规范中 **11 份可绑定正式任务**（整改前为 0 份）。
 
 已对照现行官方页面重新核验并补齐登记字段：PSST、PST、ACS、IOP、AIP、APS、
 Elsevier 生成式 AI、Nature Portfolio AI、Elsevier 图件、Nature 终稿、
@@ -120,6 +124,7 @@ PSST 与 PST 的栏宽、字号、字体族、首选格式与现行页面完全�
 | `nature_materials_reference` | 未记录图件规则对应的官方 URL，且有 2 项待核验 |
 | `bipm_jcgm_gumsuite_2026` | 有 2 项待核验条目（套件条款尚未应用于真实测量） |
 | `rsc_publishing_ai_policy` | 官方页面返回 403（站点拦截），无法自动核验 |
+| `GB_T_7714_2025` | 官方平台仅提供元数据，标准正文不可公开获取，未摘录任何条款 |
 
 `url_checked_date` 与 `verified_date` 分开记录：前者只表示链接可达，
 后者表示内容已对照官方来源核对。

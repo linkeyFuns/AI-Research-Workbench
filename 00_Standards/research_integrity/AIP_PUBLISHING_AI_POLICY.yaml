@@ -4,15 +4,19 @@ profile:
     - id: ai_not_coauthor
       severity: hard_stop
       statement: As outlined in the authorship policies, AI tools cannot be a coauthor.
+      origin: source
     - id: author_critical_analysis
       severity: required
       statement: Any content generated or edited with the help of AI must be critically analyzed by the authors, who are responsible for the integrity, accuracy, and originality of their submitted work.
+      origin: source
     - id: reviewer_confidentiality
       severity: hard_stop
       statement: To protect the confidentiality of the manuscript and review process, peer reviewers and editors may not upload any part of a submitted manuscript or the peer review report into an AI tool that is not provided by or authorized by the publisher, including local LLMs.
+      origin: source
     - id: readability_no_disclosure
       severity: exception
       statement: The use of AI tools to prepare manuscripts or improve the readability of original content created by the authors is permitted and does not require disclosure.
+      origin: source
   name: AI Policy
   source_location: AI Policy; AIP Publishing AI Principles; For Authors; For Editors and Reviewers
   url_checked_date: '2026-12-10'

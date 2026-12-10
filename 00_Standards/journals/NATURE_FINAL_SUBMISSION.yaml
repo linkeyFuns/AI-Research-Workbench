@@ -11,36 +11,47 @@ profile:
     - id: lettering_sans_serif
       severity: guidance
       statement: "Lettering should be in a sans-serif typeface, preferably Helvetica or Arial, the same font throughout all figures in the paper."
+      origin: source
     - id: text_size_range
       severity: guidance
       statement: "Maximum text size for all other text should be 7 pt; minimum text size should be 5 pt."
+      origin: source
     - id: line_weights
       severity: guidance
       statement: "Line weights and strokes should be set between 0.25 and 1 pt at the final size (lines thinner than 0.25 pt may vanish in print)."
+      origin: source
     - id: vector_conversion
       severity: guidance
       statement: "These files should be converted to postscript, EPS or PDF format before submission."
+      origin: source
     - id: photographic_minimum_dpi
       severity: required
       statement: "All photographic images must be supplied at a minimum of 300 dpi at the maximum size they can be used."
+      origin: source
     - id: jpeg_quality
       severity: guidance
       statement: "Where JPEG is the only option available, the quality should be set to the highest possible to minimize loss of information."
+      origin: source
     - id: rgb_colour
       severity: guidance
       statement: "We recommend supplying your artwork in the RGB colour spectrum."
+      origin: source
     - id: maximum_ppi
       severity: guidance
       statement: "Images should be supplied at maximum 300 p.p.i.; exceeding this limit will make the files too big and viewers may be timed-out before they can view/download them."
+      origin: source
     - id: file_size_limit
       severity: guidance
       statement: "File size should not exceed 10 MB; most files should be smaller than this."
+      origin: source
     - id: single_page_fit
       severity: guidance
       statement: "Figures and tables should be sized such that they fit to a single page (leaving enough room for the legend/footnote to be set below)."
+      origin: source
     - id: graphics_supplied_individually
       severity: guidance
       statement: "Graphics should not be called during compilation; they should be supplied individually according to the guidelines on figure preparation below."
+      origin: source
   journal: Nature
   publisher: Springer Nature
   url_checked_date: '2026-12-10'
