@@ -39,8 +39,11 @@ DECISIONS = ("approved", "needs_revision", "rejected")
 
 
 class Gate:
-    def __init__(self, registry: Registry):
+    def __init__(self, registry: Registry, standards: list | None = None):
         self.registry = registry
+        # When a standards registry is supplied, a release must name a standard
+        # that exists there and carries a specific version.
+        self.standards = standards
 
     # ------------------------------------------------------------- transitions
 
@@ -195,7 +198,25 @@ class Gate:
                 raise GateError(f"Release blocked: {name.value} is {review.dimensions[name].status.value}")
         if not artifact.standard_id:
             raise GateError("Release requires the artifact to be bound to an academic standard version")
+        if self.standards is not None:
+            self.require_bindable_standard(artifact.standard_id)
         return self._move(artifact, ArtifactState.released, actor, "released")
+
+    def require_bindable_standard(self, standard_id: str):
+        """A formal release must name a registered standard with a specific version."""
+        from .errors import NotFound
+        from .standards import find
+
+        try:
+            record = find(self.standards, standard_id)
+        except NotFound as exc:
+            raise GateError(str(exc)) from None
+        if not record.version:
+            raise GateError(
+                f"Standard {standard_id} records no version; a formal release must bind a "
+                "specific standard version"
+            )
+        return record
 
     # ---------------------------------------------------------------- helpers
 

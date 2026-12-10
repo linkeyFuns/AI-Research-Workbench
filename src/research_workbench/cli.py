@@ -578,6 +578,59 @@ def cmd_workflow_status(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+def _standards_root(args: argparse.Namespace) -> Path:
+    if args.standards_root:
+        return Path(args.standards_root).expanduser().resolve()
+    return Path(__file__).resolve().parents[2]
+
+
+def cmd_standards_list(args: argparse.Namespace) -> int:
+    from .standards import load_registry, registry_report
+
+    records = load_registry(_standards_root(args))
+    report = registry_report(records)
+    lines = [f"{item['id']}\t{item['status'] or '-'}\tmissing={len(item['missing'])}"
+             for item in report["records"]]
+    emit(args, report, "\n".join(lines))
+    return EXIT_OK
+
+
+def cmd_standards_show(args: argparse.Namespace) -> int:
+    from .standards import find, load_registry
+
+    record = find(load_registry(_standards_root(args)), args.id)
+    payload = record.model_dump(mode="json")
+    payload["binding_problems"] = record.binding_problems()
+    lines = [f"{record.id}  ({record.source_file})",
+             f"  name: {record.name or '未登记'}",
+             f"  publisher: {record.publisher or '未登记'}",
+             f"  version: {record.version or '未登记'}",
+             f"  verified: {record.verified_date or '未登记'}",
+             f"  url: {record.official_url or '未登记'}"]
+    if record.figure:
+        lines.append(f"  figure: {record.figure.model_dump(mode='json')}")
+    if record.binding_problems():
+        lines.append("  绑定问题:")
+        lines += [f"    - {item}" for item in record.binding_problems()]
+    emit(args, payload, "\n".join(lines))
+    return EXIT_OK
+
+
+def cmd_standards_check(args: argparse.Namespace) -> int:
+    from .standards import load_registry, registry_report
+
+    report = registry_report(load_registry(_standards_root(args)))
+    problems = [item for item in report["records"] if item["binding_problems"]]
+    lines = [f"standards: {report['standards']}",
+             f"bindable: {report['bindable']}",
+             f"with figure constraints: {report['with_figure_constraints']}",
+             f"with pending items: {report['with_pending_items']}",
+             "", "not yet bindable:"]
+    lines += [f"  {item['id']}: {'; '.join(item['binding_problems'])}" for item in problems]
+    emit(args, report, "\n".join(lines))
+    return EXIT_OK if not problems else 1
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -774,6 +827,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     scan_parser = subparsers.add_parser("scan-secrets", parents=[common])
     scan_parser.set_defaults(handler=cmd_scan)
+
+    standards = subparsers.add_parser("standards", parents=[common])
+    standards.add_argument("--standards-root", help="repository root that contains 00_Standards")
+    standards_sub = standards.add_subparsers(dest="standards_command", required=True)
+    standards_list = standards_sub.add_parser("list", parents=[common])
+    standards_list.add_argument("--standards-root")
+    standards_list.set_defaults(handler=cmd_standards_list)
+    standards_show = standards_sub.add_parser("show", parents=[common])
+    standards_show.add_argument("--standards-root")
+    standards_show.add_argument("id")
+    standards_show.set_defaults(handler=cmd_standards_show)
+    standards_check = standards_sub.add_parser("check", parents=[common])
+    standards_check.add_argument("--standards-root")
+    standards_check.set_defaults(handler=cmd_standards_check)
 
     return parser
 
