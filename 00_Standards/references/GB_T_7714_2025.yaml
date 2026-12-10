@@ -1,9 +1,83 @@
 standard:
   id: GB_T_7714_2025
+  verified_date: '2026-12-10'
   url_checked_date: '2026-12-10'
-  pending_verification:
-    - 标准全文未读取：官方平台仅提供元数据，条款正文不可公开获取，因此本档案未摘录任何条款
-    - 正式任务绑定前须取得标准正文并逐条核验著录规则
+  source_location: 第 1 章范围；第 4 章著录信息源；第 5 章著录用文字；第 6 章著录用符号；第 7 章著录通则；附录 A
+  text_access: official_full_text_read_by_user_supplied_copy
+  rules:
+    - id: scope
+      severity: required
+      statement: "本文件规定了参考文献的著录信息源、著录用文字、著录用符号、著录通则、各文献类型著录项目与著录格式以及参考文献标引体系编制法。本文件适用于作者和编制者著录参考文献。本文件不适用于图书馆员、文献目录编制者以及索引编制者著录参考文献。"
+      origin: source
+    - id: information_source
+      severity: required
+      statement: "参考文献的著录信息源是被著录的信息资源本身。"
+      origin: source
+    - id: main_information_source
+      severity: required
+      statement: "图书、连续出版物、会议录、学位论文、报告、标准、专利、网站、网页、档案、地图、数据集、预印本应依据题名页、版权页、封面等主要信息源著录各个著录项目。"
+      origin: source
+    - id: component_part_source
+      severity: guidance
+      statement: "图书、连续出版物中的析出文献可依据参考文献本身著录析出文献的信息，并可依据主要信息源著录析出文献的出处。"
+      origin: source
+    - id: language_of_resource
+      severity: required
+      statement: "参考文献应用信息资源本身的语种著录。"
+      origin: source
+    - id: numerals
+      severity: guidance
+      statement: "著录数字时，应保持信息资源原有的形式。但是，连续出版物卷期号、页码、出版年、创建或修改日期、引用日期、顺序编码制的参考文献序号等宜用阿拉伯数字著录，其中日期著录应符合 GB/T 7408.1 中的有关规定。"
+      origin: source
+    - id: pinyin_names
+      severity: guidance
+      statement: "使用汉语拼音著录中国人姓名时，宜使用 GB/T 28039 给出的规则拼写。"
+      origin: source
+    - id: abbreviations
+      severity: guidance
+      statement: "作为集体责任者的机关团体名称、出版信息中附在出版地之后的省名、州名、国名等以及出版者可按国际公认的方法缩写。"
+      origin: source
+    - id: western_journal_titles
+      severity: guidance
+      statement: "西文期刊刊名的缩写可使用 ISO 4 给出的规则。"
+      origin: source
+    - id: capitalisation
+      severity: required
+      statement: "著录西文文献时，大写字母的使用应符合信息资源本身文种的习惯用法。"
+      origin: source
+    - id: prefix_symbols
+      severity: required
+      statement: "本文件中的著录用符号为前置符。按著者-出版年制组织的参考文献表中的第一个著录项目前不应使用任何标识符号。按顺序编码制组织的参考文献表中的各篇文献序号应用方括号括起，如：[1]、[2]、……"
+      origin: source
+    - id: prescribed_symbols
+      severity: required
+      statement: "参考文献应使用下列规定的标识符号：“.”用于题名、比例尺、其他责任者、版本、出版信息、年卷期或其他标识、尺寸、获取和访问路径、永久标识符前；“：”用于其他题名信息、出版者、页码、学位授予单位、报告编号、专利申请号、档号、收藏者前；“，”用于同一著作方式的责任者、“等”“译”字样、出版年、连续出版物及其析出文献中的年和卷号、会议年份、学位授予年前；“；”用于同一责任者的合订题名以及连续出版物后续的年卷期标识与页码前；“//”用于析出文献的出处、会议名称前；“（）”用于连续出版物及其析出文献中的期号/版次、创建/发布或修改日期、非公元纪年的出版年；“[ ]”用于文献序号、文献类型和文献载体标识、引用日期以及自拟的信息；“/”用于合期的期号或合卷的卷号间、文献载体标识前；“-”用于起讫页码、起讫序号间。"
+      origin: source
+    - id: personal_creator_order
+      severity: required
+      statement: "个人责任者应采用姓在前名在后的著录形式。"
+      origin: source
+    - id: creator_count
+      severity: required
+      statement: "著作方式相同的责任者不超过 3 个时，应全部照录。超过 3 个时，可著录前 3 个责任者，其后加“，等”或与之相应的词。"
+      origin: source
+    - id: no_creator
+      severity: guidance
+      statement: "无责任者或者责任者情况不明的文献，“主要责任者”项应注明“佚名”或与之相应的词。凡采用顺序编码制组织的参考文献可省略此项，直接著录题名。"
+      origin: source
+    - id: corporate_creator_order
+      severity: required
+      statement: "凡是对文献负责的机关团体名称，通常根据著录信息源著录。机关团体名称应由上至下分级著录，上下级间用“.”分隔，用汉字书写的机关团体名称除外。"
+      origin: source
+    - id: document_type_codes
+      severity: required
+      statement: "文献类型和标识代码（表 A.1）：图书 M；期刊 J；报纸 N；会议录 C；学位论文 D；报告 R；标准 S；专利 P；网站、网页 EB；档案 A；地图 CM；数据集 DS；预印本 PP；汇编 G；计算机程序 CP；数据库 DB；其他 Z。"
+      origin: source
+    - id: carrier_type_codes
+      severity: required
+      statement: "电子资源的载体类型和标识代码（表 A.2）：磁带 MT；磁盘 DK；光盘 CD；联机网络 OL；缩微资料 MM。"
+      origin: source
+  url_checked_date: '2026-12-10'
   issuing_body:
     - 国家市场监督管理总局
     - 国家标准化管理委员会
@@ -21,14 +95,11 @@ standard:
     - standard: GB/T 7714-2015
       status: 废止，2026-07-01
       supersedes: GB/T 7714-2005
-  verified_date: '2026-12-03'
   verification_method: official_national_standard_platform_detail_page_opened
   source_url: https://std.samr.gov.cn/gb/search/gbDetailed?id=w3O2P1Odh2Q%3D&mode=p
-  source_location: 标准状态、基础信息及“全部代替标准”字段
   review_unit: 全国信息与文献标准化技术委员会（TC4）
   standards_committee: 国家标准委
   adoption: 非等效采用 ISO 690:2021
-  text_access: official_platform_metadata_available; full_text_not_read
   extracted_clauses: []
   limitations:
     - 本记录只核验标准身份、状态、日期及替代关系；未取得或逐条检查标准全文，不转述著录格式条文。

@@ -10,8 +10,8 @@ import yaml
 
 from research_workbench.errors import NotFound, ValidationError
 from research_workbench.gate import Gate
-from research_workbench.standards import (REQUIRED_FIELDS, find, load_registry,
-                                          parse_standard, registry_report)
+from research_workbench.standards import (REQUIRED_FIELDS, StandardRecord, find,
+                                          load_registry, parse_standard, registry_report)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -54,15 +54,28 @@ def test_hard_stop_rules_are_kept():
     assert any("other journals" in rule for rule in record.hard_stop_rules)
 
 
-def test_prose_notes_are_not_turned_into_rules():
-    """A standard without structured rules must not gain invented ones."""
-    report = registry_report(load_registry(REPO_ROOT))
-    assert report["without_structured_rules"] > 0
-    assert report["rule_severity_counts"]
-    # These profiles keep their caveats as prose and must gain no rules.
+def test_prose_notes_are_not_turned_into_rules(tmp_path):
+    """A profile that records only prose caveats must gain no rules."""
+    path = tmp_path / "prose.yaml"
+    path.write_text(yaml.safe_dump({
+        "profile": {"id": "prose_only", "name": "Prose", "publisher": "P", "scope": "s",
+                    "verified_date": "2026-12-10", "source_url": "https://example.org",
+                    "source_location": "Section 1",
+                    "notes": ["a caveat"], "limitations": ["another caveat"]},
+    }), encoding="utf-8")
+    record = parse_standard(path, tmp_path)
+    assert record.rules == []
+    assert record.limitations == ["another caveat"]
+
+
+def test_every_repository_standard_is_bindable():
+    """All 15 profiles now carry a verifiable anchor and no record gaps."""
     records = load_registry(REPO_ROOT)
-    for standard_id in ("GB_T_7714_2025", "rsc_publishing_ai_policy"):
-        assert find(records, standard_id).rules == []
+    assert len(records) == 15
+    for record in records:
+        assert record.binding_problems() == [], record.id
+        assert record.anchor(), record.id
+        assert record.rules, record.id
 
 
 def test_rule_origin_separates_official_clauses_from_profile_conventions():
@@ -78,8 +91,11 @@ def test_rule_origin_separates_official_clauses_from_profile_conventions():
 
 
 def test_pending_items_block_binding():
-    record = find(load_registry(REPO_ROOT), "GB_T_7714_2025")
-    assert record.pending_verification
+    record = StandardRecord(
+        id="gapped", source_file="memory", name="Gapped", publisher="P", scope="s",
+        verified_date="2026-12-10", official_url="https://example.org",
+        source_location="Section 1", pending_verification=["clause 4 not read"],
+    )
     assert any("pending verification" in problem for problem in record.binding_problems())
 
 
@@ -151,9 +167,11 @@ def test_release_requires_a_registered_standard_with_a_version(registry, gate):
 def test_release_rejects_a_standard_without_any_anchor(registry, gate):
     from research_workbench.errors import GateError
 
+    unanchored = [StandardRecord(id="unanchored", source_file="memory", name="Unanchored",
+                                 publisher="P", scope="s")]
     artifact = registry.create("artifact", {
         "id": "art-std2", "title": "Figure", "artifact_type": "figure",
-        "created_by": "tester", "standard_id": "rsc_publishing_ai_policy", "limitations": [],
+        "created_by": "tester", "standard_id": "unanchored", "limitations": [],
     }, "tester")
     gate.record_generation(artifact.id, "tester")
     gate.record_machine_check(artifact.id, {"x": 1}, "passed", "tester")
@@ -172,7 +190,7 @@ def test_release_rejects_a_standard_without_any_anchor(registry, gate):
     gate.approve(artifact.id, reviewer="r", scope="s", standard="RSC", evidence="e",
                  unresolved=[], decision="approved", actor="r")
 
-    strict = Gate(registry, standards=load_registry(REPO_ROOT))
+    strict = Gate(registry, standards=unanchored)
     with pytest.raises(GateError) as error:
         strict.release(artifact.id, "r")
     assert "anchor" in str(error.value)
