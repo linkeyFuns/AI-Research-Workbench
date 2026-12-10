@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  package:
+    name: Package and new test suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[generation,dev]"
+      - name: Unit tests
+        run: python -m pytest tests/unit -q
+      - name: Integration tests
+        run: python -m pytest tests/integration -q
+      - name: JSON Schema files match the models
+        run: python -c "import sys;from pathlib import Path;from research_workbench.schemas import check_schemas;problems=check_schemas(Path('schemas'));print(problems);sys.exit(1 if problems else 0)"
+
+  legacy-toolkit:
+    name: Legacy toolkit regression
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install toolkit requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r 04_Toolkit/requirements-research-workbench.txt
+          python -m pip install -r 04_Toolkit/requirements-quality-check.txt
+          python -m pip install pytest
+      - name: Run toolkit tests from 04_Toolkit
+        working-directory: 04_Toolkit
+        run: python -X utf8 -m pytest -q -rs
+
+  quality-checks:
+    name: Repository quality checks and package build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m pip install -r 04_Toolkit/requirements-quality-check.txt
+      - name: Review records and evidence hashes
+        run: python -X utf8 04_Toolkit/quality_check.py --root .
+      - name: Credential scan of tracked files
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+          from research_workbench.safety import scan_paths
+          root = Path('.').resolve()
+          tracked = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout
+          paths = [root / name for name in tracked.split('\0') if name]
+          findings = scan_paths(paths, root)
+          for item in findings:
+              print(f"{item.path}:{item.line} {item.rule} {item.preview}")
+          sys.exit(1 if findings else 0)
+          PY
+      - name: Build from MANIFEST.sha256
+        run: python -X utf8 04_Toolkit/build_workbench_package.py --root . --output "${{ runner.temp }}/workbench.zip"
+      - name: Markdown relative links inside the package
+        run: python -X utf8 04_Toolkit/check_markdown_links.py "${{ runner.temp }}/workbench.zip"
+      - name: Build the wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
