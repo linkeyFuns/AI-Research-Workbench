@@ -7,6 +7,25 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Build outputs and environments
+/build/
+/dist/
+*.egg-info/
+.venv/
+
+# Private research workspaces must never be committed; keep them outside the repository
+/workspace.yaml
+/ResearchWorkspace/
+/*.sqlite3
+/.rwb/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+
 # Local validation output and extracted package snapshots; not repository sources
 /.local_validation/
 /_AI_RWB_EXTRACT_V*/
