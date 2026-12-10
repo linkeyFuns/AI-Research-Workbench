@@ -54,6 +54,15 @@ def test_hard_stop_rules_are_kept():
     assert any("other journals" in rule for rule in record.hard_stop_rules)
 
 
+def test_prose_notes_are_not_turned_into_rules():
+    """A standard without structured rules must not gain invented ones."""
+    report = registry_report(load_registry(REPO_ROOT))
+    assert report["without_structured_rules"] > 0
+    assert report["rule_severity_counts"]
+    record = find(load_registry(REPO_ROOT), "psst_author_guidelines")
+    assert record.rules == []
+
+
 def test_pending_items_block_binding():
     record = find(load_registry(REPO_ROOT), "nature_materials_reference")
     assert record.pending_verification

@@ -56,6 +56,14 @@ class FigureConstraint(StrictModel):
     source_section: str | None = None
 
 
+class StandardRule(StrictModel):
+    """One stated rule, with the severity the source itself assigns."""
+
+    id: str | None = None
+    statement: str = Field(min_length=1)
+    severity: str | None = None
+
+
 class StandardRecord(StrictModel):
     """One standard as recorded in the repository, with its gaps made explicit."""
 
@@ -76,9 +84,13 @@ class StandardRecord(StrictModel):
     status: str | None = None
     limitations: list[str] = Field(default_factory=list)
     pending_verification: list[str] = Field(default_factory=list)
-    hard_stop_rules: list[str] = Field(default_factory=list)
+    rules: list[StandardRule] = Field(default_factory=list)
     figure: FigureConstraint | None = None
     missing: list[str] = Field(default_factory=list)
+
+    @property
+    def hard_stop_rules(self) -> list[str]:
+        return [rule.statement for rule in self.rules if rule.severity == "hard_stop"]
 
     def anchor(self) -> str | None:
         """What makes this standard specific enough to bind to a formal task.
@@ -179,13 +191,17 @@ def _as_float(value: Any) -> float | None:
     return None
 
 
-def _hard_stop_rules(profile: dict[str, Any]) -> list[str]:
+def _rules(profile: dict[str, Any]) -> list[StandardRule]:
+    """Structured rules only; prose notes are not turned into rules."""
     rules = profile.get("rules")
     if not isinstance(rules, list):
         return []
-    return [str(rule.get("statement")) for rule in rules
-            if isinstance(rule, dict) and rule.get("severity") == "hard_stop"
-            and rule.get("statement")]
+    parsed = []
+    for rule in rules:
+        if isinstance(rule, dict) and rule.get("statement"):
+            parsed.append(StandardRule(id=rule.get("id"), statement=str(rule["statement"]),
+                                       severity=rule.get("severity")))
+    return parsed
 
 
 def parse_standard(path: Path, root: Path) -> StandardRecord:
@@ -221,7 +237,7 @@ def parse_standard(path: Path, root: Path) -> StandardRecord:
         limitations=[str(item) for item in (profile.get("limitations") or [])],
         pending_verification=[str(item) for item in (profile.get("pending_verification")
                                                      or profile.get("pending") or [])],
-        hard_stop_rules=_hard_stop_rules(profile),
+        rules=_rules(profile),
         figure=_figure_constraint(profile),
     )
     record.missing = [name for name in REQUIRED_FIELDS if getattr(record, name) in (None, "")]
@@ -248,13 +264,29 @@ def find(records: list[StandardRecord], standard_id: str) -> StandardRecord:
     raise NotFound(f"Unknown standard {standard_id!r}; registered: {known}")
 
 
+def _severity_counts(records: list[StandardRecord]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for record in records:
+        for rule in record.rules:
+            key = rule.severity or "unspecified"
+            counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
 def registry_report(records: list[StandardRecord], today: date | None = None) -> dict[str, Any]:
     return {
         "standards": len(records),
         "bindable": sum(1 for item in records if not item.binding_problems(today)),
         "with_figure_constraints": sum(1 for item in records if item.figure is not None),
         "with_pending_items": sum(1 for item in records if item.pending_verification),
-        "with_hard_stop_rules": sum(1 for item in records if item.hard_stop_rules),
+        "with_structured_rules": sum(1 for item in records if item.rules),
+        "without_structured_rules": sum(1 for item in records if not item.rules),
+        "rule_severity_counts": _severity_counts(records),
+        "rules_note": (
+            "Only a minority of profiles record mandatory/recommended/exception rules in a "
+            "structured form; the rest keep them as prose notes or limitations and are not "
+            "converted into rules."
+        ),
         "manual_checks": list(MANUAL_CHECKS),
         "records": [
             {
