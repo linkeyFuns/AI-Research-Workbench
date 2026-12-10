@@ -84,19 +84,22 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 
 | 项目 | 数量 |
 | --- | --- |
-| 具备结构化规则的规范 | 9 |
-| 仅以散文记录限制的规范 | 6 |
+| 具备结构化规则的规范 | 11 |
+| 仅以散文记录限制的规范 | 4 |
 
-规则严重级别分布：`hard_stop` 17 条、`required` 7 条、`guidance` 14 条、`exception` 3 条。
+规则严重级别分布：`hard_stop` 17 条、`required` 9 条、`guidance` 24 条、`exception` 3 条，共 53 条。
 
 已从核验过的官方页面逐条摘录原文：PSST、PST、ACS、IOP、AIP、APS、
-Elsevier 生成式 AI、Nature Portfolio AI、Nature Materials。
+Elsevier 生成式 AI、Elsevier 图件、Nature Portfolio AI、Nature Materials、Nature 终稿。
 严重级别按原文措辞区分：`must not` / `cannot` 记为 `hard_stop`，
 `must` 记为 `required`，`should` / `aim` 记为 `guidance`，明确豁免记为 `exception`。
 散文备注不会被转成规则。
 
-仍未结构化的 6 份：Elsevier 图件、Nature 终稿、GB/T 7714、JCGM GUM、
-北京大学学位论文、RSC（RSC 页面被站点拦截，无法核验）。
+Nature 终稿另据原文补齐可检查约束：字号 5–7 pt、线宽 0.25–1 pt、
+照片最低 300 dpi、首选 EPS/PDF、字体 Helvetica 或 Arial。
+
+仍未结构化的 4 份：GB/T 7714、JCGM GUM、北京大学学位论文（均需读取官方 PDF 或标准原文）、
+RSC（页面被站点拦截，无法核验）。
 
 ### 规范登记现状（2026-12-10）
 
