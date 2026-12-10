@@ -1,0 +1,77 @@
+# ROADMAP
+
+本路线图只记录**实际状态**。状态词见 [当前状态审计](docs/architecture/CURRENT_STATE.md)。
+不得提前宣称下一阶段已完成。
+
+## 阶段 09：工程治理与安全整改
+
+验收目标：现有科研素材生产能力不退化，并具备可靠的后续工程开发基础。
+
+| 任务 | 优先级 | 状态 | 证据 |
+| --- | --- | --- | --- |
+| 全仓库审计 | P0 | 已完成 | [CURRENT_STATE.md](docs/architecture/CURRENT_STATE.md) |
+| 目标架构与决策记录 | P0 | 已完成 | [TARGET_ARCHITECTURE.md](docs/architecture/TARGET_ARCHITECTURE.md)、[ADR-0001](docs/decisions/ADR-0001-modular-monolith-and-workspace-boundary.md) |
+| 数据工作区隔离 | P0 | 已实现待验证 | `src/research_workbench/{config,paths,safety}.py`，`tests/unit/test_paths.py`、`test_safety.py` |
+| 数据分类与外部传输控制 | P0 | 已完成并验证 | `tests/unit/test_safety.py` |
+| 原始数据保护 | P0 | 已完成并验证 | `tests/unit/test_safety.py` |
+| 密钥检测与日志脱敏 | P0 | 已完成并验证 | `tests/unit/test_safety.py`、CI 凭据扫描步骤 |
+| 许可证整改 | P0 | 已完成 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、README 更正 |
+| 科研发布门禁 | P0 | 已完成并验证 | `src/research_workbench/gate.py`，`tests/unit/test_gate.py` |
+| 输入变化失效机制 | P0 | 已完成并验证 | `src/research_workbench/invalidation.py`，`tests/unit/test_invalidation.py` |
+| 依赖与软件包标准化 | P1 | 部分完成 | `pyproject.toml` 已建立；`uv.lock` 未生成 |
+| `rwb doctor` | P1 | 已完成并验证 | `src/research_workbench/doctor.py` |
+| GitHub Actions | P1 | 已实现待验证 | `.github/workflows/ci.yml`，尚未在 GitHub 上运行 |
+| 统一文档体系 | P1 | 部分完成 | 本轮建立 `docs/architecture`、`docs/decisions`、`ROADMAP.md`、`SECURITY.md`；`docs/user-guide` 等尚未建立 |
+| 现有功能回归测试 | P1 | 已完成并验证 | 旧工具链 37 通过 / 3 跳过，与基线一致 |
+
+## 阶段 10：科研对象与本地工作区
+
+验收目标：能够从一个科研项目出发登记实验、数据、运行与成果，并追踪其关联关系。
+
+| 任务 | 状态 | 证据 |
+| --- | --- | --- |
+| 核心科研对象 Schema | 已完成并验证 | `src/research_workbench/models.py`、`schemas/*.v1.json`、`tests/unit/test_models.py`、`test_schemas.py` |
+| SQLite 存储与迁移 | 已完成并验证 | `src/research_workbench/db.py` |
+| 项目 / 实验 / 数据集登记 | 已完成并验证 | `registry.py`、`cli.py`，`tests/unit/test_registry.py` |
+| 运行记录 | 已完成并验证 | `pipeline.py` |
+| 成果登记 | 已完成并验证 | `pipeline.py` |
+| 基础追溯与审核 | 已完成并验证 | `registry.trace()`、`gate`，`tests/unit/test_gate.py` |
+| 最小端到端闭环 | 已完成并验证 | [examples/minimal_loop](examples/minimal_loop/README.md)，`tests/integration/test_minimal_loop.py` |
+
+## 阶段 11：科研工作流引擎
+
+状态：**未开始**。
+
+计划内容：DAG 定义与验证、循环依赖检测、拓扑排序、节点执行、失败传播、
+内容变化失效、有条件缓存复用、外部科研工具接口、至少一个真实端到端案例。
+
+依赖：阶段 10 完成；外部仓库 `ArSpecTwin` 与 `spectra-platform` 的实际接口核查。
+
+## 阶段 12：规范与证据引擎
+
+状态：**未开始**。
+
+计划内容：学术规范解析与机器可执行规则、规范版本绑定、Claim 与证据关联、
+文献位置记录、六维质量审查正式化、发布门禁与规范绑定。
+
+依赖：需要逐项复核 `00_Standards/` 的官方现行版本。
+
+## 阶段 13：知识管理与自动化成果生产
+
+状态：**未开始**。
+
+计划内容：Zotero 适配器、Markdown/Obsidian 输出、实验报告与科研周报、成果复用、论文素材。
+
+## 阶段 14：统一人机交互
+
+状态：**未开始**。
+
+计划内容：稳定 CLI 收敛、Python API、FastAPI、MCP Server、本地 Web UI、Agent 任务管理、人工审核界面。
+
+## 待决策事项
+
+| 事项 | 说明 |
+| --- | --- |
+| `05_Research/` 是否迁出公开仓库 | 属大规模移动历史证据，需要明确授权后再执行 |
+| `04_Toolkit` 拆分节奏 | 建议按渲染器逐个小步提交，每步保持回归测试通过 |
+| 目标 Python 版本下限 | 当前 `requires-python = ">=3.11"`；需在 3.11 上实际跑通后再确认 |

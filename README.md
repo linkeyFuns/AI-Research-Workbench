@@ -1,40 +1,100 @@
 # AI Research Workbench
 
-面向科研素材制作、复现和审查的通用工作站。首批案例包括低温等离子体光谱与材料科学；模板和流程按学科无关方式设计。
+面向人机协同、学术规范与可复现科研的个人科研工作站。
 
-## 从这里开始
+**A Standards-driven, Reproducible, Human–AI Collaborative Research Workspace.**
 
-日常出图、做 PPT 或海报，从当前聊天发一句需求和材料即可。工作站在本机生成可编辑成果，按用途自动匹配三套主题，并保留任务设置供下次换数据时复用。当前包括折线、散点、直方图、柱形图、箱线图、小提琴图、热图、流程/装置示意；PPT 提供 12 种正文版式，海报提供三栏、图文摘要和故事版式。示例和文件格式见[聊天使用指南](04_Toolkit/RESEARCH_WORKBENCH.md)。
+首批应用领域：材料科学、低温等离子体、光谱模拟与诊断、反应磁控溅射。
 
-1. 阅读[建设总计划](MASTER_PLAN.md)，了解八阶段范围和当前状态。
-2. 阅读[项目总指令](PROJECT_INSTRUCTIONS.md)，遵循科学正确、可编辑、可复现、可追溯和科研诚信要求。
-3. 按[任务路由](TASK_ROUTER.md)确定任务路径、所需证据和交付物。
-4. 根据目标场景查[规范索引](STANDARDS_INDEX.md)，使用[科研绘图规范](SCIENTIFIC_FIGURE_STANDARD.md)和对应模板。
-5. 交付前按[质量审查](QUALITY_CONTROL.md)检查，并依[资产管理](ASSET_MANAGEMENT.md)归档。
+## 当前真实能力
+
+| 能力 | 状态 | 入口 |
+| --- | --- | --- |
+| 科研图件、PPT、海报生成 | 可用（端到端导出受环境限制，见下） | `04_Toolkit/research_workbench.py` |
+| 科研对象登记与追溯 | 可用 | `rwb project / experiment / dataset / artifact / trace` |
+| 成果发布门禁 | 可用 | `rwb review check / submit / approve / release` |
+| 输入变化失效 | 可用 | `rwb invalidate` |
+| 数据保护与凭据扫描 | 可用 | `rwb scan-secrets`、`rwb dataset verify` |
+| 环境能力探测 | 可用 | `rwb doctor` |
+| 科研工作流引擎 | 未实现 | 阶段 11 |
+| 学术规范引擎 | 未实现 | 阶段 12 |
+| Web UI / MCP Server | 未实现 | 阶段 14 |
+
+完整状态见 [ROADMAP.md](ROADMAP.md) 与 [差距分析](docs/architecture/GAP_ANALYSIS.md)。
+
+## 快速开始
+
+```powershell
+uv venv .local_validation/workbench-env --python 3.13
+uv pip install --python .local_validation/workbench-env/Scripts/python.exe -e ".[generation,dev]"
+
+# 探测本机实际能力
+.local_validation/workbench-env/Scripts/rwb.exe doctor
+
+# 跑通最小科研闭环
+.local_validation/workbench-env/Scripts/python.exe examples/minimal_loop/run_demo.py --workspace D:\ResearchWorkspace\demo
+```
+
+Linux 下解释器为 `.local_validation/workbench-env/bin/python`，命令为 `rwb doctor`。
+
+## 两套入口的分工
+
+| 入口 | 用途 |
+| --- | --- |
+| `04_Toolkit/*.py` | 既有生成工具链，按任务 JSON 产出图件、PPT、海报。**本轮未改动其行为** |
+| `rwb` | 科研对象、存储、门禁、失效、数据保护与能力探测；通过子进程调用工具链 |
+
+两者存在同名模块 `research_workbench`，测试必须分别运行，详见 [AGENTS.md](AGENTS.md)。
 
 ## 仓库目录
 
 | 目录 | 内容 |
 | --- | --- |
-| `00_Standards/` | 期刊、机构和科研诚信规范 |
-| `01_Design_System/` | 视觉配置和设计约定 |
-| `02_Templates/` | 图件、表格、报告等可复用模板 |
-| `03_Assets/` | 色板、字体配置和矢量组件 |
-| `04_Toolkit/` | 质量、打包和复核工具 |
-| `05_Research/` | 具体科研案例及其输入、代码和输出 |
-| `06_Deliverables/` | 阶段报告、复现记录和交付件 |
-| `07_Quality_Reviews/` | 结构化六维审查记录 |
+| `src/research_workbench/` | 新包：领域模型、存储、门禁、失效、安全、CLI |
+| `tests/` | 新包测试 |
+| `schemas/` | 版本化 JSON Schema |
+| `04_Toolkit/` | 生成工具链与质量检查脚本 |
+| `00_Standards/` | 期刊、机构与科研诚信规范摘录 |
+| `01_Design_System/` | 视觉配置 |
+| `02_Templates/`、`03_Assets/` | 模板与素材 |
+| `05_Research/` | 公开案例与示例数据 |
+| `06_Deliverables/`、`07_Quality_Reviews/`、`08_Archive/` | 阶段记录、审查记录、归档 |
+| `docs/` | 架构、决策与差距分析 |
+| `examples/minimal_loop/` | 最小端到端闭环案例 |
+
+真实科研工作区**不在本仓库内**，由 `workspace.yaml` 指定位置，见 [SECURITY.md](SECURITY.md)。
 
 ## 环境与交付
 
-工作站按任务选择 Python、绘图软件和依赖，不提供一个覆盖所有工具的通用安装环境。开始运行前，查看[运行环境索引](04_Toolkit/RUNTIME_DEPENDENCIES.md)及具体工具或案例 README 中的版本锁和适用范围。尚未在目标系统或软件中检查的内容应保持待验证状态。
+工作站按任务选择 Python、绘图软件和依赖，不提供一个覆盖所有工具的通用安装环境。
+运行前先执行 `rwb doctor`，它会报告实际可用的能力与缺失项及修复建议。
+尚未在目标系统或软件中检查的内容保持待验证状态。
 
-交付 ZIP 仅收录 [`MANIFEST.sha256`](MANIFEST.sha256) 中列出的文件。使用[打包说明](04_Toolkit/PACKAGE_BUILD.md)和[构建脚本](04_Toolkit/build_workbench_package.py)更新或重建；本机 ZIP、缓存及清单外探索副本不会因 GitHub 推送自动同步到其他设备。
+交付 ZIP 仅收录 [`MANIFEST.sha256`](MANIFEST.sha256) 中列出的文件，
+使用 [打包说明](04_Toolkit/PACKAGE_BUILD.md) 与 [构建脚本](04_Toolkit/build_workbench_package.py) 更新或重建。
 
 ## 许可与再使用
 
-本仓库目前没有声明统一的仓库级再使用许可。公开可见不等于自动获得通用复制、修改或再分发授权；代码、素材、案例数据和随包辅助脚本的权利边界可能不同。请查看[素材目录](03_Assets/ASSET_CATALOG.md)并逐项核对来源记录。此前本机的详细许可盘点未纳入当前公开仓库与交付清单，不作为本包内可复核证据。
+本仓库作者原创的代码与文档适用 [LICENSE](LICENSE)（MIT）。
+第三方内容、公开数据集、规范摘录与授权待核验的随包脚本**不适用**该许可，
+逐项登记见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+公开可见不等于自动获得通用复制、修改或再分发授权。
 
 ## 科研可信度
 
-真实数据、公开数据、模拟数据、文献改绘和 AI 概念素材须分别标明来源与处理方式。质量工具只检查已定义的结构和证据映射，不能替代独立科学审阅、目标规范核验或图形软件往返验证。各阶段的通过范围和未解决事项以对应记录为准。
+真实数据、公开数据、模拟数据、文献改绘和 AI 概念素材须分别标明来源与处理方式。
+机器检查只覆盖结构与证据映射，不能替代独立科学审阅、目标规范核验或图形软件往返验证。
+
+成果必须经过 `draft → generated → machine_checked → human_reviewed → approved → released`；
+科学正确性或科研诚信不通过时不允许批准或发布。
+
+## 文档
+
+- [AGENTS.md](AGENTS.md)：Agent 与人类共同遵循的执行规范
+- [ROADMAP.md](ROADMAP.md)：阶段进度与下一轮计划
+- [SECURITY.md](SECURITY.md)：安全与数据处理规则
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：第三方内容与许可登记
+- [当前状态审计](docs/architecture/CURRENT_STATE.md)
+- [目标架构](docs/architecture/TARGET_ARCHITECTURE.md)
+- [差距分析](docs/architecture/GAP_ANALYSIS.md)
+- [ADR-0001](docs/decisions/ADR-0001-modular-monolith-and-workspace-boundary.md)
