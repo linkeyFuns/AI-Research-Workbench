@@ -1,7 +1,7 @@
 ---
 title: 外部科研仓库接口核查记录
 version: '1.0'
-status: partial_verification
+status: verified_by_execution
 updated: '2026-12-10'
 scope: ArSpecTwin 与 spectra-platform 的实际接口，用于阶段 11 适配器设计
 source: 2026-12-10 直接读取两个本地仓库的 pyproject.toml、CLI 定义与 README
@@ -16,9 +16,37 @@ source: 2026-12-10 直接读取两个本地仓库的 pyproject.toml、CLI 定义
 | 项目 | 状态 |
 | --- | --- |
 | 读取 `pyproject.toml`、包布局、CLI 定义、README | 已完成 |
-| 实际执行任一 CLI 命令 | **未执行** |
-| 读取完整输入/输出数据 Schema | **未完成** |
-| 核验两个仓库与本工作站在同一环境下的兼容性 | **未执行** |
+| 实际执行 CLI 命令 | **已执行**（见下文实测记录） |
+| 读取完整输入/输出数据 Schema | 部分完成：已确认命令参数与输出清单结构 |
+| 核验两个仓库与本工作站在同一环境下的兼容性 | 已在各自独立环境中验证 |
+
+## 实测记录（2026-12-10）
+
+两个仓库各自安装到独立虚拟环境后实际执行：
+
+### spectra-platform
+
+| 命令 | 结果 |
+| --- | --- |
+| `spectra --help` | 退出码 0，列出 15 个子命令 |
+| `spectra operators` / `recipes` / `rules` / `styles` / `plugins` | 均输出 JSON |
+| `spectra run --out DIR --recipe standard_single --json MANIFEST <csv>` | 退出码 0，状态 `ok`，写出 `curves.csv`、`peaks.csv`、`report.md` 与清单 |
+
+`--json` 清单的每行含 `status`、`code`、`fidelity`、`outputs`、`object_id`、
+`recipe_identity`、`processing_id`、`notes`、`output_signature`、`output_stale`。
+`notes` 会写明被跳过的能力（本机缺 matplotlib 时写明已跳过出图）。
+
+### ArSpecTwin
+
+| 命令 | 结果 |
+| --- | --- |
+| `arspec --help` | 退出码 0，列出 9 个命令组 |
+| `arspec info` | 输出 `ArSpecTwin 0.2.0` 与 `research prototype; no bundled atomic database or diagnostic claim` |
+| `arspec run synthetic SPEC.json` | 退出码 0，标准输出为 JSON：`artifact_count`、`manifest_sha256`、`receipt_sha256`、`status`、`synthetic_test_only` |
+
+`RunSpec` 必须为 JSON，含 `schema_version`、`config`、`output`、`reports_root`、`expected_sha256`；
+`reports_root` 必须是已存在的目录。输出目录写出 `manifest.json`、`receipt.json`、
+`result.json`、`result.npz`、`run.input.json`。命令明确声明“no scientific validation is implied”。
 
 ## ArSpecTwin
 
@@ -106,6 +134,23 @@ source: 2026-12-10 直接读取两个本地仓库的 pyproject.toml、CLI 定义
    与本工作区的失效检测目标一致，可作为外部一致性信号来源。
 4. 未执行过任何 `spectra` 命令，**不得声称集成成功**。
 
+## 已实现的适配器
+
+`src/research_workbench/external_tools.py`：
+
+| 适配器 | 调用 | 输出映射 |
+| --- | --- | --- |
+| `spectra_run` | `spectra run --out DIR --recipe NAME --json MANIFEST <输入...>` | `params.output_map` 显式映射到清单中的文件名 |
+| `arspec_synthetic` | `arspec run synthetic SPEC.json` | `params.output_map` 显式映射到输出目录中的文件 |
+
+两者都把外部工具声明的科学局限写入运行记录：spectra 不判断物理对错；
+ArSpecTwin 的合成运行不隐含科学验证。
+
+可执行文件路径由操作者在注册工具时提供（`--spectra-cli`、`--arspec-cli`），
+**不来自工作流定义文件**，因此工作流无法指定任意命令执行。
+
+真实端到端案例见 [examples/external_tools](../../examples/external_tools/README.md)。
+
 ## 阶段 11 适配器设计约束（基于以上核查）
 
 | 约束 | 依据 |
@@ -115,8 +160,8 @@ source: 2026-12-10 直接读取两个本地仓库的 pyproject.toml、CLI 定义
 | 不得假设任一仓库已实现计划中的功能 | 未执行验证 |
 | 缺少真实接口验证时只能提供明确标注的测试适配器 | 任务书第十六节 |
 
-## 下一步核查项
+## 仍未核验
 
-1. 在各自隔离环境中实际执行 `--help` 与只读命令，记录真实输出与退出码。
-2. 读取两个仓库的输入/输出数据 Schema（尤其 `spectra_core.schemas`、`arspectwin.schemas`）。
-3. 确认 ArSpecTwin 专有许可对“本仓库调用其 CLI”的具体限制条款。
+1. ArSpecTwin 专有许可对“本仓库调用其 CLI”的具体限制条款尚未确认。
+2. 两个仓库的完整数据 Schema 未逐字段读取；适配器只依赖已实测的命令参数与清单字段。
+3. 未在 Linux 上验证两个外部工具。

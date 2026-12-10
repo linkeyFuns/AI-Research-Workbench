@@ -19,8 +19,9 @@ from .safety import redact
 
 PACKAGES = ("pydantic", "PyYAML", "matplotlib", "Pillow", "python-pptx", "PyMuPDF")
 
-CJK_FONT_CANDIDATES = ("Microsoft YaHei", "SimHei", "SimSun", "Noto Sans CJK SC",
-                       "Source Han Sans SC", "WenQuanYi Zen Hei")
+# Exactly the candidates 04_Toolkit/research_layout.py accepts, so the probe
+# answers the same question the renderer will ask.
+CJK_FONT_CANDIDATES = ("Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "Arial Unicode MS")
 
 CAPABILITIES: tuple[tuple[str, str, str, str], ...] = (
     ("figure_generation", "matplotlib", "Scientific plots from CSV data",

@@ -1,0 +1,32 @@
+schema_version: 1
+id: wf-external-tools
+title: 外部科研软件适配：光谱后处理与合成运行
+description: 两个节点分别调用 spectra-platform 与 ArSpecTwin 的已验证命令行接口。
+nodes:
+  - id: spectra
+    tool: spectra_run
+    title: spectra-platform 配方处理
+    inputs:
+      - name: spectrum
+        path: datasets/raw/ds-spectra-sample/ext_two_col.csv
+    outputs:
+      - report
+    params:
+      recipe: standard_single
+      output_map:
+        report: ext_two_col.report.md
+
+  - id: arspec
+    tool: arspec_synthetic
+    title: ArSpecTwin 合成运行
+    inputs:
+      - name: config
+        path: workflows/arspec_config.json
+    outputs:
+      - result
+      - receipt
+    params:
+      config: workflows/arspec_config.json
+      output_map:
+        result: result.json
+        receipt: receipt.json

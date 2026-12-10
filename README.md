@@ -17,7 +17,8 @@
 | 输入变化失效 | 可用 | `rwb invalidate` |
 | 数据保护与凭据扫描 | 可用 | `rwb scan-secrets`、`rwb dataset verify` |
 | 环境能力探测 | 可用 | `rwb doctor` |
-| 串行 DAG 工作流 | 可用（外部工具适配器未实现） | `rwb workflow validate / run / status` |
+| 串行 DAG 工作流 | 可用 | `rwb workflow validate / run / status` |
+| 外部科研软件适配 | 可用（spectra-platform、ArSpecTwin） | `rwb workflow run --spectra-cli ... --arspec-cli ...` |
 | 学术规范引擎 | 未实现 | 阶段 12 |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 
@@ -100,4 +101,5 @@ Linux 下解释器为 `.local_validation/workbench-env/bin/python`，命令为 `
 - [差距分析](docs/architecture/GAP_ANALYSIS.md)
 - [外部仓库接口核查](docs/integrations/EXTERNAL_INTERFACES.md)
 - [工作流端到端案例](examples/workflow/README.md)
+- [外部工具适配案例](examples/external_tools/README.md)
 - [ADR-0001](docs/decisions/ADR-0001-modular-monolith-and-workspace-boundary.md)

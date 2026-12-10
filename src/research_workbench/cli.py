@@ -520,6 +520,7 @@ def cmd_workflow_run(args: argparse.Namespace) -> int:
 
     from .hashing import content_hash
     from .models import RunStatus
+    from .external_tools import register_external_tools
     from .tools import default_tools
     from .workflow_run import WorkflowRunner
 
@@ -543,8 +544,10 @@ def cmd_workflow_run(args: argparse.Namespace) -> int:
             "started_at": utc_now(),
             "run_status": RunStatus.running.value,
         }, _actor(args))
-        runner = WorkflowRunner(ctx.workspace, ctx.registry, ctx.gate,
-                                default_tools(ctx.toolkit(), args.inkscape),
+        tools = default_tools(ctx.toolkit(), args.inkscape)
+        spectra = (args.spectra_cli, args.spectra_version) if args.spectra_cli else None
+        register_external_tools(tools, spectra=spectra, arspec=args.arspec_cli)
+        runner = WorkflowRunner(ctx.workspace, ctx.registry, ctx.gate, tools,
                                 code_revision=args.code_revision)
         report = runner.run(definition, _actor(args), run_id)
         ctx.registry.update(run_id, {
@@ -723,6 +726,10 @@ def build_parser() -> argparse.ArgumentParser:
     workflow_run.add_argument("file")
     workflow_run.add_argument("--inkscape")
     workflow_run.add_argument("--code-revision", help="commit or version that identifies the code")
+    workflow_run.add_argument("--spectra-cli", help="path to the spectra-platform CLI")
+    workflow_run.add_argument("--spectra-version", default="unknown",
+                              help="spectra-platform version; part of the cache key")
+    workflow_run.add_argument("--arspec-cli", help="path to the ArSpecTwin arspec CLI")
     workflow_run.set_defaults(handler=cmd_workflow_run)
     workflow_status = workflow_sub.add_parser("status", parents=[common])
     workflow_status.add_argument("run_id")

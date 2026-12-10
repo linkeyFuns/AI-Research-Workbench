@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from research_workbench.doctor import font_report
+from research_workbench.generation import find_toolkit, probe_inkscape, verify_tool
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEMO = REPO_ROOT / "examples" / "workflow" / "run_workflow.py"
@@ -22,6 +23,12 @@ pytest.importorskip("pptx", reason="slide generation is unavailable")
 
 if not font_report().get("cjk_fonts"):
     pytest.skip("no CJK font is installed; the example task renders Chinese text",
+                allow_module_level=True)
+
+# The downstream node re-exports an upstream SVG as an asset, which needs Inkscape.
+_inkscape = probe_inkscape(find_toolkit(REPO_ROOT))
+if not _inkscape or not verify_tool("inkscape", _inkscape):
+    pytest.skip("Inkscape CLI is required to export the asset produced upstream",
                 allow_module_level=True)
 
 

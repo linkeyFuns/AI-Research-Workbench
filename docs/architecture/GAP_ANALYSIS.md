@@ -48,7 +48,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 19 | 学术规范引擎 | 规范库存在，规则未机器可执行 | planned（阶段 12） |
 | 20 | 证据链与 Claim 管理 | 已实现对象关系与追溯；Claim 对象未建模 | partial |
 | 21 | Zotero / Obsidian 适配 | 未实现 | planned（阶段 13） |
-| 22 | ArSpecTwin / spectra-platform 适配 | 未实现；已核查两个仓库的实际接口与许可约束 | planned（见 [接口核查](../integrations/EXTERNAL_INTERFACES.md)） |
+| 22 | ArSpecTwin / spectra-platform 适配 | 两个 CLI 均已实际执行验证并实现适配器；真实端到端案例已跑通 | implemented / tested |
 | 23 | FastAPI / Web UI / MCP Server | 架构预留，未创建占位模块 | planned（阶段 14） |
 | 24 | 科学验证测试（数值、单位、不确定度） | 未实现 | planned |
 
@@ -70,5 +70,5 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 公开仓库仍含案例数据 | P0 | `05_Research/` 尚未迁出；本轮只建立边界机制，未移动文件 |
 | `04_Toolkit/vendor/` 授权未核验 | P0 | 两份脚本无许可声明却位于公开仓库；按用户指示保留待核验 |
 | 规范现行性未复核 | P1 | 正式任务绑定规范版本前必须重新核验官方来源 |
-| 外部仓库接口未执行验证 | P1 | ArSpecTwin 与 spectra-platform 只读取了接口定义，未运行任何命令 |
+| 外部工具未在 Linux 验证 | P1 | 两个外部 CLI 只在 Windows 上实际执行过 |
 | 旧工具链 Inkscape 探测在 Linux 误报 | P1 | `inkscape_path()` 只判断文件存在；Linux 上会命中 Windows 可执行文件。`rwb doctor` 的探测不受影响 |

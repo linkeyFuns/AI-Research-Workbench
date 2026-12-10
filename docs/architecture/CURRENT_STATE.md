@@ -132,6 +132,23 @@ SVG 含 25 个原生文本节点、0 个位图，PPTX 为 3 页并嵌入 1 张�
 | `THIRD_PARTY_NOTICES.md` | 不存在（许可边界只写在 `LICENSE` 末尾） |
 | 任务文件契约 | 无；`task.json` 由运行时逐字段读取，未知字段可能被静默忽略 |
 
+## `05_Research/` 数据边界核查（2026-12-10）
+
+针对“是否需要把 `05_Research/` 迁出公开仓库”做了逐案例核查，结论是**不需要迁移**。
+
+| 案例 | 数据性质 | 来源 |
+| --- | --- | --- |
+| DEMO-001 | 公开参考数据 | NIST ASD 查询结果，四条示例记录 |
+| DEMO-002 | 自建数学模拟 | 自行构造的数学模型；Voigt 定义取自 SciPy 文档 |
+| DEMO-003 | 公开来源核对 + 工作站重绘几何 | Kaziev et al. 2025；Kurt J. Lesker 厂商 FAQ |
+| DEMO-004 | 公开实验论文 | 见案例 README |
+| DEMO-005 | 文献事实提取 | Zhang et al., Materials 2022（PMC 披露 CC BY 4.0）；明确“不复制论文图表” |
+| DEMO-006 | 公开数据集 | Salden et al. 4TU.ResearchData，CC BY 4.0 |
+
+全部案例的 README 都显式声明“不是用户实验数据”。仓库内**没有私有或保密科研数据**，
+因此不满足迁移触发条件。迁移还会破坏既有证据链：24 份审查记录的 `evidence_paths`、
+`04_Toolkit/evidence_hashes.yaml` 的 175 项摘要核对以及 `MANIFEST.sha256` 都指向这些路径。
+
 ## 已发现的差异与风险
 
 1. **README 与 LICENSE 不一致**：`LICENSE` 声明 MIT 并列出三类除外内容，`README.md` 却写“本仓库目前没有声明统一的仓库级再使用许可”。以 `LICENSE` 为准，README 需更正。

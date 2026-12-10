@@ -54,11 +54,11 @@
 | 内容变化失效与有条件缓存复用 | 已完成并验证 | 缓存键含工具版本、代码版本、输入内容摘要、参数与环境 |
 | 审核要求 | 已完成并验证 | `requires_review` 节点停在 `awaiting_review` 并阻塞下游 |
 | 至少一个真实端到端案例 | 已完成并验证 | [examples/workflow](examples/workflow/README.md)、`tests/integration/test_workflow_example.py` |
-| 外部科研工具适配器 | **未开始** | 接口已核查（[接口核查](docs/integrations/EXTERNAL_INTERFACES.md)），但两个仓库的命令均未实际执行 |
+| 外部科研工具适配器 | 已完成并验证 | `src/research_workbench/external_tools.py`；两个 CLI 均已实际执行验证；[案例](examples/external_tools/README.md) |
 | 并行或分布式执行 | 未开始 | 第一阶段按任务书保持稳定串行 |
 
 ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进程方式调用；
-在命令实际执行验证前不得注册适配器，也不得声称集成成功。
+适配器的可执行文件路径由操作者提供，不来自工作流定义文件。
 
 ## 阶段 12：规范与证据引擎
 
