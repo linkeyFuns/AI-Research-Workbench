@@ -9,7 +9,7 @@ from research_workbench.schemas import all_schemas, check_schemas, write_schemas
 
 
 def test_every_object_kind_has_a_schema():
-    assert set(all_schemas()) == set(OBJECT_MODELS) | {"task"}
+    assert set(all_schemas()) == set(OBJECT_MODELS) | {"task", "workflow"}
 
 
 def test_schemas_are_versioned_and_identified():

@@ -36,7 +36,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 | 12 | `rwb doctor` | 不存在 | Python、依赖、外部工具、字体、工作区、可用与不可用能力及修复建议 | implemented / tested |
 | 13 | 核心代码模块化 | 两个大文件承担全部职责 | 新包按职责拆分；`04_Toolkit` 保留兼容入口未迁移 | partial |
 | 14 | 统一任务 Schema | `task.json` 靠运行时逐字段读取 | 科研对象与 `task.json` 均有 Pydantic 契约与版本化 JSON Schema；未知字段拒绝 | implemented / tested |
-| 15 | 自动化测试 | 8 个测试文件，无统一入口 | 新增 80 项测试；新旧测试均通过 | implemented / tested |
+| 15 | 自动化测试 | 8 个测试文件，无统一入口 | 新增 110 项测试；新旧测试均通过 | implemented / tested |
 | 16 | 持续集成 | 不存在 | `.github/workflows/ci.yml`：Windows/Linux、Python 3.11/3.13、新旧测试、Schema、审查与证据、链接、凭据、打包 | implemented；**未在 GitHub 上实际运行** |
 | 17 | 旧 `task.json` 兼容 | — | 旧入口完全未改动；两份既有示例任务通过新契约校验 | verified |
 
@@ -44,7 +44,7 @@ source: docs/architecture/CURRENT_STATE.md 与本轮实现、测试结果
 
 | # | 要求 | 本轮结果 | 状态 |
 | --- | --- | --- | --- |
-| 18 | 科研工作流引擎（DAG） | 未实现 | planned（阶段 11） |
+| 18 | 科研工作流引擎（DAG） | 串行 DAG、依赖验证、循环检测、失败传播、内容缓存、审核要求与真实端到端案例已实现；外部工具适配器与并行执行未实现 | partial |
 | 19 | 学术规范引擎 | 规范库存在，规则未机器可执行 | planned（阶段 12） |
 | 20 | 证据链与 Claim 管理 | 已实现对象关系与追溯；Claim 对象未建模 | partial |
 | 21 | Zotero / Obsidian 适配 | 未实现 | planned（阶段 13） |

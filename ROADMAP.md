@@ -41,14 +41,24 @@
 
 ## 阶段 11：科研工作流引擎
 
-状态：**未开始**。
+状态：**部分完成**。
 
-计划内容：DAG 定义与验证、循环依赖检测、拓扑排序、节点执行、失败传播、
-内容变化失效、有条件缓存复用、外部科研工具接口、至少一个真实端到端案例。
+| 任务 | 状态 | 证据 |
+| --- | --- | --- |
+| DAG 定义与 Schema | 已完成并验证 | `src/research_workbench/workflow.py`、`schemas/workflow.v1.json` |
+| 依赖验证与循环依赖检测 | 已完成并验证 | `tests/unit/test_workflow.py` |
+| 拓扑排序（确定性） | 已完成并验证 | `tests/unit/test_workflow.py` |
+| 串行节点执行 | 已完成并验证 | `src/research_workbench/workflow_run.py` |
+| 独立节点继续执行、失败传播 | 已完成并验证 | `tests/unit/test_workflow_run.py` |
+| 运行日志与节点状态记录 | 已完成并验证 | `workflow_nodes` 表、`rwb workflow status` |
+| 内容变化失效与有条件缓存复用 | 已完成并验证 | 缓存键含工具版本、代码版本、输入内容摘要、参数与环境 |
+| 审核要求 | 已完成并验证 | `requires_review` 节点停在 `awaiting_review` 并阻塞下游 |
+| 至少一个真实端到端案例 | 已完成并验证 | [examples/workflow](examples/workflow/README.md)、`tests/integration/test_workflow_example.py` |
+| 外部科研工具适配器 | **未开始** | 接口已核查（[接口核查](docs/integrations/EXTERNAL_INTERFACES.md)），但两个仓库的命令均未实际执行 |
+| 并行或分布式执行 | 未开始 | 第一阶段按任务书保持稳定串行 |
 
-依赖：阶段 10 完成；外部仓库接口核查已完成（见 [接口核查](docs/integrations/EXTERNAL_INTERFACES.md)），
-但两个仓库的命令均**未实际执行**，适配器不得声称集成成功。
-ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进程方式调用。
+ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进程方式调用；
+在命令实际执行验证前不得注册适配器，也不得声称集成成功。
 
 ## 阶段 12：规范与证据引擎
 

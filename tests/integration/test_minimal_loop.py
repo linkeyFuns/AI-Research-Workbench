@@ -1,7 +1,8 @@
 """End-to-end run of the minimal research loop through the real CLI.
 
 Requires the generation extra (matplotlib, python-pptx). It is skipped, not
-passed, when those are missing.
+passed, when those are missing or when the machine has no CJK font, because the
+example task renders Chinese text.
 """
 
 from __future__ import annotations
@@ -14,12 +15,18 @@ from pathlib import Path
 
 import pytest
 
+from research_workbench.doctor import font_report
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEMO = REPO_ROOT / "examples" / "minimal_loop" / "run_demo.py"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 pytest.importorskip("matplotlib", reason="figure generation is unavailable")
 pytest.importorskip("pptx", reason="slide generation is unavailable")
+
+if not font_report().get("cjk_fonts"):
+    pytest.skip("no CJK font is installed; the example task renders Chinese text",
+                allow_module_level=True)
 
 
 @pytest.fixture(scope="module")

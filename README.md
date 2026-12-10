@@ -17,7 +17,7 @@
 | 输入变化失效 | 可用 | `rwb invalidate` |
 | 数据保护与凭据扫描 | 可用 | `rwb scan-secrets`、`rwb dataset verify` |
 | 环境能力探测 | 可用 | `rwb doctor` |
-| 科研工作流引擎 | 未实现 | 阶段 11 |
+| 串行 DAG 工作流 | 可用（外部工具适配器未实现） | `rwb workflow validate / run / status` |
 | 学术规范引擎 | 未实现 | 阶段 12 |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 
@@ -61,7 +61,7 @@ Linux 下解释器为 `.local_validation/workbench-env/bin/python`，命令为 `
 | `05_Research/` | 公开案例与示例数据 |
 | `06_Deliverables/`、`07_Quality_Reviews/`、`08_Archive/` | 阶段记录、审查记录、归档 |
 | `docs/` | 架构、决策与差距分析 |
-| `examples/minimal_loop/` | 最小端到端闭环案例 |
+| `examples/minimal_loop/`、`examples/workflow/` | 最小端到端闭环案例与工作流案例 |
 
 真实科研工作区**不在本仓库内**，由 `workspace.yaml` 指定位置，见 [SECURITY.md](SECURITY.md)。
 
@@ -99,4 +99,5 @@ Linux 下解释器为 `.local_validation/workbench-env/bin/python`，命令为 `
 - [目标架构](docs/architecture/TARGET_ARCHITECTURE.md)
 - [差距分析](docs/architecture/GAP_ANALYSIS.md)
 - [外部仓库接口核查](docs/integrations/EXTERNAL_INTERFACES.md)
+- [工作流端到端案例](examples/workflow/README.md)
 - [ADR-0001](docs/decisions/ADR-0001-modular-monolith-and-workspace-boundary.md)
