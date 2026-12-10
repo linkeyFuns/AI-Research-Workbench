@@ -70,6 +70,7 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 | 机器可执行图件规则提取 | 已完成并验证 | 3 份规范含可检查的栏宽、字号、矢量格式、字体族 |
 | 机器可执行规则实际检查产物 | 已完成并验证 | `src/research_workbench/compliance.py`、`rwb standards check-artifact` |
 | 生成时按规范出图 | 已完成并验证 | `src/research_workbench/figure_style.py`；绑定规范后图件直接按其字体、字号、栏宽生成 |
+| 参考文献标识检查 | 已完成并验证 | `rwb standards check-references`；按规范表 A.1/A.2 核对文献类型与载体标识 |
 | 缺口与待核验如实记录 | 已完成并验证 | 缺失字段、待核验条目、硬性禁止规则均显式保留 |
 | 待人工核验事项生成 | 已完成并验证 | 每次符合性检查都返回必须人工核验的事项清单 |
 | 规范版本绑定到发布门禁 | 已完成并验证 | `Gate(standards=...)` 要求规范已登记且含版本 |

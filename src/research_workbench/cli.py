@@ -764,6 +764,28 @@ def cmd_standards_check_artifact(args: argparse.Namespace) -> int:
         ctx.close()
 
 
+def cmd_standards_check_references(args: argparse.Namespace) -> int:
+    from .compliance import check_reference_list
+    from .standards import find, load_registry
+
+    record = find(load_registry(_standards_root(args)), args.standard)
+    path = Path(args.file).expanduser().resolve()
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError) as exc:
+        raise ValidationError(f"Cannot read the reference list: {exc}") from None
+    report = check_reference_list(text, record, label=str(path))
+    lines = [f"{path.name} against {record.id}: {report.get('entries', 0)} entries"]
+    for item in report["findings"]:
+        entry = f"entry {item['entry']}: " if "entry" in item else ""
+        lines.append(f"  [{item['status']}] {item['rule']} {entry}{item['detail']}")
+    lines.append("  仍需人工核验:")
+    lines += [f"    - {item}" for item in report["manual_checks"]]
+    emit(args, report, "\n".join(lines))
+    findings = [item for item in report["findings"] if item["status"] == "finding"]
+    return EXIT_OK if not findings else 1
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     ctx = Context(args).open()
     try:
@@ -1047,6 +1069,13 @@ def build_parser() -> argparse.ArgumentParser:
     standards_check_artifact.add_argument("--standard", required=True)
     standards_check_artifact.add_argument("id")
     standards_check_artifact.set_defaults(handler=cmd_standards_check_artifact)
+    standards_check_references = standards_sub.add_parser(
+        "check-references", parents=[common],
+        help="check identifier codes in a reference list against a standard's tables")
+    standards_check_references.add_argument("--standards-root")
+    standards_check_references.add_argument("--standard", required=True)
+    standards_check_references.add_argument("file")
+    standards_check_references.set_defaults(handler=cmd_standards_check_references)
 
     return parser
 

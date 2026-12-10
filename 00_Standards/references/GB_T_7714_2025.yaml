@@ -1,5 +1,29 @@
 standard:
   id: GB_T_7714_2025
+  reference_type_codes:
+    "图书": M
+    "期刊": J
+    "报纸": N
+    "会议录": C
+    "学位论文": D
+    "报告": R
+    "标准": S
+    "专利": P
+    "网站、网页": EB
+    "档案": A
+    "地图": CM
+    "数据集": DS
+    "预印本": PP
+    "汇编": G
+    "计算机程序": CP
+    "数据库": DB
+    "其他": Z
+  carrier_type_codes:
+    "磁带": MT
+    "磁盘": DK
+    "光盘": CD
+    "联机网络": OL
+    "缩微资料": MM
   verified_date: '2026-12-10'
   url_checked_date: '2026-12-10'
   source_location: 第 1 章范围；第 4 章著录信息源；第 5 章著录用文字；第 6 章著录用符号；第 7 章著录通则；附录 A

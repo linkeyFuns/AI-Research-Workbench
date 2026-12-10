@@ -235,3 +235,64 @@ def _check_resolution(root: ET.Element | None, paths: dict[str, Path], figure, l
                         level)
     return _finding("raster_resolution", "pass",
                     f"effective {dpi:.0f} dpi meets the stated {figure.raster_resolution_dpi:.0f} dpi", level)
+
+
+IDENTIFIER = re.compile(r"\[([A-Z]{1,2})(?:/([A-Z]{1,2}))?\]")
+
+
+def check_reference_list(text: str, standard: StandardRecord, label: str = "references") -> dict[str, Any]:
+    """Check identifier codes in a reference list against the standard's tables.
+
+    Only the identifier codes are decided here. Whether an entry is the right
+    type, whether the fields are complete and whether the punctuation follows
+    the standard stay manual checks.
+    """
+    allowed_types = {code.upper() for code in standard.reference_type_codes.values()}
+    allowed_carriers = {code.upper() for code in standard.carrier_type_codes.values()}
+    findings: list[dict[str, Any]] = []
+    if not allowed_types:
+        return {
+            "source": label, "standard": standard.id,
+            "findings": [_finding("reference_identifiers", "not_checkable",
+                                  "the standard records no identifier code tables", None)],
+            "manual_checks": list(MANUAL_CHECKS),
+            "scope": "identifier codes only; not a check of the entries themselves",
+        }
+
+    entries = [line.strip() for line in text.splitlines() if line.strip()]
+    for number, entry in enumerate(entries, start=1):
+        matches = IDENTIFIER.findall(entry)
+        if not matches:
+            findings.append({
+                "rule": "type_identifier", "status": "finding", "entry": number,
+                "detail": "条目未出现文献类型标识；本标准对多数类型要求必备，"
+                          "标准化文件的类型标识为可选，需人工判断",
+                "requirement_level": "required",
+            })
+            continue
+        for type_code, carrier_code in matches:
+            if type_code not in allowed_types:
+                findings.append({
+                    "rule": "type_identifier", "status": "finding", "entry": number,
+                    "detail": f"文献类型标识 {type_code} 不在本标准表 A.1 中",
+                    "requirement_level": "required",
+                })
+            if carrier_code and carrier_code not in allowed_carriers:
+                findings.append({
+                    "rule": "carrier_identifier", "status": "finding", "entry": number,
+                    "detail": f"电子资源载体标识 {carrier_code} 不在本标准表 A.2 中",
+                    "requirement_level": "required",
+                })
+
+    return {
+        "source": label,
+        "standard": standard.id,
+        "anchor": standard.anchor(),
+        "entries": len(entries),
+        "allowed_type_codes": sorted(allowed_types),
+        "allowed_carrier_codes": sorted(allowed_carriers),
+        "findings": findings,
+        "manual_checks": list(MANUAL_CHECKS),
+        "scope": "identifier codes only; entry completeness, field order and punctuation "
+                 "are manual checks",
+    }

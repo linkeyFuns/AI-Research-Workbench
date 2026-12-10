@@ -94,6 +94,10 @@ class StandardRecord(StrictModel):
     usage_conditions: list[str] = Field(
         default_factory=list,
         description="Conditions for applying the standard; these do not block binding.")
+    reference_type_codes: dict[str, str] = Field(
+        default_factory=dict, description="Document type name to identifier code.")
+    carrier_type_codes: dict[str, str] = Field(
+        default_factory=dict, description="Electronic carrier name to identifier code.")
     rules: list[StandardRule] = Field(default_factory=list)
     figure: FigureConstraint | None = None
     missing: list[str] = Field(default_factory=list)
@@ -261,6 +265,10 @@ def parse_standard(path: Path, root: Path) -> StandardRecord:
         pending_verification=[str(item) for item in (profile.get("pending_verification")
                                                      or profile.get("pending") or [])],
         usage_conditions=[str(item) for item in (profile.get("usage_conditions") or [])],
+        reference_type_codes={str(k): str(v) for k, v in
+                               (profile.get("reference_type_codes") or {}).items()},
+        carrier_type_codes={str(k): str(v) for k, v in
+                             (profile.get("carrier_type_codes") or {}).items()},
         rules=_rules(profile),
         figure=_figure_constraint(profile),
     )

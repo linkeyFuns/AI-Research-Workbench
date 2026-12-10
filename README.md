@@ -22,6 +22,7 @@
 | 学术规范登记与绑定 | 可用（15 份全部可绑定，109 条规则） | `rwb standards list / show / check` |
 | 图件规范符合性检查 | 可用 | `rwb standards check-artifact <artifact> --standard <id>` |
 | 按规范出图 | 可用 | `rwb artifact generate --standard <id>` 时自动应用该规范的字体、字号与栏宽 |
+| 参考文献标识检查 | 可用 | `rwb standards check-references <文件> --standard <id>` |
 | 科研论断与文献证据 | 可用 | `rwb claim create / link / show / review`、`rwb reference create` |
 | Web UI / MCP Server | 未实现 | 阶段 14 |
 
