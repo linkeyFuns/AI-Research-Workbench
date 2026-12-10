@@ -1,5 +1,15 @@
 profile:
   id: acs_publications_ai_policy
+  rules:
+    - id: no_generated_data_or_results
+      severity: hard_stop
+      statement: Authors may not use generative AI to create, alter, or enhance (i) a paper's underlying data or results; (ii) any image that represents research results; (iii) the substance of their scientific reasoning, analysis, or interpretation of results; or (iv) substantial amounts of commentary, analysis, or literature review content.
+    - id: disclosure_required
+      severity: required
+      statement: Authors must disclose the use of generative AI tools to create or substantially modify text, permitted images and figures, or other submission content.
+    - id: research_method_exception
+      severity: exception
+      statement: The above restriction does not apply where AI or machine learning is part of the research methodology, provided the use is fully described in the Methods section and the original data are made available to editors and reviewers on request.
   name: Artificial Intelligence (AI) Policy for ACS Publications Authors, Editors, and Peer Review
   publisher: American Chemical Society (ACS) Publications
   scope: Authors, editors, and peer reviewers participating in ACS Publications journals; target journal instructions may add requirements

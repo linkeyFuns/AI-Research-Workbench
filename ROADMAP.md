@@ -84,11 +84,19 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 
 | 项目 | 数量 |
 | --- | --- |
-| 具备结构化规则的规范 | 1 |
-| 仅以散文记录限制的规范 | 14 |
+| 具备结构化规则的规范 | 9 |
+| 仅以散文记录限制的规范 | 6 |
 
-规则严重级别分布：`hard_stop` 2 条、`required` 1 条。
-补齐这一维度需要逐份对照官方原文重新摘录，属后续工作。
+规则严重级别分布：`hard_stop` 17 条、`required` 7 条、`guidance` 14 条、`exception` 3 条。
+
+已从核验过的官方页面逐条摘录原文：PSST、PST、ACS、IOP、AIP、APS、
+Elsevier 生成式 AI、Nature Portfolio AI、Nature Materials。
+严重级别按原文措辞区分：`must not` / `cannot` 记为 `hard_stop`，
+`must` 记为 `required`，`should` / `aim` 记为 `guidance`，明确豁免记为 `exception`。
+散文备注不会被转成规则。
+
+仍未结构化的 6 份：Elsevier 图件、Nature 终稿、GB/T 7714、JCGM GUM、
+北京大学学位论文、RSC（RSC 页面被站点拦截，无法核验）。
 
 ### 规范登记现状（2026-12-10）
 

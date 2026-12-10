@@ -1,5 +1,15 @@
 profile:
   id: nature_portfolio_ai_policy
+  rules:
+    - id: accountability_non_transferable
+      severity: hard_stop
+      statement: Accountability for scholarly content, evaluation, and editorial decisions cannot be delegated to AI systems.
+    - id: ai_not_replace_judgement
+      severity: hard_stop
+      statement: AI may support, but must not replace, scholarly judgement.
+    - id: ai_not_replace_peer_review
+      severity: hard_stop
+      statement: AI may support peer review but must not replace expert scholarly judgement.
   name: Artificial Intelligence (AI)
   source_location: Artificial Intelligence (AI); Risk-assessment framework for AI use and declaration
   url_checked_date: '2026-12-10'

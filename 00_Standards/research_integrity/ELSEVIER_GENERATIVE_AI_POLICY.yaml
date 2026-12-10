@@ -1,5 +1,24 @@
 profile:
   id: elsevier_generative_ai_journals
+  rules:
+    - id: no_fabricated_results
+      severity: hard_stop
+      statement: "AI tools must not be used to fabricate results, invent or alter underlying data, or generate figures that are not faithfully derived from the underlying data and methods used in the research."
+    - id: no_altered_primary_images
+      severity: hard_stop
+      statement: "AI tools must not be used to create or alter primary research images that represent primary observed or experimental data, such as microscopy images, histology images, western blots, radiology scans, or patient images."
+    - id: no_ai_graphical_abstracts
+      severity: hard_stop
+      statement: "General-purpose generative AI tools (such as ChatGPT, DALL-E, and Midjourney) must not be used to create graphical abstracts."
+    - id: no_replace_judgement
+      severity: hard_stop
+      statement: "Although AI tools may support your writing process, they must not replace your own scientific judgement, analysis, interpretation or intellectual contribution."
+    - id: reviewer_no_upload
+      severity: hard_stop
+      statement: "For these reasons, reviewers must not upload submitted manuscripts, or any information from them, into AI Tools."
+    - id: editor_no_upload
+      severity: hard_stop
+      statement: "For these reasons, academic editors must not upload submitted manuscripts, or any part of them, into AI tools."
   name: Generative AI policies for journals
   source_location: For authors; Responsible use of AI tools; Authorship; Disclosure; The use of AI tools in figures, images and artwork
   url_checked_date: '2026-12-10'

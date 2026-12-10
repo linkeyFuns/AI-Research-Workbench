@@ -59,8 +59,11 @@ def test_prose_notes_are_not_turned_into_rules():
     report = registry_report(load_registry(REPO_ROOT))
     assert report["without_structured_rules"] > 0
     assert report["rule_severity_counts"]
-    record = find(load_registry(REPO_ROOT), "psst_author_guidelines")
+    # This profile keeps its caveats as prose notes and must gain no rules.
+    record = find(load_registry(REPO_ROOT), "elsevier_artwork")
     assert record.rules == []
+    assert record.id in {item["id"] for item in report["records"]
+                         if item["id"] and not find(load_registry(REPO_ROOT), item["id"]).rules}
 
 
 def test_pending_items_block_binding():
