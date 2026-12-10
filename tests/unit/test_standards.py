@@ -78,9 +78,19 @@ def test_rule_origin_separates_official_clauses_from_profile_conventions():
 
 
 def test_pending_items_block_binding():
-    record = find(load_registry(REPO_ROOT), "nature_materials_reference")
+    record = find(load_registry(REPO_ROOT), "GB_T_7714_2025")
     assert record.pending_verification
     assert any("pending verification" in problem for problem in record.binding_problems())
+
+
+def test_usage_conditions_do_not_block_binding():
+    """A condition for applying the standard is not a gap in the record."""
+    records = load_registry(REPO_ROOT)
+    for standard_id in ("bipm_jcgm_gumsuite_2026", "nature_materials_reference"):
+        record = find(records, standard_id)
+        assert record.usage_conditions
+        assert record.pending_verification == []
+        assert record.binding_problems() == []
 
 
 def test_stale_verification_is_reported():

@@ -8,6 +8,38 @@ profile:
     requirement_level: required
     source_section: Figures
   rules:
+    - id: article_format
+      severity: required
+      statement: "Article: Main text – up to 3,000 words, excluding abstract, Methods, references and figure legends. Abstract – up to 150 words, unreferenced. Display items – up to 6 items (figures and/or tables). References – up to 50."
+      origin: source
+    - id: letter_format
+      severity: required
+      statement: "Letter: Main text – up to 2,000 words, excluding the introductory paragraph, online Methods, references and figure legends. Display items – 3-4 items (figures and/or tables)."
+      origin: source
+    - id: letter_references
+      severity: guidance
+      statement: "Letter: References – as a guideline, we typically recommend up to 30."
+      origin: source
+    - id: correspondence_format
+      severity: required
+      statement: "Correspondence – between 300-800 words. Display items – 1 item. References – up to 10 references. Article titles are omitted from the reference list."
+      origin: source
+    - id: comment_format
+      severity: guidance
+      statement: "Comment: Length – varies but typically 1-3 pages. There are no specific structural guidelines. References should be used sparingly – up to 15. Article titles are omitted from the reference list."
+      origin: source
+    - id: review_format
+      severity: required
+      statement: "Review: Main text – 5,000 - 6,000 words. Illustrations are strongly encouraged. References – up to 100 (exceptions are possible in special cases)."
+      origin: source
+    - id: perspective_format
+      severity: required
+      statement: "Perspective: Length – up to 4,000 words. References – up to 80."
+      origin: source
+    - id: news_and_views_arrangement
+      severity: required
+      statement: "News & Views are by prior arrangement only. Unsolicited contributions will not normally be considered. News & Views are not peer reviewed."
+      origin: source
     - id: do_not_infer_portfolio_scope
       severity: hard_stop
       statement: "Do not transfer these Nature Materials or branded-journal figure parameters to other journals."
@@ -43,7 +75,9 @@ profile:
   name: Nature Materials submission and artwork reference
   publisher: Springer Nature
   official_url: https://www.nature.com/nmat/submission-guidelines/aip-and-formatting
-  source_location: AIP and formatting; linked NRJs guide to preparing final artwork
+  source_location: AIP and formatting; linked NRJs guide to preparing final artwork; Content Types
+  content_types_url: https://www.nature.com/nmat/content
+  url_checked_date: '2026-12-10'
   url_checked_date: '2026-12-10'
   journal: Nature Materials
   profile_version: '0.2'
@@ -205,9 +239,8 @@ profile:
     - >-
       Image-integrity processing clauses are not numerical figure-production
       specifications and do not authorize or prohibit generative AI by themselves.
-  pending_verification:
-    - target_article_type_and_editor_specific_production_instructions
   usage_conditions:
+    - '投稿后须按编辑针对该稿签发的制作通知调整；该通知在投稿前不存在，不是本档案的缺口。'
     - 'Confirm the current policy again when the target submission is prepared.'
   notes:
     - This is a verified reference profile, not the user's selected submission target or a ready-to-use submission checklist.

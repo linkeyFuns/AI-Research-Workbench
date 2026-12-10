@@ -87,7 +87,7 @@ ArSpecTwin 为专有许可且 Python 区间为 `>=3.12,<3.14`，只能以子进�
 | 具备结构化规则的规范 | 13 |
 | 仅以散文记录限制的规范 | 2 |
 
-规则严重级别分布：`hard_stop` 17 条、`required` 18 条、`guidance` 31 条、`exception` 3 条，共 69 条。
+规则严重级别分布：`hard_stop` 17 条、`required` 26 条、`guidance` 31 条、`exception` 3 条，共 77 条。
 
 `StandardRule.origin` 区分两类来源：`source` 表示逐字取自官方页面或官方 PDF，
 `profile` 表示档案自身记录的应用约定（如 JCGM 的 application_rules），
@@ -107,7 +107,7 @@ RSC（页面被站点拦截，无法核验）。
 
 ### 规范登记现状（2026-12-10）
 
-15 份规范中 **12 份可绑定正式任务**（整改前为 0 份）。
+15 份规范中 **13 份可绑定正式任务**（整改前为 0 份）。
 
 已对照现行官方页面重新核验并补齐登记字段：PSST、PST、ACS、IOP、AIP、APS、
 Elsevier 生成式 AI、Nature Portfolio AI、Elsevier 图件、Nature 终稿、
@@ -121,7 +121,7 @@ PSST 与 PST 的栏宽、字号、字体族、首选格式与现行页面完全�
 
 | 规范 | 原因 |
 | --- | --- |
-| `nature_materials_reference` | 已补齐官方 URL 与图件规则；剩余 1 项待核验需编辑针对具体投稿的制作通知 |
+| `nature_materials_reference` | 已补齐官方 URL、图件规则与各文章类型格式要求；编辑制作通知属使用条件 |
 | `rsc_publishing_ai_policy` | 官方页面返回 403（站点拦截），无法自动核验 |
 | `GB_T_7714_2025` | 官方平台仅提供元数据，标准正文不可公开获取，未摘录任何条款 |
 
